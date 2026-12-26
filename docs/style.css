@@ -69,6 +69,8 @@ h1, h2, strong { font-weight: 550; }
 .name { display: flex; align-items: center; min-block-size: 2.75rem; font: 500 .9375rem/1 var(--code); white-space: nowrap; }
 .name:hover, .brand:hover { color: var(--lamp); }
 .bar nav { display: flex; gap: 1.5rem; }
+.all { display: flex; align-items: center; gap: .35rem; }
+.ways { display: none; }
 .bar nav a, .other { color: var(--quiet); font-size: .9375rem; }
 .other { display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; }
 .flag { inline-size: 1.5rem; block-size: 1rem; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
@@ -288,8 +290,13 @@ td code { white-space: nowrap; }
   .tools > button { min-inline-size: 2.25rem; justify-content: center; }
   .tools .menu { display: flex; }
   .columns { display: block; }
-  aside { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 2; max-block-size: none; padding: 1.5rem var(--gutter); background: var(--page); }
+  /* align-self would keep the menu at its own height, and the bar would cover its start. */
+  aside { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 2; align-self: auto; max-block-size: none; padding: 1.5rem var(--gutter); background: var(--page); }
   .opened aside { display: block; }
+  .ways { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-block-end: 1.25rem; padding-block-end: .75rem; border-block-end: 1px solid var(--line); }
+  .ways a { min-block-size: 2.75rem; font-size: 1.0625rem; }
+  .ways .all { color: var(--lamp); font-weight: 600; }
+  .ways .flag { display: block; }
   .opened { overflow: hidden; }
   aside li a { padding-block: .45rem; font-size: 1.0625rem; }
   .docs main { padding-block-start: 2rem; }
@@ -308,7 +315,30 @@ td code { white-space: nowrap; }
   .pairs td + td { padding-block: 0 .7rem; border-block-end: 1px solid var(--line); }
   .pairs td:first-child code { background: none; padding-inline: 0; color: var(--quiet); }
   .does ul { grid-template-columns: 1fr; gap: 1.5rem; }
-  .home .bar nav, .names i, .name, .docs .brand span, .docs .flag { display: none; }
+  .home .bar nav, .names i, .name, .docs .brand span, .docs .tools .other { display: none; }
   .bar .inner, .tools { gap: .5rem; }
+}
+/* A finger needs more room than a pointer. */
+@media (pointer: coarse), (max-width: 60rem) {
+  .tools > button, .tools .other, .brand { min-inline-size: 2.75rem; min-block-size: 2.75rem; justify-content: center; }
+  .switch button { min-block-size: 2.5rem; }
+  .copy { inline-size: 2.75rem; block-size: 2.75rem; }
+  .month button:not(.today) { flex: none; inline-size: 2.75rem; block-size: 2.75rem; }
+  .today, .board :is(input, select, .find button) { min-block-size: 2.75rem; }
+  .days small { font-size: .75rem; }
+  footer { gap: 0 1.5rem; }
+  footer :is(a, span) { display: inline-flex; align-items: center; gap: .35em; min-block-size: 2.75rem; }
+  .toc a, aside li a { padding-block: .6rem; }
+  .steps a { min-block-size: 2.75rem; }
+}
+@container (max-width: 34rem) {
+  .month select { flex: 1; min-inline-size: 0; }
+  .month .today { margin-inline-start: 0; padding-inline: .5rem; }
+}
+/* The narrowest phones */
+@media (max-width: 22.4rem) {
+  .docs :is(.tools > button, .tools .other, .brand) { min-inline-size: 2.25rem; }
+  .docs .switch button { padding-inline: .3rem; }
+  .docs :is(.bar .inner, .tools) { gap: .125rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

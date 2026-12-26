@@ -461,6 +461,8 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
   const text = languages[id];
   const up = "../".repeat((id === "fa") + (at !== ""));
   const home = at ? "../" : "./";
+  // The way to the other language is in the bar, and in the menu of a narrow screen.
+  const other = `<a class="other" href="${up}${text.other.lang === "fa" ? "fa/" : ""}${at || (text.other.lang === "fa" ? "" : "./")}" lang="${text.other.lang}" hreflang="${text.other.lang}">${flags[text.other.lang]}${text.other.label}</a>`;
 
   return `<!doctype html>
 <html lang="${id}" dir="${text.dir}" data-code="${about(at) ?? firstCode}"${about(at) ? " data-about" : ""}>
@@ -504,17 +506,18 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
         <a href="${home}install/"${kind === "docs" && at !== "calendar/" ? ' aria-current="true"' : ""}>${text.guide}</a>
         <a href="${home}calendar/"${at === "calendar/" ? ' aria-current="true"' : ""}>${text.calendar}</a>
         <a href="${repository}">${text.source}</a>
+        <a class="all" href="${text.spirket}packages/">${icons.back}${text.packages}</a>
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span></button>
         <div class="code-in"><span>${text.language}</span>${languageSwitch(text)}</div>
         <button type="button" class="theme" aria-label="${text.theme}">${icons.theme}</button>
-        <a class="other" href="${up}${text.other.lang === "fa" ? "fa/" : ""}${at || (text.other.lang === "fa" ? "" : "./")}" lang="${text.other.lang}" hreflang="${text.other.lang}">${flags[text.other.lang]}${text.other.label}</a>
+        ${other}
         ${kind === "docs" ? `<button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="${text.menu}">${icons.menu}</button>` : ""}
       </div>
     </div>
   </header>
-${main}
+${main.replace("<!--other-->", other)}
   <p class="unseen" role="status" data-copied="${text.copied}"></p>
   <dialog class="finder" aria-label="${text.searchFor}" data-nothing="${text.nothing}">
     <form method="dialog">${icons.search}<input type="search" placeholder="${text.searchFor}" aria-label="${text.searchFor}" autocomplete="off"><button aria-label="Esc">Esc</button></form>
@@ -608,6 +611,7 @@ function docsPage(id, pages, index) {
     kind: "docs",
     main: `  <div class="columns">
     <aside id="menu">
+      <p class="ways"><a class="all" href="${text.spirket}packages/">${icons.back}${text.packages}</a><!--other--></p>
       <nav aria-label="${text.guide}">
         ${menu}
       </nav>
