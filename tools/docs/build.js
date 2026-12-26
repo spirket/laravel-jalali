@@ -96,6 +96,7 @@ const languages = {
     made: "Made by",
     family: "A Spirket package",
     packages: "All packages",
+    menuOfPackages: "Packages",
     brand: "Spirket",
     spirket: "https://spirket.github.io/",
     contribute: "Contribute",
@@ -184,6 +185,7 @@ const languages = {
     made: "ساختهٔ",
     family: "از پکیج‌های اسپرکت",
     packages: "همهٔ پکیج‌ها",
+    menuOfPackages: "پکیج‌ها",
     brand: "اسپرکت",
     spirket: "https://spirket.github.io/fa/",
     contribute: "مشارکت",
@@ -494,6 +496,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "vazirmatn-arabic" : "schibsted-grotesk"}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
+  <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ${JSON.stringify(Object.keys(codes)).replace(/"/g, "'")}.includes(code) ? code : "${firstCode}"; } catch {}</script>
   <script src="${up}site.js" defer></script>
 </head>
@@ -506,7 +509,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
         <a href="${home}install/"${kind === "docs" && at !== "calendar/" ? ' aria-current="true"' : ""}>${text.guide}</a>
         <a href="${home}calendar/"${at === "calendar/" ? ' aria-current="true"' : ""}>${text.calendar}</a>
         <a href="${repository}">${text.source}</a>
-        <a class="all" href="${text.spirket}packages/">${icons.back}${text.packages}</a>
+        <spirket-packages lang="${id}" current="laravel-jalali"><a href="${text.spirket}packages/">${text.menuOfPackages}</a></spirket-packages>
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span></button>

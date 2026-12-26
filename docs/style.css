@@ -68,8 +68,11 @@ h1, h2, strong { font-weight: 550; }
 .names i { color: var(--edge); font-style: normal; font-size: 1.25rem; }
 .name { display: flex; align-items: center; min-block-size: 2.75rem; font: 500 .9375rem/1 var(--code); white-space: nowrap; }
 .name:hover, .brand:hover { color: var(--lamp); }
-.bar nav { display: flex; gap: 1.5rem; }
+.bar nav { display: flex; align-items: center; gap: 1.5rem; }
 .all { display: flex; align-items: center; gap: .35rem; }
+/* The Packages menu comes from spirket.github.io. Here it takes the colors of this page. */
+spirket-packages { --sp-panel: var(--panel); --sp-ink: var(--ink); --sp-quiet: var(--quiet); --sp-line: var(--edge); --sp-hover: var(--line); --sp-accent: var(--red-text); --sp-on-accent: var(--page); --sp-button-hover: var(--ink); color: var(--quiet); font-size: .9375rem; }
+spirket-packages:not(:defined) a { display: flex; align-items: center; min-block-size: 2.75rem; }
 .ways { display: none; }
 .bar nav a, .other { color: var(--quiet); font-size: .9375rem; }
 .other { display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; }
