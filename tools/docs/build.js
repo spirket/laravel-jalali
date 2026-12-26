@@ -6,6 +6,13 @@ const { marked } = require("marked");
 const { snippets } = require("./snippets");
 const official = require("../../holidays.json");
 
+// A browser keeps style.css and site.js for a while. Their address changes with them, so a new page never gets an old one.
+const version = require("crypto")
+  .createHash("sha1")
+  .update(["style.css", "site.js"].map((name) => fs.readFileSync(path.join(__dirname, "../../docs", name))).join(""))
+  .digest("hex")
+  .slice(0, 8);
+
 const docs = path.join(__dirname, "../../docs");
 const site = "https://spirket.github.io/laravel-jalali/";
 const person = "https://github.com/m-negahi";
@@ -495,10 +502,10 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
   <script type="application/ld+json">${linked(id, at, headline, description)}</script>
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "vazirmatn-arabic" : "schibsted-grotesk"}.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${up}style.css">
+  <link rel="stylesheet" href="${up}style.css?v=${version}">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ${JSON.stringify(Object.keys(codes)).replace(/"/g, "'")}.includes(code) ? code : "${firstCode}"; } catch {}</script>
-  <script src="${up}site.js" defer></script>
+  <script src="${up}site.js?v=${version}" defer></script>
 </head>
 <body class="${kind}" data-home="${home}">
   <a class="skip" href="#content">${text.skip}</a>
@@ -722,7 +729,7 @@ fs.writeFileSync(
   <meta name="robots" content="noindex">
   <title>Page not found | Laravel Jalali</title>
   <link rel="icon" href="${site}images/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${site}style.css">
+  <link rel="stylesheet" href="${site}style.css?v=${version}">
 </head>
 <body class="lost">
   <main>
