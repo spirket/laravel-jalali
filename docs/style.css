@@ -194,8 +194,9 @@ aside li a[aria-current] { color: var(--red-text); font-weight: 600; }
 .text > h2:first-child { margin-block-start: 0; }
 .text :is(p, li, td) a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .25em; }
 .text h2 a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .25em; }
-.text :is(p, ul) { margin-block: 1rem; text-wrap: pretty; }
+.text :is(p, ul, ol) { margin-block: 1rem; text-wrap: pretty; }
 .text ul { padding-inline-start: 1.15rem; list-style: square; }
+.text ol { padding-inline-start: 1.5rem; list-style: decimal; }
 .text li { margin-block: .65rem; }
 .text li::marker { color: var(--red); }
 .text strong { color: var(--ink); font-weight: 600; }
@@ -226,6 +227,7 @@ table { inline-size: 100%; border-collapse: collapse; font-size: .9375rem; line-
 th, td { padding: .7rem 0; padding-inline-end: 1.25rem; border-block-end: 1px solid var(--line); text-align: start; vertical-align: baseline; }
 th { color: var(--quiet); font-size: .8125rem; font-weight: 400; white-space: nowrap; }
 td:first-child code + code { margin-inline-start: .25rem; }
+td code { white-space: nowrap; }
 
 .steps { display: flex; justify-content: space-between; gap: 1rem; margin-block: 4.5rem 3rem; }
 .steps a:hover strong { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .3em; }
@@ -281,6 +283,12 @@ td:first-child code + code { margin-inline-start: .25rem; }
   .bar .inner { padding-inline: .75rem; }
   .docs .tools { gap: .25rem; }
   .try .switch button { padding-inline: .4rem; font-size: .9375rem; }
+  /* The old call above the new one, because both don't fit in a line. */
+  .pairs :is(tr, td) { display: block; }
+  .pairs thead { display: none; }
+  .pairs td { padding-block: .7rem .2rem; border: 0; }
+  .pairs td + td { padding-block: 0 .7rem; border-block-end: 1px solid var(--line); }
+  .pairs td:first-child code { background: none; padding-inline: 0; color: var(--quiet); }
   .does ul { grid-template-columns: 1fr; gap: 1.5rem; }
   .home .bar nav, .docs .name span { display: none; }
   .bar .inner, .tools { gap: .5rem; }

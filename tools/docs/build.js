@@ -35,6 +35,7 @@ const languages = {
       calendar: "Jalali calendar and date converter",
       testing: "Test Jalali dates in Laravel",
       reliability: "Reliability and edge cases of Jalali dates",
+      migrate: "Move from morilog/jalali or Verta to Laravel Jalali",
       ai: "Use Laravel Jalali with AI agents",
       questions: "Common questions about Jalali dates in Laravel",
     },
@@ -45,7 +46,7 @@ const languages = {
       "Get started": ["rust", "go", "php", "install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
-      Reference: ["testing", "reliability", "ai", "questions"],
+      Reference: ["testing", "reliability", "migrate", "ai", "questions"],
     },
     skip: "Skip to the content",
     guide: "Guide",
@@ -118,6 +119,7 @@ const languages = {
       calendar: "تقویم شمسی و مبدل تاریخ",
       testing: "تست تاریخ شمسی در لاراول",
       reliability: "اطمینان‌پذیری و لبه‌های تقویم شمسی",
+      migrate: "مهاجرت از morilog/jalali و Verta به Laravel Jalali",
       ai: "استفاده از پکیج با هوش مصنوعی",
       questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
     },
@@ -128,7 +130,7 @@ const languages = {
       شروع: ["rust", "go", "php", "install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
-      مرجع: ["testing", "reliability", "ai", "questions"],
+      مرجع: ["testing", "reliability", "migrate", "ai", "questions"],
     },
     skip: "رفتن به محتوا",
     guide: "راهنما",
@@ -314,7 +316,10 @@ function article(page, text) {
       (_, prompt) =>
         `<figure class="code prompt" dir="ltr"><pre tabindex="0"><code>${prompt.trim()}</code></pre>${copyButton(text)}</figure>`,
     )
-    .replace(/<table>/g, '<div class="table" tabindex="0"><table>')
+    .replace(/<table>(?=([^]*?)<\/table>)/g, (_, table) => {
+      const pairs = page.id === "migrate" && table.match(/<th>/g).length === 2;
+      return `<div class="table${pairs ? " pairs" : ""}" tabindex="0"><table>`;
+    })
     .replace(/<\/table>/g, "</table></div>");
   if (/\{\{[a-z-]+\}\}|\{#|\[\[/.test(body)) {
     throw new Error(`${page.id} has a mark that wasn't replaced`);
@@ -436,7 +441,7 @@ function footer(id) {
 }
 
 // A page about one language has it as its code, whatever the reader chose before.
-const about = (at) => at.match(/^(go|rust|php)\/$/)?.[1];
+const about = (at) => (at === "migrate/" ? "php" : at.match(/^(go|rust|php)\/$/)?.[1]);
 
 function layout(id, { at = "", title, headline = title, description, kind, main }) {
   const text = languages[id];

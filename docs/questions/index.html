@@ -56,7 +56,7 @@
         <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
-        <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/" aria-current="page">Common questions</a></li></ul>
+        <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../migrate/">Move from morilog/jalali or Verta</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/" aria-current="page">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
@@ -67,6 +67,8 @@
 <p>Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names of one calendar, the official one of Iran. The year starts at Nowruz, in March.</p>
 <h2 id="php"><a href="#php">Does it work with Laravel for PHP?</a></h2>
 <p>Yes, with Laravel 10 to 13 on PHP 8.1 or newer: see <a href="../php/">Jalali dates in Laravel for PHP</a>. The three packages give the same answers, so an application can move from one language to another and keep its layouts and its database.</p>
+<h2 id="other"><a href="#other">I already use morilog/jalali or Verta</a></h2>
+<p>Both can stay installed while you <a href="../migrate/">move one model at a time</a>. The columns don&#39;t change.</p>
 <h2 id="database"><a href="#database">What does the database store?</a></h2>
 <p>An ordinary Gregorian <code dir="ltr">DATE</code> or <code dir="ltr">TIMESTAMP</code>. An application that already has such columns needs no migration: change the field&#39;s type in the model.</p>
 <h2 id="databases"><a href="#databases">Which databases are supported?</a></h2>
@@ -84,7 +86,7 @@
     </main>
     <div class="side">
       <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
-      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#names">Is Jalali the same as Shamsi?</a></li><li><a href="#php">Does it work with Laravel for PHP?</a></li><li><a href="#database">What does the database store?</a></li><li><a href="#databases">Which databases are supported?</a></li><li><a href="#alone">Can I use it without a model?</a></li><li><a href="#time-zone">Why is my date one day off?</a></li><li><a href="#holidays">Does it know Iran&#39;s public holidays?</a></li></ul></nav>
+      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#names">Is Jalali the same as Shamsi?</a></li><li><a href="#php">Does it work with Laravel for PHP?</a></li><li><a href="#other">I already use morilog/jalali or Verta</a></li><li><a href="#database">What does the database store?</a></li><li><a href="#databases">Which databases are supported?</a></li><li><a href="#alone">Can I use it without a model?</a></li><li><a href="#time-zone">Why is my date one day off?</a></li><li><a href="#holidays">Does it know Iran&#39;s public holidays?</a></li></ul></nav>
     </div>
   </div>
   <p class="unseen" role="status" data-copied="Copied"></p>

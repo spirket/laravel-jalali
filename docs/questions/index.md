@@ -10,6 +10,10 @@ Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names 
 
 Yes, with Laravel 10 to 13 on PHP 8.1 or newer: see [Jalali dates in Laravel for PHP](../php/). The three packages give the same answers, so an application can move from one language to another and keep its layouts and its database.
 
+## I already use morilog/jalali or Verta
+
+Both can stay installed while you [move one model at a time](../migrate/). The columns don't change.
+
 ## What does the database store?
 
 An ordinary Gregorian `DATE` or `TIMESTAMP`. An application that already has such columns needs no migration: change the field's type in the model.

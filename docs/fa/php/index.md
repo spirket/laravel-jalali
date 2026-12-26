@@ -92,6 +92,31 @@ $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 {{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
 ```
 
+## در Filament
+
+انتخابگرهای تاریخ Filament با متن میلادی کار می‌کنند، پس به هر فیلد بگویید تاریخ شمسی مدل را چطور بخواند و بنویسد:
+
+```php
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+DatePicker::make('birthday')
+    ->formatStateUsing(fn ($state) => $state ? JalaliDate::from($state)->toGregorian() : null)
+    ->dehydrateStateUsing(fn ($state) => $state ? JalaliDate::fromGregorian($state) : null),
+
+DateTimePicker::make('paid_at')
+    ->formatStateUsing(fn ($state) => $state ? JalaliDateTime::from($state)->toDatabase() : null)
+    ->dehydrateStateUsing(fn ($state) => $state ? JalaliDateTime::fromGregorian($state) : null),
+```
+
+انتخابگر خود Filament تقویم میلادی نشان می‌دهد. برای تقویم شمسی، [ariaieboy/filament-jalali](https://github.com/ariaieboy/filament-jalali) را نصب کنید و `->jalali()` را پیش از این خط‌ها صدا بزنید. ستون جدول فقط یک قالب می‌خواهد:
+
+```php
+TextColumn::make('birthday')->formatStateUsing(fn ($state) => $state?->format('j F Y')),
+```
+
 ## تبدیل و قالب‌بندی
 
 ```php

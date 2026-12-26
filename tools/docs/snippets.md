@@ -788,6 +788,38 @@ Jalali::setHolidays([
 {{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
 ```
 
+## filament
+
+```php
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+DatePicker::make('birthday')
+    ->formatStateUsing(fn ($state) => $state ? JalaliDate::from($state)->toGregorian() : null)
+    ->dehydrateStateUsing(fn ($state) => $state ? JalaliDate::fromGregorian($state) : null),
+
+DateTimePicker::make('paid_at')
+    ->formatStateUsing(fn ($state) => $state ? JalaliDateTime::from($state)->toDatabase() : null)
+    ->dehydrateStateUsing(fn ($state) => $state ? JalaliDateTime::fromGregorian($state) : null),
+```
+
+## filament-column
+
+```php
+TextColumn::make('birthday')->formatStateUsing(fn ($state) => $state?->format('j F Y')),
+```
+
+## migrate-view
+
+```php
+@jdate($order->created_at, 'Y/m/d')     <!-- 1405/10/05 -->
+@jago($order->created_at)               <!-- 3 دقیقه قبل -->
+
+{{ Negahi\Jalali\Jalali::format($order->created_at, 'j F Y') }}     <!-- 5 دی 1405 -->
+```
+
 ## testing
 
 ```go

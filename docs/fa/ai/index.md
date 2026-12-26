@@ -10,7 +10,7 @@
 npx skills add m-negahi/laravel-jalali
 ```
 
-در لاراول PHP با [Laravel Boost](https://laravel.com/docs/boost)، دستور `php artisan boost:install` هم آن را پیشنهاد می‌دهد. اگر Node ندارید، این متن را به دستیار خود بدهید:
+در لاراول PHP با [Laravel Boost](https://laravel.com/docs/boost)، دستور `php artisan boost:install` آن را در فهرست skillهای پکیج‌ها نشان می‌دهد تا انتخابش کنید. اگر Node ندارید، این متن را به دستیار خود بدهید:
 
 ```text
 Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn't already there, and use it for every Jalali date in this application.

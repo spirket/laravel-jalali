@@ -97,6 +97,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
   </url>
   <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/migrate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/migrate/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/migrate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/migrate/"/>
+  </url>
+  <url>
     <loc>https://m-negahi.github.io/laravel-jalali/ai/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/ai/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/ai/"/>
@@ -203,6 +209,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/reliability/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/migrate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/migrate/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/migrate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/migrate/"/>
   </url>
   <url>
     <loc>https://m-negahi.github.io/laravel-jalali/fa/ai/</loc>

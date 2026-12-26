@@ -92,6 +92,31 @@ $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 {{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
 ```
 
+## Use it in Filament
+
+Filament's pickers work with Gregorian text, so tell each field how to read and write the model's Jalali date:
+
+```php
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+DatePicker::make('birthday')
+    ->formatStateUsing(fn ($state) => $state ? JalaliDate::from($state)->toGregorian() : null)
+    ->dehydrateStateUsing(fn ($state) => $state ? JalaliDate::fromGregorian($state) : null),
+
+DateTimePicker::make('paid_at')
+    ->formatStateUsing(fn ($state) => $state ? JalaliDateTime::from($state)->toDatabase() : null)
+    ->dehydrateStateUsing(fn ($state) => $state ? JalaliDateTime::fromGregorian($state) : null),
+```
+
+Filament's own picker shows a Gregorian calendar. For a Jalali one, install [ariaieboy/filament-jalali](https://github.com/ariaieboy/filament-jalali) and call `->jalali()` before these lines. A column in a table needs only a format:
+
+```php
+TextColumn::make('birthday')->formatStateUsing(fn ($state) => $state?->format('j F Y')),
+```
+
 ## Convert and format
 
 ```php

@@ -235,9 +235,10 @@ function phpFile(namespace, body, uses = []) {
 
 const phpValues = (name) =>
   checked(code(name, "php"), (expression, result) => `$this->show(${expression}, ${result.replace(/\$/g, "\\$")});`);
-const phpView = code("view", "php")
+const phpView = `${code("view", "php")}\n${code("migrate-view", "php")}`
   .split("\n")
-  .map((line) => line.match(/^(\{\{.*\}\})\s*<!-- (.*) -->$/).slice(1));
+  .filter((line) => line)
+  .map((line) => line.match(/^(.*?)\s*<!-- (.*) -->$/).slice(1));
 const php = `<?php
 
 ${phpFile("App", code("model", "php"))}

@@ -56,7 +56,7 @@
         <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
-        <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/" aria-current="page">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
+        <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../migrate/">Move from morilog/jalali or Verta</a></li><li><a href="../ai/" aria-current="page">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
@@ -66,7 +66,7 @@
 <h2 id="skill"><a href="#skill">Add the skill</a></h2>
 <p>The package has a skill, which tells an agent its rules and its code. Add it to your application with:</p>
 <figure class="code prompt" dir="ltr"><pre tabindex="0"><code dir="ltr">npx skills add m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>In Laravel PHP with <a href="https://laravel.com/docs/boost">Laravel Boost</a>, <code dir="ltr">php artisan boost:install</code> offers it too. Without Node, ask your agent to do it:</p>
+<p>In Laravel PHP with <a href="https://laravel.com/docs/boost">Laravel Boost</a>, <code dir="ltr">php artisan boost:install</code> lists it among the skills of your packages, where you choose it. Without Node, ask your agent to do it:</p>
 <figure class="code prompt" dir="ltr"><pre tabindex="0"><code dir="ltr">Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn&#39;t already there, and use it for every Jalali date in this application.</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>The skill has the rules of the package and its code in every language, which the tests run.</p>
 <h2 id="llms"><a href="#llms">Give it the whole guide</a></h2>
@@ -79,7 +79,7 @@
 <p>The repository&#39;s <a href="https://github.com/m-negahi/laravel-jalali/blob/main/AGENTS.md">AGENTS.md</a> explains its layout, checks, and rules. The <a href="https://github.com/m-negahi/laravel-jalali/blob/main/CONTRIBUTING.md">contribution guide</a> says how a change gets in.</p>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../reliability/"><span>Previous</span><strong>Reliability</strong></a><a class="next" href="../questions/"><span>Next</span><strong>Common questions</strong></a></nav>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../migrate/"><span>Previous</span><strong>Move from morilog/jalali or Verta</strong></a><a class="next" href="../questions/"><span>Next</span><strong>Common questions</strong></a></nav>
       <footer><span>Made by <a href="https://github.com/m-negahi" rel="author">Morteza Negahi</a></span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a><a href="https://github.com/m-negahi/laravel-jalali/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/m-negahi/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
     </main>
     <div class="side">
