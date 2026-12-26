@@ -555,4 +555,4 @@ Bugs, ideas, and pull requests are welcome, in English or Persian: see [CONTRIBU
 
 ## License
 
-Made by [Morteza Negahi](https://github.com/m-negahi). MIT. [LICENSE](LICENSE) has the notices of the data it includes. The fonts in `docs/fonts` have the SIL Open Font License.
+A [Spirket](https://spirket.github.io) package, made by [Morteza Negahi](https://github.com/m-negahi). MIT. [LICENSE](LICENSE) has the notices of the data it includes. The fonts in `docs/fonts` have the SIL Open Font License.

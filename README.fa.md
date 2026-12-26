@@ -607,6 +607,6 @@ composer install && composer test
 
 ## مجوز
 
-ساختهٔ [مرتضی نگهی](https://github.com/m-negahi). MIT. فایل [LICENSE](LICENSE) حق نشر داده‌های همراه پکیج را دارد. فونت‌های پوشهٔ `docs/fonts` مجوز SIL Open Font License دارند.
+یکی از پکیج‌های [اسپرکت](https://spirket.github.io/fa/)، ساختهٔ [مرتضی نگهی](https://github.com/m-negahi). MIT. فایل [LICENSE](LICENSE) حق نشر داده‌های همراه پکیج را دارد. فونت‌های پوشهٔ `docs/fonts` مجوز SIL Open Font License دارند.
 
 </div>
