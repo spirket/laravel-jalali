@@ -284,6 +284,10 @@ td code { white-space: nowrap; }
 @media (max-width: 75rem) {
   .columns { grid-template-columns: 12rem minmax(0, 1fr); }
   .side, .code-in span { display: none; }
+  .tools .search span { display: none; }
+  .bar .inner { gap: 1.5rem; }
+  .bar nav { gap: 1.1rem; }
+  .tools { gap: .75rem; }
 }
 @media (max-width: 60rem) {
   :root { --bar: 3.75rem; }
