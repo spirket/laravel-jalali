@@ -214,24 +214,24 @@
 
 | قانون | چه می‌خواهد |
 | --- | --- |
-| [[Date / date() / date()]] | یک تاریخ شمسی واقعی |
-| [[DateTime / datetime() / dateTime()]] | یک تاریخ شمسی واقعی همراه با ساعت |
-| [[Format("d/m/Y") / format(["d/m/Y"]) / format('d/m/Y')]] | متنی به یکی از این شکل‌ها |
-| [[After(x) / after(x) / after(x)]] [[AfterOrEqual(x) / after_or_equal(x) / afterOrEqual(x)]] | تاریخی بعد از `x`، یا از خود `x` به بعد |
-| [[Before(x) / before(x) / before(x)]] [[BeforeOrEqual(x) / before_or_equal(x) / beforeOrEqual(x)]] | تاریخی پیش از `x`، یا تا خود `x` |
-| [[Equal(x) / equal(x) / equal(x)]] [[NotEqual(x) / not_equal(x) / notEqual(x)]] | همان تاریخ `x`، یا تاریخی دیگر |
-| [[Between(x, y) / between(x, y) / between(x, y)]] | تاریخی از `x` تا `y` |
-| [[AfterToday / after_today() / afterToday()]] [[TodayOrAfter / today_or_after() / todayOrAfter()]] | بعد از امروز، یا از امروز به بعد |
-| [[BeforeToday / before_today() / beforeToday()]] [[TodayOrBefore / today_or_before() / todayOrBefore()]] | پیش از امروز، یا تا امروز |
-| [[Future / future() / future()]] [[Past / past() / past()]] | لحظه‌ای بعد یا پیش از اکنون |
-| [[WorkingDay / working_day() / workingDay()]] | روزی که آخر هفته یا [تعطیل رسمی](../holidays/) نباشد |
-| [[MinAge(18) / min_age(18) / minAge(18)]] [[MaxAge(60) / max_age(60) / maxAge(60)]] | تاریخ تولد کسی با این سن |
+| [[date() / Date / date()]] | یک تاریخ شمسی واقعی |
+| [[datetime() / DateTime / dateTime()]] | یک تاریخ شمسی واقعی همراه با ساعت |
+| [[format(["d/m/Y"]) / Format("d/m/Y") / format('d/m/Y')]] | متنی به یکی از این شکل‌ها |
+| [[after(x) / After(x) / after(x)]] [[after_or_equal(x) / AfterOrEqual(x) / afterOrEqual(x)]] | تاریخی بعد از `x`، یا از خود `x` به بعد |
+| [[before(x) / Before(x) / before(x)]] [[before_or_equal(x) / BeforeOrEqual(x) / beforeOrEqual(x)]] | تاریخی پیش از `x`، یا تا خود `x` |
+| [[equal(x) / Equal(x) / equal(x)]] [[not_equal(x) / NotEqual(x) / notEqual(x)]] | همان تاریخ `x`، یا تاریخی دیگر |
+| [[between(x, y) / Between(x, y) / between(x, y)]] | تاریخی از `x` تا `y` |
+| [[after_today() / AfterToday / afterToday()]] [[today_or_after() / TodayOrAfter / todayOrAfter()]] | بعد از امروز، یا از امروز به بعد |
+| [[before_today() / BeforeToday / beforeToday()]] [[today_or_before() / TodayOrBefore / todayOrBefore()]] | پیش از امروز، یا تا امروز |
+| [[future() / Future / future()]] [[past() / Past / past()]] | لحظه‌ای بعد یا پیش از اکنون |
+| [[working_day() / WorkingDay / workingDay()]] | روزی که آخر هفته یا [تعطیل رسمی](../holidays/) نباشد |
+| [[min_age(18) / MinAge(18) / minAge(18)]] [[max_age(60) / MaxAge(60) / maxAge(60)]] | تاریخ تولد کسی با این سن |
 
 در PHP، هر قانون یک متد `JalaliRule` است و برای قانون‌هایی که به‌صورت متن می‌نویسید نام هم دارد: `jalali_after_or_equal:starts_on` به‌جای `JalaliRule::afterOrEqual('starts_on')`.
 
 ### مقدار مقایسه {#values}
 
-`x` می‌تواند فیلدی دیگر ([[&f.StartsOn / "starts_on" / 'starts_on']])، متن یک تاریخ (`"1405/01/01"`) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل `2026-12-26` را نمی‌پذیرند.
+`x` می‌تواند فیلدی دیگر ([["starts_on" / &f.StartsOn / 'starts_on']])، متن یک تاریخ (`"1405/01/01"`) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل `2026-12-26` را نمی‌پذیرند.
 
 تاریخ با لحظه از روی روزش مقایسه می‌شود. اگر برای فیلد تاریخ و ساعت فقط تاریخ فرستاده شود، نیمه‌شب همان روز است و با همان مقایسه می‌شود. در Go قانون `DateTime` را روی فیلد `string` بگذارید، چون `jalali.DateTime` همیشه ساعت دارد.
 
@@ -294,7 +294,7 @@
 | 1405 | 26 |
 | 1406 | 27 |
 
-این روزها از تقویم رسمی هر سال هستند. تعطیلی‌هایی که دولت در طول سال اعلام می‌کند در آن نیست. در سال‌های دیگر فقط تعطیلاتی شناخته می‌شوند که روز شمسی ثابت دارند، مثل نوروز، چون بقیه تابع تقویم قمری هستند. [[HolidaysKnown(1407) / holidays_known(1407) / Jalali::holidaysKnown(1407)]] می‌گوید فهرست یک سال کامل است یا نه.
+این روزها از تقویم رسمی هر سال هستند. تعطیلی‌هایی که دولت در طول سال اعلام می‌کند در آن نیست. در سال‌های دیگر فقط تعطیلاتی شناخته می‌شوند که روز شمسی ثابت دارند، مثل نوروز، چون بقیه تابع تقویم قمری هستند. [[holidays_known(1407) / HolidaysKnown(1407) / Jalali::holidaysKnown(1407)]] می‌گوید فهرست یک سال کامل است یا نه.
 
 ### تغییر فهرست {#change}
 
@@ -349,7 +349,7 @@
 
 {{request-language}}
 
-با [[RegisterLocale / register_locale / Jalali::registerLocale()]] زبان خودتان را اضافه کنید.
+با [[register_locale / RegisterLocale / Jalali::registerLocale()]] زبان خودتان را اضافه کنید.
 
 ## کوئری‌ها {#queries}
 

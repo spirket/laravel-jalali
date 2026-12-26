@@ -214,24 +214,24 @@ Laravel checks a field's type before its rules, and says only that the field is 
 
 | Rule | Requires |
 | --- | --- |
-| [[Date / date() / date()]] | A real Jalali date |
-| [[DateTime / datetime() / dateTime()]] | A real Jalali date with a time |
-| [[Format("d/m/Y") / format(["d/m/Y"]) / format('d/m/Y')]] | Text in one of the layouts |
-| [[After(x) / after(x) / after(x)]] [[AfterOrEqual(x) / after_or_equal(x) / afterOrEqual(x)]] | A date after `x`, or from `x` |
-| [[Before(x) / before(x) / before(x)]] [[BeforeOrEqual(x) / before_or_equal(x) / beforeOrEqual(x)]] | A date before `x`, or up to `x` |
-| [[Equal(x) / equal(x) / equal(x)]] [[NotEqual(x) / not_equal(x) / notEqual(x)]] | The same date as `x`, or another |
-| [[Between(x, y) / between(x, y) / between(x, y)]] | A date from `x` to `y` |
-| [[AfterToday / after_today() / afterToday()]] [[TodayOrAfter / today_or_after() / todayOrAfter()]] | A date after today, or from today |
-| [[BeforeToday / before_today() / beforeToday()]] [[TodayOrBefore / today_or_before() / todayOrBefore()]] | A date before today, or up to today |
-| [[Future / future() / future()]] [[Past / past() / past()]] | A moment after or before now |
-| [[WorkingDay / working_day() / workingDay()]] | A day that is neither in the weekend nor [a holiday](../holidays/) |
-| [[MinAge(18) / min_age(18) / minAge(18)]] [[MaxAge(60) / max_age(60) / maxAge(60)]] | The birthday of someone of that age |
+| [[date() / Date / date()]] | A real Jalali date |
+| [[datetime() / DateTime / dateTime()]] | A real Jalali date with a time |
+| [[format(["d/m/Y"]) / Format("d/m/Y") / format('d/m/Y')]] | Text in one of the layouts |
+| [[after(x) / After(x) / after(x)]] [[after_or_equal(x) / AfterOrEqual(x) / afterOrEqual(x)]] | A date after `x`, or from `x` |
+| [[before(x) / Before(x) / before(x)]] [[before_or_equal(x) / BeforeOrEqual(x) / beforeOrEqual(x)]] | A date before `x`, or up to `x` |
+| [[equal(x) / Equal(x) / equal(x)]] [[not_equal(x) / NotEqual(x) / notEqual(x)]] | The same date as `x`, or another |
+| [[between(x, y) / Between(x, y) / between(x, y)]] | A date from `x` to `y` |
+| [[after_today() / AfterToday / afterToday()]] [[today_or_after() / TodayOrAfter / todayOrAfter()]] | A date after today, or from today |
+| [[before_today() / BeforeToday / beforeToday()]] [[today_or_before() / TodayOrBefore / todayOrBefore()]] | A date before today, or up to today |
+| [[future() / Future / future()]] [[past() / Past / past()]] | A moment after or before now |
+| [[working_day() / WorkingDay / workingDay()]] | A day that is neither in the weekend nor [a holiday](../holidays/) |
+| [[min_age(18) / MinAge(18) / minAge(18)]] [[max_age(60) / MaxAge(60) / maxAge(60)]] | The birthday of someone of that age |
 
 In PHP, each rule is a method of `JalaliRule`, and has a name for rules written as text: `jalali_after_or_equal:starts_on` for `JalaliRule::afterOrEqual('starts_on')`.
 
 ### What a rule compares with {#values}
 
-`x` is another field ([[&f.StartsOn / "starts_on" / 'starts_on']]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
+`x` is another field ([["starts_on" / &f.StartsOn / 'starts_on']]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
 A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
 
@@ -294,7 +294,7 @@ A weekend isn't a holiday by itself. A working day is neither.
 | 1405 | 26 |
 | 1406 | 27 |
 
-These are the days of each year's official calendar. Days off that the government announces during a year aren't in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. [[HolidaysKnown(1407) / holidays_known(1407) / Jalali::holidaysKnown(1407)]] tells whether a year is complete.
+These are the days of each year's official calendar. Days off that the government announces during a year aren't in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. [[holidays_known(1407) / HolidaysKnown(1407) / Jalali::holidaysKnown(1407)]] tells whether a year is complete.
 
 ### Change the list {#change}
 
@@ -349,7 +349,7 @@ Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are i
 
 {{request-language}}
 
-[[RegisterLocale / register_locale / Jalali::registerLocale()]] adds a language of your own.
+[[register_locale / RegisterLocale / Jalali::registerLocale()]] adds a language of your own.
 
 ## Queries {#queries}
 

@@ -4,8 +4,8 @@
 
 ## The guide
 
-- [Jalali dates in Golang with Laravel Go](https://m-negahi.github.io/laravel-jalali/go/index.md): Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
 - [Jalali dates in Rust with Laravel Rust](https://m-negahi.github.io/laravel-jalali/rust/index.md): Jalali (Shamsi, Persian) dates in a Rust application made with Laravel Rust: install the package, then use it in a model, a form, and a query.
+- [Jalali dates in Golang with Laravel Go](https://m-negahi.github.io/laravel-jalali/go/index.md): Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
 - [Jalali dates in Laravel for PHP](https://m-negahi.github.io/laravel-jalali/php/index.md): Jalali (Shamsi, Persian) dates in a Laravel application in PHP: install the package, then use it in a model, a form, a query, and a view.
 - [Install Laravel Jalali in PHP, Go, or Rust](https://m-negahi.github.io/laravel-jalali/install/index.md): Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.
 - [Jalali date fields in Laravel models](https://m-negahi.github.io/laravel-jalali/models/index.md): Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
@@ -24,8 +24,8 @@
 
 ## راهنما
 
-- [تاریخ شمسی در گولنگ (Golang) با لاراول گو](https://m-negahi.github.io/laravel-jalali/fa/go/index.md): تاریخ شمسی (جلالی) در برنامه‌ای که با لاراول گو و زبان گولنگ (Golang) نوشته‌اید: نصب پکیج و استفاده از آن در مدل، فرم و کوئری.
 - [تاریخ شمسی در راست (Rust) با لاراول راست](https://m-negahi.github.io/laravel-jalali/fa/rust/index.md): تاریخ شمسی (جلالی) در برنامه‌ای که با لاراول راست و زبان راست (Rust) نوشته‌اید: نصب پکیج و استفاده از آن در مدل، فرم و کوئری.
+- [تاریخ شمسی در گولنگ (Golang) با لاراول گو](https://m-negahi.github.io/laravel-jalali/fa/go/index.md): تاریخ شمسی (جلالی) در برنامه‌ای که با لاراول گو و زبان گولنگ (Golang) نوشته‌اید: نصب پکیج و استفاده از آن در مدل، فرم و کوئری.
 - [تاریخ شمسی در لاراول PHP](https://m-negahi.github.io/laravel-jalali/fa/php/index.md): تاریخ شمسی (جلالی) در برنامهٔ لاراول PHP: نصب پکیج و استفاده از آن در مدل، فرم، کوئری و Blade.
 - [نصب پکیج تاریخ شمسی در لاراول PHP، Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/install/index.md): پکیج را به برنامهٔ لاراول گو، لاراول راست یا لاراول PHP اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.
 - [تاریخ شمسی در مدل لاراول](https://m-negahi.github.io/laravel-jalali/fa/models/index.md): به فیلد نوع شمسی بدهید. در کد شمسی است و در پایگاه داده میلادی.

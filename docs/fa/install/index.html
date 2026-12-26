@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-code="go">
+<html lang="fa" dir="rtl" data-code="rust">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
   <script src="../../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
-        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../../install/" lang="en" hreflang="en">English</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="راهنما">
-        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/" aria-current="page">نصب</a></li></ul>
+        <strong>شروع</strong><ul><li><a href="../rust/">لاراول راست</a></li><li><a href="../go/">لاراول گو</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/" aria-current="page">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
         <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
@@ -64,10 +64,18 @@
       <p class="lead">پکیج را به برنامهٔ لاراول گو، لاراول راست یا لاراول PHP اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.</p>
       <div class="text">
 <h2 id="get"><a href="#get">دریافت پکیج</a></h2>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">go get github.com/m-negahi/laravel-jalali</code></pre><pre class="rust" tabindex="0"><code dir="ltr">cargo add laravel-jalali</code></pre><pre class="php" tabindex="0"><code dir="ltr">composer require m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code dir="ltr">cargo add laravel-jalali</code></pre><pre class="go" tabindex="0"><code dir="ltr">go get github.com/m-negahi/laravel-jalali</code></pre><pre class="php" tabindex="0"><code dir="ltr">composer require m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="register"><a href="#register">معرفی به برنامه</a></h2>
 <p>پکیج را به برنامه اضافه کنید. در PHP، لاراول خودش آن را پیدا می‌کند:</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">import</span> (
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel::foundation::ApplicationBuilder;
+<span class="hljs-keyword">use</span> laravel_jalali::JalaliServiceProvider;
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">configure</span>() <span class="hljs-punctuation">-&gt;</span> ApplicationBuilder {
+    Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_providers</span>(|providers| {
+        providers.<span class="hljs-title function_ invoke__">add</span>(JalaliServiceProvider);
+    })
+}</code></pre><pre class="go" tabindex="0"><code><span class="hljs-keyword">import</span> (
 	laravel <span class="hljs-string">&quot;go.laravel.com&quot;</span>
 
 	jalali <span class="hljs-string">&quot;github.com/m-negahi/laravel-jalali&quot;</span>
@@ -77,14 +85,6 @@
 	<span class="hljs-keyword">return</span> laravel.Options{
 		Packages: []laravel.Package{jalali.New()},
 	}
-}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
-<span class="hljs-keyword">use</span> laravel::foundation::ApplicationBuilder;
-<span class="hljs-keyword">use</span> laravel_jalali::JalaliServiceProvider;
-
-<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">configure</span>() <span class="hljs-punctuation">-&gt;</span> ApplicationBuilder {
-    Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_providers</span>(|providers| {
-        providers.<span class="hljs-title function_ invoke__">add</span>(JalaliServiceProvider);
-    })
 }</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// Nothing to do: Laravel finds the package by itself.</span>
 <span class="hljs-comment">// For a file with its settings: php artisan vendor:publish --tag=jalali-config</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="settings"><a href="#settings">تنظیمات</a></h2>
@@ -130,14 +130,14 @@
 
 <h2 id="weekend"><a href="#weekend">آخر هفته</a></h2>
 <p>آخر هفته پنجشنبه و جمعه است. برای تغییر آن:</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">jalali.New(<span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(cfg *jalali.Config)</span></span> {
-	cfg.Weekend = []jalali.Weekday{jalali.Friday}
-})</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliConfig, Weekday};
 
 Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_config</span>(|config, _env| {
     config.section_mut::&lt;JalaliConfig&gt;().weekend = <span class="hljs-built_in">vec!</span>[Weekday::Friday];
-});</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// config/jalali.php</span>
+});</code></pre><pre class="go" tabindex="0"><code dir="ltr">jalali.New(<span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(cfg *jalali.Config)</span></span> {
+	cfg.Weekend = []jalali.Weekday{jalali.Friday}
+})</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// config/jalali.php</span>
 <span class="hljs-keyword">return</span> [
     <span class="hljs-string">&#x27;weekend&#x27;</span> =&gt; [<span class="hljs-string">&#x27;friday&#x27;</span>],
 ];</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>

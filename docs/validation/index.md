@@ -4,23 +4,6 @@ Refuse a day that doesn't exist, compare it with another field, or ask for a wor
 
 ## A form
 
-```go
-type StoreBooking struct {
-	StartsOn jalali.Date  `json:"starts_on"`
-	EndsOn   *jalali.Date `json:"ends_on"`
-	Birthday string       `json:"birthday"`
-}
-
-func (f *StoreBooking) Rules() validation.Rules {
-	return validation.For(f,
-		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
-		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
-		jrule.Field(&f.Birthday, rule.Required,
-			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
-	)
-}
-```
-
 ```rust
 use laravel_jalali::{JalaliDate, jrule};
 
@@ -50,6 +33,23 @@ pub struct StoreBooking {
 }
 ```
 
+```go
+type StoreBooking struct {
+	StartsOn jalali.Date  `json:"starts_on"`
+	EndsOn   *jalali.Date `json:"ends_on"`
+	Birthday string       `json:"birthday"`
+}
+
+func (f *StoreBooking) Rules() validation.Rules {
+	return validation.For(f,
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.Birthday, rule.Required,
+			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
+	)
+}
+```
+
 ```php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
@@ -76,24 +76,24 @@ Laravel checks a field's type before its rules, and says only that the field is 
 
 | Rule | Requires |
 | --- | --- |
-| `Date` (Go), `date()` (Rust), `date()` (PHP) | A real Jalali date |
-| `DateTime` (Go), `datetime()` (Rust), `dateTime()` (PHP) | A real Jalali date with a time |
-| `Format("d/m/Y")` (Go), `format(["d/m/Y"])` (Rust), `format('d/m/Y')` (PHP) | Text in one of the layouts |
-| `After(x)` (Go), `after(x)` (Rust), `after(x)` (PHP) `AfterOrEqual(x)` (Go), `after_or_equal(x)` (Rust), `afterOrEqual(x)` (PHP) | A date after `x`, or from `x` |
-| `Before(x)` (Go), `before(x)` (Rust), `before(x)` (PHP) `BeforeOrEqual(x)` (Go), `before_or_equal(x)` (Rust), `beforeOrEqual(x)` (PHP) | A date before `x`, or up to `x` |
-| `Equal(x)` (Go), `equal(x)` (Rust), `equal(x)` (PHP) `NotEqual(x)` (Go), `not_equal(x)` (Rust), `notEqual(x)` (PHP) | The same date as `x`, or another |
-| `Between(x, y)` (Go), `between(x, y)` (Rust), `between(x, y)` (PHP) | A date from `x` to `y` |
-| `AfterToday` (Go), `after_today()` (Rust), `afterToday()` (PHP) `TodayOrAfter` (Go), `today_or_after()` (Rust), `todayOrAfter()` (PHP) | A date after today, or from today |
-| `BeforeToday` (Go), `before_today()` (Rust), `beforeToday()` (PHP) `TodayOrBefore` (Go), `today_or_before()` (Rust), `todayOrBefore()` (PHP) | A date before today, or up to today |
-| `Future` (Go), `future()` (Rust), `future()` (PHP) `Past` (Go), `past()` (Rust), `past()` (PHP) | A moment after or before now |
-| `WorkingDay` (Go), `working_day()` (Rust), `workingDay()` (PHP) | A day that is neither in the weekend nor [a holiday](../holidays/) |
-| `MinAge(18)` (Go), `min_age(18)` (Rust), `minAge(18)` (PHP) `MaxAge(60)` (Go), `max_age(60)` (Rust), `maxAge(60)` (PHP) | The birthday of someone of that age |
+| `date()` (Rust), `Date` (Go), `date()` (PHP) | A real Jalali date |
+| `datetime()` (Rust), `DateTime` (Go), `dateTime()` (PHP) | A real Jalali date with a time |
+| `format(["d/m/Y"])` (Rust), `Format("d/m/Y")` (Go), `format('d/m/Y')` (PHP) | Text in one of the layouts |
+| `after(x)` (Rust), `After(x)` (Go), `after(x)` (PHP) `after_or_equal(x)` (Rust), `AfterOrEqual(x)` (Go), `afterOrEqual(x)` (PHP) | A date after `x`, or from `x` |
+| `before(x)` (Rust), `Before(x)` (Go), `before(x)` (PHP) `before_or_equal(x)` (Rust), `BeforeOrEqual(x)` (Go), `beforeOrEqual(x)` (PHP) | A date before `x`, or up to `x` |
+| `equal(x)` (Rust), `Equal(x)` (Go), `equal(x)` (PHP) `not_equal(x)` (Rust), `NotEqual(x)` (Go), `notEqual(x)` (PHP) | The same date as `x`, or another |
+| `between(x, y)` (Rust), `Between(x, y)` (Go), `between(x, y)` (PHP) | A date from `x` to `y` |
+| `after_today()` (Rust), `AfterToday` (Go), `afterToday()` (PHP) `today_or_after()` (Rust), `TodayOrAfter` (Go), `todayOrAfter()` (PHP) | A date after today, or from today |
+| `before_today()` (Rust), `BeforeToday` (Go), `beforeToday()` (PHP) `today_or_before()` (Rust), `TodayOrBefore` (Go), `todayOrBefore()` (PHP) | A date before today, or up to today |
+| `future()` (Rust), `Future` (Go), `future()` (PHP) `past()` (Rust), `Past` (Go), `past()` (PHP) | A moment after or before now |
+| `working_day()` (Rust), `WorkingDay` (Go), `workingDay()` (PHP) | A day that is neither in the weekend nor [a holiday](../holidays/) |
+| `min_age(18)` (Rust), `MinAge(18)` (Go), `minAge(18)` (PHP) `max_age(60)` (Rust), `MaxAge(60)` (Go), `maxAge(60)` (PHP) | The birthday of someone of that age |
 
 In PHP, each rule is a method of `JalaliRule`, and has a name for rules written as text: `jalali_after_or_equal:starts_on` for `JalaliRule::afterOrEqual('starts_on')`.
 
 ## What a rule compares with
 
-`x` is another field (`&f.StartsOn` (Go), `"starts_on"` (Rust), `'starts_on'` (PHP)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
+`x` is another field (`"starts_on"` (Rust), `&f.StartsOn` (Go), `'starts_on'` (PHP)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
 A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
 

@@ -4,16 +4,6 @@ Show a date in the layout, the digits, and the language that your readers expect
 
 ## Show a date
 
-```go
-moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30
-moment.Format("l j F Y")                      // => شنبه 5 دی 1405
-moment.Format("%d %B %Y")                     // => 05 دی 1405
-moment.FormatWord("l jS F Y")                 // => شنبه پنجم دی یک هزار و چهارصد و پنج
-moment.FormatIn(jalali.English, "l jS F Y")   // => Saturday 5th Dey 1405
-jalali.ToPersianDigits(moment.Format("Y/m/d")) // => ۱۴۰۵/۱۰/۰۵
-jalali.NumberToWords(1250000, jalali.Persian) // => یک میلیون و دویست و پنجاه هزار
-```
-
 ```rust
 use laravel_jalali::{Locale, number_to_words, to_persian_digits};
 
@@ -24,6 +14,16 @@ moment.format_word("l jS F Y");               // => شنبه پنجم دی یک 
 moment.format_in(&Locale::ENGLISH, "l jS F Y"); // => Saturday 5th Dey 1405
 to_persian_digits(&moment.format("Y/m/d"));   // => ۱۴۰۵/۱۰/۰۵
 number_to_words(1_250_000, &Locale::PERSIAN); // => یک میلیون و دویست و پنجاه هزار
+```
+
+```go
+moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30
+moment.Format("l j F Y")                      // => شنبه 5 دی 1405
+moment.Format("%d %B %Y")                     // => 05 دی 1405
+moment.FormatWord("l jS F Y")                 // => شنبه پنجم دی یک هزار و چهارصد و پنج
+moment.FormatIn(jalali.English, "l jS F Y")   // => Saturday 5th Dey 1405
+jalali.ToPersianDigits(moment.Format("Y/m/d")) // => ۱۴۰۵/۱۰/۰۵
+jalali.NumberToWords(1250000, jalali.Persian) // => یک میلیون و دویست و پنجاه هزار
 ```
 
 ```php
@@ -62,16 +62,16 @@ A backslash keeps a letter as it is, and strftime's `%Y` and `%B` work too.
 
 Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are included. Dates use the package's language unless you name another, such as the request's:
 
-```go
-order.PaidAt.FormatIn(jalali.LocaleOf(ctx), "l j F Y")
-order.PaidAt.ForHumansIn(ctx, jalali.LocaleOf(ctx))
-```
-
 ```rust
 use laravel_jalali::Locale;
 
 order.paid_at.format_in(&Locale::current(), "l j F Y");
 order.paid_at.for_humans_in(&Locale::current());
+```
+
+```go
+order.PaidAt.FormatIn(jalali.LocaleOf(ctx), "l j F Y")
+order.PaidAt.ForHumansIn(ctx, jalali.LocaleOf(ctx))
 ```
 
 ```php
@@ -81,5 +81,5 @@ $user->paid_at->format('l j F Y', Jalali::currentLocale());
 $user->paid_at->forHumans(Jalali::currentLocale());
 ```
 
-`RegisterLocale` (Go), `register_locale` (Rust), `Jalali::registerLocale()` (PHP) adds a language of your own.
+`register_locale` (Rust), `RegisterLocale` (Go), `Jalali::registerLocale()` (PHP) adds a language of your own.
 

@@ -38,11 +38,11 @@ const languages = {
       ai: "Use Laravel Jalali with AI agents",
       questions: "Common questions about Jalali dates in Laravel",
     },
-    headline: "Jalali dates for Laravel in Go, Rust, and PHP",
+    headline: "Jalali dates for Laravel in Rust, Go, and PHP",
     startWith: "Start with",
     lead: "Shamsi in your models, forms, and pages. Gregorian in your database.",
     groups: {
-      "Get started": ["go", "rust", "php", "install"],
+      "Get started": ["rust", "go", "php", "install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
       Reference: ["testing", "reliability", "ai", "questions"],
@@ -121,11 +121,11 @@ const languages = {
       ai: "استفاده از پکیج با هوش مصنوعی",
       questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
     },
-    headline: "تاریخ شمسی برای لاراول گو، راست و PHP",
+    headline: "تاریخ شمسی برای لاراول راست، گو و PHP",
     startWith: "شروع با",
     lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.",
     groups: {
-      شروع: ["go", "rust", "php", "install"],
+      شروع: ["rust", "go", "php", "install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
       مرجع: ["testing", "reliability", "ai", "questions"],
@@ -181,7 +181,9 @@ const languages = {
 };
 
 // The languages of the code, in the order of their tabs.
-const codes = { go: "Go", rust: "Rust", php: "PHP" };
+// In the order of every menu. A new visitor sees the first one.
+const codes = { rust: "Rust", go: "Go", php: "PHP" };
+const firstCode = Object.keys(codes)[0];
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -201,7 +203,9 @@ const copyButton = (text) => `<button type="button" class="copy" aria-label="${t
 
 // figure shows a snippet in the chosen language, or in the only one that the page is about.
 function figure(name, text, only) {
-  const panels = (only ? [only] : Object.keys(codes)).map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
+  const panels = (only ? [only] : Object.keys(codes)).map(
+    (id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`,
+  );
 
   return `<figure class="code" dir="ltr">${panels.join("")}${copyButton(text)}</figure>`;
 }
@@ -210,7 +214,9 @@ function figure(name, text, only) {
 function languageSwitch(text, label = "") {
   const button = (id, name) => `<button type="button" data-code="${id}">${label}${name}</button>`;
 
-  return `<div class="switch" role="group" aria-label="${text.language}" dir="ltr">${Object.entries(codes).map(([id, name]) => button(id, name)).join("")}</div>`;
+  return `<div class="switch" role="group" aria-label="${text.language}" dir="ltr">${Object.entries(codes)
+    .map(([id, name]) => button(id, name))
+    .join("")}</div>`;
 }
 
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg>`;
@@ -249,7 +255,13 @@ function board(text) {
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
-            ${output("code", text.code, Object.keys(codes).map((id) => `<b class="${id}"></b>`).join(""))}
+            ${output(
+              "code",
+              text.code,
+              Object.keys(codes)
+                .map((id) => `<b class="${id}"></b>`)
+                .join(""),
+            )}
             ${output("long", text.long)}
             ${output("stored", text.stored)}
           </div>
@@ -290,7 +302,12 @@ function article(page, text) {
     })
     .replace("<p>{{board}}</p>", () => board(text))
     .replace(/<p>\{\{([a-z-]+)(?: (go|rust|php))?\}\}<\/p>/g, (_, name, only) => figure(name, text, only))
-    .replace(/\[\[(.*?)\]\]/g, (_, names) => names.split(" / ").map((name, i) => `<code class="${Object.keys(codes)[i]}">${name}</code>`).join(""))
+    .replace(/\[\[(.*?)\]\]/g, (_, names) =>
+      names
+        .split(" / ")
+        .map((name, i) => `<code class="${Object.keys(codes)[i]}">${name}</code>`)
+        .join(""),
+    )
     // Text to paste somewhere, such as a prompt.
     .replace(
       /<pre><code class="language-text">([^]*?)<\/code><\/pre>/g,
@@ -321,7 +338,12 @@ function written(source) {
         .map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${snippets[name][language]}\n\`\`\``)
         .join("\n\n"),
     )
-    .replace(/\[\[(.*?)\]\]/g, (_, names) => names.split(" / ").map((name, i) => `\`${name}\` (${Object.values(codes)[i]})`).join(", "))
+    .replace(/\[\[(.*?)\]\]/g, (_, names) =>
+      names
+        .split(" / ")
+        .map((name, i) => `\`${name}\` (${Object.values(codes)[i]})`)
+        .join(", "),
+    )
     .replace(/^<div class="note (go|rust|php)">$/gm, (_, language) => `In ${codes[language]}:`)
     .replace(/^<\/div>\n\n/gm, "");
 }
@@ -422,7 +444,7 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
   const home = at ? "../" : "./";
 
   return `<!doctype html>
-<html lang="${id}" dir="${text.dir}" data-code="${about(at) ?? "go"}"${about(at) ? " data-about" : ""}>
+<html lang="${id}" dir="${text.dir}" data-code="${about(at) ?? firstCode}"${about(at) ? " data-about" : ""}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -451,7 +473,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ${JSON.stringify(Object.keys(codes)).replace(/"/g, "'")}.includes(code) ? code : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ${JSON.stringify(Object.keys(codes)).replace(/"/g, "'")}.includes(code) ? code : "${firstCode}"; } catch {}</script>
   <script src="${up}site.js" defer></script>
 </head>
 <body class="${kind}" data-home="${home}">
@@ -495,7 +517,9 @@ function homePage(id, pages) {
   const features = text.features
     .map(([page, name, line]) => `<li><a href="${page}/"><strong>${name}</strong><span>${line}</span></a></li>`)
     .join("\n        ");
-  const install = Object.keys(codes).map((language) => `<code class="${language}">${escape(snippets.install[language])}</code>`).join("");
+  const install = Object.keys(codes)
+    .map((language) => `<code class="${language}">${escape(snippets.install[language])}</code>`)
+    .join("");
 
   return layout(id, {
     title: text.title,
@@ -506,7 +530,11 @@ function homePage(id, pages) {
       <div class="promise">
         <h1>${text.headline}</h1>
         <p>${text.lead}</p>
-        ${Object.entries(codes).map(([language, name]) => `<a class="button ${language}" href="${language}/">${text.startWith} Laravel ${name}${icons.forward}</a>`).join("")}
+        ${Object.entries(codes)
+          .map(
+            ([language, name]) => `<a class="button ${language}" href="${language}/">${text.startWith} Laravel ${name}${icons.forward}</a>`,
+          )
+          .join("")}
       </div>
       <div class="try">
         <p>${text.choose}</p>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-code="go">
+<html lang="en" dir="ltr" data-code="rust">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,11 +25,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4iU3G0feBYr8rqGeX7zXVyw69U">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m-negahi.github.io/laravel-jalali/#site","name":"laravel-jalali","alternateName":"Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust","url":"https://m-negahi.github.io/laravel-jalali/","inLanguage":"en"},{"@type":"SoftwareSourceCode","@id":"https://m-negahi.github.io/laravel-jalali/#package","name":"laravel-jalali","alternateName":["Laravel Jalali","Laravel Shamsi","تاریخ شمسی لاراول"],"description":"Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.","url":"https://m-negahi.github.io/laravel-jalali/","codeRepository":"https://github.com/m-negahi/laravel-jalali","programmingLanguage":["Go","Rust","PHP"],"license":"https://opensource.org/license/mit","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m-negahi.github.io/laravel-jalali/#site","name":"laravel-jalali","alternateName":"Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust","url":"https://m-negahi.github.io/laravel-jalali/","inLanguage":"en"},{"@type":"SoftwareSourceCode","@id":"https://m-negahi.github.io/laravel-jalali/#package","name":"laravel-jalali","alternateName":["Laravel Jalali","Laravel Shamsi","تاریخ شمسی لاراول"],"description":"Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.","url":"https://m-negahi.github.io/laravel-jalali/","codeRepository":"https://github.com/m-negahi/laravel-jalali","programmingLanguage":["Rust","Go","PHP"],"license":"https://opensource.org/license/mit","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"}}]}</script>
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
   <script src="site.js" defer></script>
 </head>
 <body class="home" data-home="./">
@@ -44,7 +44,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="fa/" lang="fa" hreflang="fa">فارسی</a>
         
@@ -54,24 +54,15 @@
   <main id="content">
     <section class="hero">
       <div class="promise">
-        <h1>Jalali dates for Laravel in Go, Rust, and PHP</h1>
+        <h1>Jalali dates for Laravel in Rust, Go, and PHP</h1>
         <p>Shamsi in your models, forms, and pages. Gregorian in your database.</p>
-        <a class="button go" href="go/">Start with Laravel Go<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button rust" href="rust/">Start with Laravel Rust<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button php" href="php/">Start with Laravel PHP<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        <a class="button rust" href="rust/">Start with Laravel Rust<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button go" href="go/">Start with Laravel Go<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button php" href="php/">Start with Laravel PHP<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
       </div>
       <div class="try">
         <p>Choose your language. Every example follows it.</p>
-        <div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Laravel Go</button><button type="button" data-code="rust">Laravel Rust</button><button type="button" data-code="php">Laravel PHP</button></div>
-        <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><code class="php">composer require m-negahi/laravel-jalali</code><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></div>
-        <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
-	model.Model
-
-	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
-	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
-	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
-	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
-	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
-	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
-}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
+        <div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="rust">Laravel Rust</button><button type="button" data-code="go">Laravel Go</button><button type="button" data-code="php">Laravel PHP</button></div>
+        <div class="command" dir="ltr"><code class="rust">cargo add laravel-jalali</code><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="php">composer require m-negahi/laravel-jalali</code><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></div>
+        <figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
 
 <span class="hljs-meta">#[model]</span>
@@ -82,6 +73,15 @@
     <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
     <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
     <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+	model.Model
+
+	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
+	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
 }</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDateTime</span>;
@@ -120,7 +120,7 @@
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
-            <button type="button" class="output" data-output="code"><span>Code</span><b class="go"></b><b class="rust"></b><b class="php"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="code"><span>Code</span><b class="rust"></b><b class="go"></b><b class="php"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
             <button type="button" class="output" data-output="long"><span>Text</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
             <button type="button" class="output" data-output="stored"><span>Database</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
           </div>
@@ -142,7 +142,7 @@
     <section class="index" id="guide">
       <h2>The guide</h2>
       <div>
-        <div><h3>Get started</h3><ul><li><a href="go/">Laravel Go</a></li><li><a href="rust/">Laravel Rust</a></li><li><a href="php/">Laravel PHP</a></li><li><a href="install/">Install</a></li></ul></div>
+        <div><h3>Get started</h3><ul><li><a href="rust/">Laravel Rust</a></li><li><a href="go/">Laravel Go</a></li><li><a href="php/">Laravel PHP</a></li><li><a href="install/">Install</a></li></ul></div>
         <div><h3>In your application</h3><ul><li><a href="models/">Models</a></li><li><a href="validation/">Validation</a></li><li><a href="queries/">Queries</a></li><li><a href="views/">Views</a></li></ul></div>
         <div><h3>Dates</h3><ul><li><a href="dates/">Dates</a></li><li><a href="formatting/">Formatting</a></li><li><a href="holidays/">Holidays</a></li><li><a href="convert/">Convert dates</a></li><li><a href="calendar/">The calendar</a></li></ul></div>
         <div><h3>Reference</h3><ul><li><a href="testing/">Tests</a></li><li><a href="reliability/">Reliability</a></li><li><a href="ai/">AI agents</a></li><li><a href="questions/">Common questions</a></li></ul></div>

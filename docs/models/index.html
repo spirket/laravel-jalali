@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-code="go">
+<html lang="en" dir="ltr" data-code="rust">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/models/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/" aria-current="page">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
@@ -65,16 +65,7 @@
       <div class="text">
 <h2 id="fields"><a href="#fields">Fields</a></h2>
 <p>There is no accessor or mutator to write. The field&#39;s type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
-	model.Model
-
-	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
-	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
-	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
-	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
-	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
-	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
-}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
 
 <span class="hljs-meta">#[model]</span>
@@ -85,6 +76,15 @@
     <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
     <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
     <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+	model.Model
+
+	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
+	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
 }</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDateTime</span>;
@@ -100,19 +100,7 @@
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="save"><a href="#save">Save and change</a></h2>
 <p>The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the database&#39;s own date functions keep working.</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Register</span><span class="hljs-params">(ctx context.Context)</span></span> <span class="hljs-type">error</span> {
-	birthday, err := jalali.ParseDate(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)
-	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-		<span class="hljs-keyword">return</span> err
-	}
-	user := User{Name: <span class="hljs-string">&quot;Sara&quot;</span>, Birthday: &amp;birthday, PaidAt: jalali.Now(ctx)}
-	<span class="hljs-keyword">if</span> err := model.Create(ctx, &amp;user); err != <span class="hljs-literal">nil</span> { <span class="hljs-comment">// stores 1991-08-03</span>
-		<span class="hljs-keyword">return</span> err
-	}
-
-	birthday = birthday.AddYears(<span class="hljs-number">1</span>)
-	<span class="hljs-keyword">return</span> model.Save(ctx, &amp;user) <span class="hljs-comment">// stores 1992-08-03</span>
-}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::{create, update};
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::{create, update};
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">register</span>() <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
@@ -127,6 +115,18 @@
     update!(user { birthday: birthday.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>) }).<span class="hljs-keyword">await</span>?; <span class="hljs-comment">// stores 1992-08-03</span>
 
     <span class="hljs-title function_ invoke__">Ok</span>(())
+}</code></pre><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Register</span><span class="hljs-params">(ctx context.Context)</span></span> <span class="hljs-type">error</span> {
+	birthday, err := jalali.ParseDate(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+	user := User{Name: <span class="hljs-string">&quot;Sara&quot;</span>, Birthday: &amp;birthday, PaidAt: jalali.Now(ctx)}
+	<span class="hljs-keyword">if</span> err := model.Create(ctx, &amp;user); err != <span class="hljs-literal">nil</span> { <span class="hljs-comment">// stores 1991-08-03</span>
+		<span class="hljs-keyword">return</span> err
+	}
+
+	birthday = birthday.AddYears(<span class="hljs-number">1</span>)
+	<span class="hljs-keyword">return</span> model.Save(ctx, &amp;user) <span class="hljs-comment">// stores 1992-08-03</span>
 }</code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$user</span> = <span class="hljs-title class_">User</span>::<span class="hljs-title function_ invoke__">create</span>([
     <span class="hljs-string">&#x27;name&#x27;</span> =&gt; <span class="hljs-string">&#x27;Sara&#x27;</span>,
     <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-string">&#x27;۱۳۷۰/۰۵/۱۲&#x27;</span>, <span class="hljs-comment">// stores 1991-08-03</span>
@@ -150,31 +150,31 @@
 
 <h2 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h2>
 <p>Convert a value where you show it:</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">paid := jalali.From(order.CreatedAt)       <span class="hljs-comment">// from time.Time</span>
-day := jalali.FromDate(order.ShippedOn)    <span class="hljs-comment">// from date.Date</span>
-
-paid.Time()     <span class="hljs-comment">// back to time.Time</span>
-day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::ToJalali;
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::ToJalali;
 
 <span class="hljs-keyword">let</span> <span class="hljs-variable">paid</span> = order.created_at.<span class="hljs-title function_ invoke__">to_jalali</span>();  <span class="hljs-comment">// from Timestamp</span>
 <span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
 
 paid.<span class="hljs-title function_ invoke__">timestamp</span>(); <span class="hljs-comment">// back to Timestamp</span>
-day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$paid</span> = <span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-variable">$order</span>-&gt;created_at); <span class="hljs-comment">// from Carbon</span>
+day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><pre class="go" tabindex="0"><code dir="ltr">paid := jalali.From(order.CreatedAt)       <span class="hljs-comment">// from time.Time</span>
+day := jalali.FromDate(order.ShippedOn)    <span class="hljs-comment">// from date.Date</span>
+
+paid.Time()     <span class="hljs-comment">// back to time.Time</span>
+day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$paid</span> = <span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-variable">$order</span>-&gt;created_at); <span class="hljs-comment">// from Carbon</span>
 
 <span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d H:i&#x27;</span>);
 <span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">toCarbon</span>();                  <span class="hljs-comment">// back to Carbon</span>
 <span class="hljs-variable">$paid</span>-&gt;date-&gt;<span class="hljs-title function_ invoke__">toGregorian</span>();         <span class="hljs-comment">// 2026-12-26</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="json"><a href="#json">JSON</a></h2>
 <p>A Jalali field is written as <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>, and read back from any form that parsing accepts. For fields with Laravel&#39;s own types:</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
-<span class="hljs-keyword">return</span> web.JSON(jalali.JSON(orders))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
 
 <span class="hljs-meta">#[derive(serde::Serialize)]</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
     <span class="hljs-meta">#[serde(with = <span class="hljs-string">&quot;laravel_jalali::as_jalali&quot;</span>)]</span>
     shipped_at: <span class="hljs-type">Option</span>&lt;Timestamp&gt;,
-}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+}</code></pre><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
+<span class="hljs-keyword">return</span> web.JSON(jalali.JSON(orders))</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">SerializesJalaliDates</span>;
 
 <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Invoice</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Model</span>

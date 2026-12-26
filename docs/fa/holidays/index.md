@@ -4,16 +4,16 @@
 
 ## بررسی یک روز
 
-```go
-jalali.D(1405, 10, 16).IsHoliday()    // => true
-jalali.D(1405, 10, 16).Holiday()      // => مبعث پیامبر اکرم (ص)
-jalali.D(1405, 10, 16).IsWorkingDay() // => false
-```
-
 ```rust
 jalali!(1405/10/16).is_holiday();     // => true
 jalali!(1405/10/16).is_working_day(); // => false
 jalali!(1405/10/16).holiday();        // Some("مبعث پیامبر اکرم (ص)")
+```
+
+```go
+jalali.D(1405, 10, 16).IsHoliday()    // => true
+jalali.D(1405, 10, 16).Holiday()      // => مبعث پیامبر اکرم (ص)
+jalali.D(1405, 10, 16).IsWorkingDay() // => false
 ```
 
 ```php
@@ -26,15 +26,6 @@ JalaliDate::of(1405, 10, 16)->isWorkingDay(); // => false
 
 ## روزهای کاری
 
-```go
-// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
-jalali.D(1405, 10, 15).AddWorkingDays(1)  // => 1405-10-19
-jalali.D(1405, 10, 19).AddWorkingDays(-1) // => 1405-10-15
-
-jalali.MonthPeriod(1405, 10).WorkingDays() // => 20
-jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
-```
-
 ```rust
 // 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
 jalali!(1405/10/15).add_working_days(1);  // => 1405-10-19
@@ -42,6 +33,15 @@ jalali!(1405/10/19).add_working_days(-1); // => 1405-10-15
 
 Period::month(1405, 10).working_days(); // => 20
 Period::month(1405, 10).holidays();     // the date and the name of each
+```
+
+```go
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+jalali.D(1405, 10, 15).AddWorkingDays(1)  // => 1405-10-19
+jalali.D(1405, 10, 19).AddWorkingDays(-1) // => 1405-10-15
+
+jalali.MonthPeriod(1405, 10).WorkingDays() // => 20
+jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
 ```
 
 ```php
@@ -62,7 +62,7 @@ Period::month(1405, 10)->holidays();    // the date and the name of each
 | 1405 | 26 |
 | 1406 | 27 |
 
-این روزها از تقویم رسمی هر سال هستند. تعطیلی‌هایی که دولت در طول سال اعلام می‌کند در آن نیست. در سال‌های دیگر فقط تعطیلاتی شناخته می‌شوند که روز شمسی ثابت دارند، مثل نوروز، چون بقیه تابع تقویم قمری هستند. `HolidaysKnown(1407)` (Go), `holidays_known(1407)` (Rust), `Jalali::holidaysKnown(1407)` (PHP) می‌گوید فهرست یک سال کامل است یا نه.
+این روزها از تقویم رسمی هر سال هستند. تعطیلی‌هایی که دولت در طول سال اعلام می‌کند در آن نیست. در سال‌های دیگر فقط تعطیلاتی شناخته می‌شوند که روز شمسی ثابت دارند، مثل نوروز، چون بقیه تابع تقویم قمری هستند. `holidays_known(1407)` (Rust), `HolidaysKnown(1407)` (Go), `Jalali::holidaysKnown(1407)` (PHP) می‌گوید فهرست یک سال کامل است یا نه.
 
 ## تغییر فهرست
 
@@ -79,13 +79,6 @@ Period::month(1405, 10)->holidays();    // the date and the name of each
 
 یا روزها را در پایگاه داده نگه دارید و هنگام شروع برنامه و هر بار که عوض شدند به پکیج بدهید:
 
-```go
-err := jalali.SetHolidays(map[jalali.Date]string{
-	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
-	jalali.D(1406, 1, 14): "",            // a holiday to remove
-})
-```
-
 ```rust
 use laravel_jalali::{jalali, set_holidays};
 
@@ -93,6 +86,13 @@ set_holidays([
     (jalali!(1406/2/5), "سالگرد شرکت"), // a day off to add
     (jalali!(1406/1/14), ""),           // a holiday to remove
 ]);
+```
+
+```go
+err := jalali.SetHolidays(map[jalali.Date]string{
+	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
+	jalali.D(1406, 1, 14): "",            // a holiday to remove
+})
 ```
 
 ```php

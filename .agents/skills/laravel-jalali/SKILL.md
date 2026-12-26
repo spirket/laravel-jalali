@@ -22,15 +22,27 @@ The package has the same features in Go (`github.com/m-negahi/laravel-jalali`), 
 ## Install
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
-```
-
-```sh
 cargo add laravel-jalali
 ```
 
 ```sh
+go get github.com/m-negahi/laravel-jalali
+```
+
+```sh
 composer require m-negahi/laravel-jalali
+```
+
+```rust
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::JalaliServiceProvider;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure().with_providers(|providers| {
+        providers.add(JalaliServiceProvider);
+    })
+}
 ```
 
 ```go
@@ -47,37 +59,12 @@ func Options() laravel.Options {
 }
 ```
 
-```rust
-use laravel::Application;
-use laravel::foundation::ApplicationBuilder;
-use laravel_jalali::JalaliServiceProvider;
-
-pub fn configure() -> ApplicationBuilder {
-    Application::configure().with_providers(|providers| {
-        providers.add(JalaliServiceProvider);
-    })
-}
-```
-
 ```php
 // Nothing to do: Laravel finds the package by itself.
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
 ## Models
-
-```go
-type User struct {
-	model.Model
-
-	ID        int64           `json:"id"`
-	Name      string          `json:"name"`
-	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
-	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
-	CreatedAt time.Time       `json:"-"`
-	UpdatedAt time.Time       `json:"-"`
-}
-```
 
 ```rust
 use laravel::model::model;
@@ -94,6 +81,19 @@ pub struct User {
 }
 ```
 
+```go
+type User struct {
+	model.Model
+
+	ID        int64           `json:"id"`
+	Name      string          `json:"name"`
+	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
+	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
+	CreatedAt time.Time       `json:"-"`
+	UpdatedAt time.Time       `json:"-"`
+}
+```
+
 ```php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
@@ -107,22 +107,6 @@ class User extends Model
         'birthday' => JalaliDate::class,    // DATE, may be NULL
         'paid_at' => JalaliDateTime::class, // TIMESTAMP
     ];
-}
-```
-
-```go
-func Register(ctx context.Context) error {
-	birthday, err := jalali.ParseDate("۱۳۷۰/۰۵/۱۲")
-	if err != nil {
-		return err
-	}
-	user := User{Name: "Sara", Birthday: &birthday, PaidAt: jalali.Now(ctx)}
-	if err := model.Create(ctx, &user); err != nil { // stores 1991-08-03
-		return err
-	}
-
-	birthday = birthday.AddYears(1)
-	return model.Save(ctx, &user) // stores 1992-08-03
 }
 ```
 
@@ -145,6 +129,22 @@ async fn register() -> laravel::Result<()> {
 }
 ```
 
+```go
+func Register(ctx context.Context) error {
+	birthday, err := jalali.ParseDate("۱۳۷۰/۰۵/۱۲")
+	if err != nil {
+		return err
+	}
+	user := User{Name: "Sara", Birthday: &birthday, PaidAt: jalali.Now(ctx)}
+	if err := model.Create(ctx, &user); err != nil { // stores 1991-08-03
+		return err
+	}
+
+	birthday = birthday.AddYears(1)
+	return model.Save(ctx, &user) // stores 1992-08-03
+}
+```
+
 ```php
 $user = User::create([
     'name' => 'Sara',
@@ -158,14 +158,6 @@ $user->birthday->age();
 $user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-03
 ```
 
-```go
-paid := jalali.From(order.CreatedAt)       // from time.Time
-day := jalali.FromDate(order.ShippedOn)    // from date.Date
-
-paid.Time()     // back to time.Time
-day.Gregorian() // back to date.Date
-```
-
 ```rust
 use laravel_jalali::ToJalali;
 
@@ -174,6 +166,14 @@ let day = order.shipped_on.to_jalali();   // from civil::Date
 
 paid.timestamp(); // back to Timestamp
 day.gregorian();  // back to civil::Date
+```
+
+```go
+paid := jalali.From(order.CreatedAt)       // from time.Time
+day := jalali.FromDate(order.ShippedOn)    // from date.Date
+
+paid.Time()     // back to time.Time
+day.Gregorian() // back to date.Date
 ```
 
 ```php
@@ -185,23 +185,6 @@ $paid->date->toGregorian();         // 2026-12-26
 ```
 
 ## Validation
-
-```go
-type StoreBooking struct {
-	StartsOn jalali.Date  `json:"starts_on"`
-	EndsOn   *jalali.Date `json:"ends_on"`
-	Birthday string       `json:"birthday"`
-}
-
-func (f *StoreBooking) Rules() validation.Rules {
-	return validation.For(f,
-		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
-		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
-		jrule.Field(&f.Birthday, rule.Required,
-			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
-	)
-}
-```
 
 ```rust
 use laravel_jalali::{JalaliDate, jrule};
@@ -232,6 +215,23 @@ pub struct StoreBooking {
 }
 ```
 
+```go
+type StoreBooking struct {
+	StartsOn jalali.Date  `json:"starts_on"`
+	EndsOn   *jalali.Date `json:"ends_on"`
+	Birthday string       `json:"birthday"`
+}
+
+func (f *StoreBooking) Rules() validation.Rules {
+	return validation.For(f,
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.Birthday, rule.Required,
+			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
+	)
+}
+```
+
 ```php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
@@ -254,17 +254,6 @@ class StoreBooking extends FormRequest
 
 ## Dates
 
-```go
-date := jalali.D(1405, 10, 5)                                // a date you know is real
-date, err := jalali.NewDate(1405, 10, 5)                     // or an error
-moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
-
-jalali.Now(ctx)
-jalali.Today(ctx)
-date.At(14, 30, 0)
-date.StartOfDay()
-```
-
 ```rust
 use laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
 
@@ -276,6 +265,17 @@ JalaliDateTime::now();
 JalaliDate::today();
 date.at(14, 30, 0)?;
 date.start_of_day();
+```
+
+```go
+date := jalali.D(1405, 10, 5)                                // a date you know is real
+date, err := jalali.NewDate(1405, 10, 5)                     // or an error
+moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
+
+jalali.Now(ctx)
+jalali.Today(ctx)
+date.At(14, 30, 0)
+date.StartOfDay()
 ```
 
 ```php
@@ -291,16 +291,6 @@ $date->at(14, 30);
 $date->startOfDay();
 ```
 
-```go
-jalali.Parse("1405/10/05 14:30")
-jalali.Parse("۵ دی ۱۴۰۵")
-jalali.Parse("1405-10-05T14:30:00+03:30")
-jalali.ParseFormat("d/m/Y", "05/10/1405")
-
-jalali.Parse("1404/12/30") // error: Esfand 1404 has 29 days
-jalali.Parse("2026-12-26") // error: a Gregorian date
-```
-
 ```rust
 JalaliDateTime::parse("1405/10/05 14:30")?;
 JalaliDateTime::parse("۵ دی ۱۴۰۵")?;
@@ -311,6 +301,16 @@ assert!(JalaliDateTime::parse("1404/12/30").is_err()); // Esfand 1404 has 29 day
 assert!(JalaliDateTime::parse("2026-12-26").is_err()); // a Gregorian date
 ```
 
+```go
+jalali.Parse("1405/10/05 14:30")
+jalali.Parse("۵ دی ۱۴۰۵")
+jalali.Parse("1405-10-05T14:30:00+03:30")
+jalali.ParseFormat("d/m/Y", "05/10/1405")
+
+jalali.Parse("1404/12/30") // error: Esfand 1404 has 29 days
+jalali.Parse("2026-12-26") // error: a Gregorian date
+```
+
 ```php
 JalaliDateTime::parse('1405/10/05 14:30');
 JalaliDateTime::parse('۵ دی ۱۴۰۵');
@@ -319,21 +319,6 @@ JalaliDateTime::parseFormat('d/m/Y', '05/10/1405');
 
 JalaliDateTime::tryParse('1404/12/30'); // null: Esfand 1404 has 29 days
 JalaliDateTime::tryParse('2026-12-26'); // null: a Gregorian date
-```
-
-```go
-date.AddDays(30)          // => 1405-11-05
-date.AddMonths(-1)        // => 1405-09-05
-date.AddYears(1)          // => 1406-10-05
-date.WithDay(1)           // => 1405-10-01
-date.StartOfWeek()        // => 1405-10-05
-date.EndOfMonth()         // => 1405-10-30
-date.StartOfQuarter()     // => 1405-10-01
-date.EndOfYear()          // => 1405-12-29
-
-// A month or a year later stops at the end of a shorter month.
-jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
-jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
 ```
 
 ```rust
@@ -351,6 +336,21 @@ jalali!(1405/6/31).add_months(1);  // => 1405-07-30
 jalali!(1403/12/30).add_years(1);  // => 1404-12-29
 ```
 
+```go
+date.AddDays(30)          // => 1405-11-05
+date.AddMonths(-1)        // => 1405-09-05
+date.AddYears(1)          // => 1406-10-05
+date.WithDay(1)           // => 1405-10-01
+date.StartOfWeek()        // => 1405-10-05
+date.EndOfMonth()         // => 1405-10-30
+date.StartOfQuarter()     // => 1405-10-01
+date.EndOfYear()          // => 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
+jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
+```
+
 ```php
 $date->addDays(30);        // => 1405-11-05
 $date->addMonths(-1);      // => 1405-09-05
@@ -366,18 +366,6 @@ JalaliDate::of(1405, 6, 31)->addMonths(1);  // => 1405-07-30
 JalaliDate::of(1403, 12, 30)->addYears(1);  // => 1404-12-29
 ```
 
-```go
-nowruz := jalali.D(1406, 1, 1)
-
-date.Before(nowruz)                       // => true
-date.Between(date.AddDays(-1), nowruz)    // => true
-date.DiffInDays(nowruz)                   // => 85
-date.DiffInWeeks(nowruz)                  // => 12
-date.DiffInMonths(nowruz)                 // => 2
-nowruz.DiffInDays(date)                   // => -85
-date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
-```
-
 ```rust
 let nowruz = jalali!(1406/1/1);
 
@@ -388,6 +376,18 @@ date.diff_in_weeks(nowruz);               // => 12
 date.diff_in_months(nowruz);              // => 2
 nowruz.diff_in_days(date);                // => -85
 date.start_of_day().diff_for_humans(&nowruz.start_of_day()); // => 2 ماه قبل
+```
+
+```go
+nowruz := jalali.D(1406, 1, 1)
+
+date.Before(nowruz)                       // => true
+date.Between(date.AddDays(-1), nowruz)    // => true
+date.DiffInDays(nowruz)                   // => 85
+date.DiffInWeeks(nowruz)                  // => 12
+date.DiffInMonths(nowruz)                 // => 2
+nowruz.DiffInDays(date)                   // => -85
+date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
 ```
 
 ```php
@@ -402,16 +402,6 @@ $nowruz->diffInDays($date);                  // => -85
 $date->startOfDay()->forHumans(other: $nowruz->startOfDay()); // => 2 ماه قبل
 ```
 
-```go
-order.PaidAt.ForHumans(ctx)   // 3 دقیقه قبل
-order.PaidAt.IsToday(ctx)
-order.PaidAt.IsPast(ctx)
-user.Birthday.Age(ctx)
-user.Birthday.IsBirthday(jalali.Today(ctx))
-due.IsCurrentWeek(ctx)
-due.IsNextMonth(ctx)
-```
-
 ```rust
 order.paid_at.for_humans();   // 3 دقیقه قبل
 order.paid_at.is_today();
@@ -420,6 +410,16 @@ birthday.age();
 birthday.is_birthday(JalaliDate::today());
 due.is_current_week();
 due.is_next_month();
+```
+
+```go
+order.PaidAt.ForHumans(ctx)   // 3 دقیقه قبل
+order.PaidAt.IsToday(ctx)
+order.PaidAt.IsPast(ctx)
+user.Birthday.Age(ctx)
+user.Birthday.IsBirthday(jalali.Today(ctx))
+due.IsCurrentWeek(ctx)
+due.IsNextMonth(ctx)
 ```
 
 ```php
@@ -436,16 +436,6 @@ $due->isNextMonth();
 
 The letters are those of PHP's `date`.
 
-```go
-moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30
-moment.Format("l j F Y")                      // => شنبه 5 دی 1405
-moment.Format("%d %B %Y")                     // => 05 دی 1405
-moment.FormatWord("l jS F Y")                 // => شنبه پنجم دی یک هزار و چهارصد و پنج
-moment.FormatIn(jalali.English, "l jS F Y")   // => Saturday 5th Dey 1405
-jalali.ToPersianDigits(moment.Format("Y/m/d")) // => ۱۴۰۵/۱۰/۰۵
-jalali.NumberToWords(1250000, jalali.Persian) // => یک میلیون و دویست و پنجاه هزار
-```
-
 ```rust
 use laravel_jalali::{Locale, number_to_words, to_persian_digits};
 
@@ -456,6 +446,16 @@ moment.format_word("l jS F Y");               // => شنبه پنجم دی یک 
 moment.format_in(&Locale::ENGLISH, "l jS F Y"); // => Saturday 5th Dey 1405
 to_persian_digits(&moment.format("Y/m/d"));   // => ۱۴۰۵/۱۰/۰۵
 number_to_words(1_250_000, &Locale::PERSIAN); // => یک میلیون و دویست و پنجاه هزار
+```
+
+```go
+moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30
+moment.Format("l j F Y")                      // => شنبه 5 دی 1405
+moment.Format("%d %B %Y")                     // => 05 دی 1405
+moment.FormatWord("l jS F Y")                 // => شنبه پنجم دی یک هزار و چهارصد و پنج
+moment.FormatIn(jalali.English, "l jS F Y")   // => Saturday 5th Dey 1405
+jalali.ToPersianDigits(moment.Format("Y/m/d")) // => ۱۴۰۵/۱۰/۰۵
+jalali.NumberToWords(1250000, jalali.Persian) // => یک میلیون و دویست و پنجاه هزار
 ```
 
 ```php
@@ -471,19 +471,6 @@ Jalali::numberToWords(1250000);            // => یک میلیون و دویست
 ```
 
 ## Queries
-
-```go
-mehr := jalali.MonthPeriod(1405, 7)
-
-orders, err := model.Query[Order]().
-	Scope(jalali.Within[Order]("created_at", mehr)).
-	Get(ctx)
-
-// A DATE column works the same way
-shipped, err := model.Query[Order]().
-	Scope(jalali.Within[Order]("shipped_on", mehr)).
-	Get(ctx)
-```
 
 ```rust
 use laravel_jalali::Period;
@@ -502,6 +489,19 @@ let shipped = Order::query()
     .await?;
 ```
 
+```go
+mehr := jalali.MonthPeriod(1405, 7)
+
+orders, err := model.Query[Order]().
+	Scope(jalali.Within[Order]("created_at", mehr)).
+	Get(ctx)
+
+// A DATE column works the same way
+shipped, err := model.Query[Order]().
+	Scope(jalali.Within[Order]("shipped_on", mehr)).
+	Get(ctx)
+```
+
 ```php
 use Negahi\Jalali\Period;
 
@@ -513,13 +513,6 @@ $orders = Order::query()->tap($mehr->within('created_at'))->get();
 $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```
 
-```go
-sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
-
-sales[0]  // the orders of Farvardin
-sales[11] // the orders of Esfand
-```
-
 ```rust
 use laravel_jalali::count_by_month;
 
@@ -527,6 +520,13 @@ let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
 
 sales[0];  // the orders of Farvardin
 sales[11]; // the orders of Esfand
+```
+
+```go
+sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
+
+sales[0]  // the orders of Farvardin
+sales[11] // the orders of Esfand
 ```
 
 ```php
@@ -540,31 +540,22 @@ $sales[12]; // the orders of Esfand
 
 ## Holidays and working days
 
-```go
-jalali.D(1405, 10, 16).IsHoliday()    // => true
-jalali.D(1405, 10, 16).Holiday()      // => مبعث پیامبر اکرم (ص)
-jalali.D(1405, 10, 16).IsWorkingDay() // => false
-```
-
 ```rust
 jalali!(1405/10/16).is_holiday();     // => true
 jalali!(1405/10/16).is_working_day(); // => false
 jalali!(1405/10/16).holiday();        // Some("مبعث پیامبر اکرم (ص)")
 ```
 
+```go
+jalali.D(1405, 10, 16).IsHoliday()    // => true
+jalali.D(1405, 10, 16).Holiday()      // => مبعث پیامبر اکرم (ص)
+jalali.D(1405, 10, 16).IsWorkingDay() // => false
+```
+
 ```php
 JalaliDate::of(1405, 10, 16)->isHoliday();    // => true
 JalaliDate::of(1405, 10, 16)->holiday();      // => مبعث پیامبر اکرم (ص)
 JalaliDate::of(1405, 10, 16)->isWorkingDay(); // => false
-```
-
-```go
-// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
-jalali.D(1405, 10, 15).AddWorkingDays(1)  // => 1405-10-19
-jalali.D(1405, 10, 19).AddWorkingDays(-1) // => 1405-10-15
-
-jalali.MonthPeriod(1405, 10).WorkingDays() // => 20
-jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
 ```
 
 ```rust
@@ -576,6 +567,15 @@ Period::month(1405, 10).working_days(); // => 20
 Period::month(1405, 10).holidays();     // the date and the name of each
 ```
 
+```go
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+jalali.D(1405, 10, 15).AddWorkingDays(1)  // => 1405-10-19
+jalali.D(1405, 10, 19).AddWorkingDays(-1) // => 1405-10-15
+
+jalali.MonthPeriod(1405, 10).WorkingDays() // => 20
+jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
+```
+
 ```php
 // 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
 JalaliDate::of(1405, 10, 15)->addWorkingDays(1);  // => 1405-10-19
@@ -585,13 +585,6 @@ Period::month(1405, 10)->workingDays(); // => 20
 Period::month(1405, 10)->holidays();    // the date and the name of each
 ```
 
-```go
-err := jalali.SetHolidays(map[jalali.Date]string{
-	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
-	jalali.D(1406, 1, 14): "",            // a holiday to remove
-})
-```
-
 ```rust
 use laravel_jalali::{jalali, set_holidays};
 
@@ -599,6 +592,13 @@ set_holidays([
     (jalali!(1406/2/5), "سالگرد شرکت"), // a day off to add
     (jalali!(1406/1/14), ""),           // a holiday to remove
 ]);
+```
+
+```go
+err := jalali.SetHolidays(map[jalali.Date]string{
+	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
+	jalali.D(1406, 1, 14): "",            // a holiday to remove
+})
 ```
 
 ```php
@@ -612,20 +612,20 @@ Jalali::setHolidays([
 
 ## Views
 
-```go
-{{jdate .CreatedAt}}                 <!-- 5 دی 1405 -->
-{{jdate "Y/m/d H:i" .CreatedAt}}     <!-- 1405/10/05 14:30 -->
-{{jago .CreatedAt}}                  <!-- 3 دقیقه قبل -->
-{{jwords "l jS F Y" .CreatedAt}}     <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
-{{jdate .CreatedAt | jdigits}}       <!-- ۵ دی ۱۴۰۵ -->
-```
-
 ```rust
 {{ order.created_at|jdate }}                  <!-- 5 دی 1405 -->
 {{ order.created_at|jdate("Y/m/d H:i") }}     <!-- 1405/10/05 14:30 -->
 {{ order.created_at|jago }}                   <!-- 3 دقیقه قبل -->
 {{ order.created_at|jwords("l jS F Y") }}     <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
 {{ order.created_at|jdate|jdigits }}          <!-- ۵ دی ۱۴۰۵ -->
+```
+
+```go
+{{jdate .CreatedAt}}                 <!-- 5 دی 1405 -->
+{{jdate "Y/m/d H:i" .CreatedAt}}     <!-- 1405/10/05 14:30 -->
+{{jago .CreatedAt}}                  <!-- 3 دقیقه قبل -->
+{{jwords "l jS F Y" .CreatedAt}}     <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
+{{jdate .CreatedAt | jdigits}}       <!-- ۵ دی ۱۴۰۵ -->
 ```
 
 ```php
@@ -638,17 +638,6 @@ Jalali::setHolidays([
 
 ## Tests
 
-```go
-func TestNewYear(t *testing.T) {
-	client := laraveltest.New(t, Options())
-	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
-
-	if today := jalali.Today(client.Context()); today != jalali.D(1405, 1, 1) {
-		t.Errorf("today is %v", today)
-	}
-}
-```
-
 ```rust
 use laravel::Application;
 use laravel_jalali::{JalaliDate, jalali};
@@ -660,6 +649,17 @@ async fn new_year(app: Application) -> laravel::Result<()> {
     assert_eq!(JalaliDate::today().to_string(), "1405-01-01");
 
     Ok(())
+}
+```
+
+```go
+func TestNewYear(t *testing.T) {
+	client := laraveltest.New(t, Options())
+	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
+
+	if today := jalali.Today(client.Context()); today != jalali.D(1405, 1, 1) {
+		t.Errorf("today is %v", today)
+	}
 }
 ```
 

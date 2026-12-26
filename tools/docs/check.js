@@ -233,8 +233,11 @@ function phpFile(namespace, body, uses = []) {
   return `namespace ${namespace} {\n${[...imports].map((name) => `use ${name};`).join("\n")}\n${rest}\n}\n`;
 }
 
-const phpValues = (name) => checked(code(name, "php"), (expression, result) => `$this->show(${expression}, ${result.replace(/\$/g, "\\$")});`);
-const phpView = code("view", "php").split("\n").map((line) => line.match(/^(\{\{.*\}\})\s*<!-- (.*) -->$/).slice(1));
+const phpValues = (name) =>
+  checked(code(name, "php"), (expression, result) => `$this->show(${expression}, ${result.replace(/\$/g, "\\$")});`);
+const phpView = code("view", "php")
+  .split("\n")
+  .map((line) => line.match(/^(\{\{.*\}\})\s*<!-- (.*) -->$/).slice(1));
 const php = `<?php
 
 ${phpFile("App", code("model", "php"))}
@@ -378,6 +381,19 @@ const statuses = [
       rustDirectory,
     ),
   wants("php") &&
-    run(path.join(root, "php/tests/ZzDocsTest.php"), php, "php", ["php/vendor/bin/phpunit", "--no-configuration", "--bootstrap", "php/vendor/autoload.php", "--do-not-cache-result", "php/tests/ZzDocsTest.php"], root),
+    run(
+      path.join(root, "php/tests/ZzDocsTest.php"),
+      php,
+      "php",
+      [
+        "php/vendor/bin/phpunit",
+        "--no-configuration",
+        "--bootstrap",
+        "php/vendor/autoload.php",
+        "--do-not-cache-result",
+        "php/tests/ZzDocsTest.php",
+      ],
+      root,
+    ),
 ];
 process.exit(statuses.some((status) => status !== false && status !== 0) ? 1 : 0);

@@ -4,8 +4,8 @@ Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Sham
 
 Shamsi in your models, forms, and pages. Gregorian in your database.
 
-- [Jalali dates in Golang with Laravel Go](https://m-negahi.github.io/laravel-jalali/go/index.md): Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
 - [Jalali dates in Rust with Laravel Rust](https://m-negahi.github.io/laravel-jalali/rust/index.md): Jalali (Shamsi, Persian) dates in a Rust application made with Laravel Rust: install the package, then use it in a model, a form, and a query.
+- [Jalali dates in Golang with Laravel Go](https://m-negahi.github.io/laravel-jalali/go/index.md): Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
 - [Jalali dates in Laravel for PHP](https://m-negahi.github.io/laravel-jalali/php/index.md): Jalali (Shamsi, Persian) dates in a Laravel application in PHP: install the package, then use it in a model, a form, a query, and a view.
 - [Install Laravel Jalali in PHP, Go, or Rust](https://m-negahi.github.io/laravel-jalali/install/index.md): Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.
 - [Jalali date fields in Laravel models](https://m-negahi.github.io/laravel-jalali/models/index.md): Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.

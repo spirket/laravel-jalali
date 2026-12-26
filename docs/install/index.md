@@ -5,11 +5,11 @@ Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PH
 ## Get the package
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
+cargo add laravel-jalali
 ```
 
 ```sh
-cargo add laravel-jalali
+go get github.com/m-negahi/laravel-jalali
 ```
 
 ```sh
@@ -19,6 +19,18 @@ composer require m-negahi/laravel-jalali
 ## Register it
 
 List the package in your application. Laravel for PHP does it by itself:
+
+```rust
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::JalaliServiceProvider;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure().with_providers(|providers| {
+        providers.add(JalaliServiceProvider);
+    })
+}
+```
 
 ```go
 import (
@@ -31,18 +43,6 @@ func Options() laravel.Options {
 	return laravel.Options{
 		Packages: []laravel.Package{jalali.New()},
 	}
-}
-```
-
-```rust
-use laravel::Application;
-use laravel::foundation::ApplicationBuilder;
-use laravel_jalali::JalaliServiceProvider;
-
-pub fn configure() -> ApplicationBuilder {
-    Application::configure().with_providers(|providers| {
-        providers.add(JalaliServiceProvider);
-    })
 }
 ```
 
@@ -71,12 +71,6 @@ In PHP, the time zone is the one of your application unless you set it, or `Asia
 
 The weekend is Thursday and Friday. Set other days in code:
 
-```go
-jalali.New(func(cfg *jalali.Config) {
-	cfg.Weekend = []jalali.Weekday{jalali.Friday}
-})
-```
-
 ```rust
 use laravel::Application;
 use laravel_jalali::{JalaliConfig, Weekday};
@@ -84,6 +78,12 @@ use laravel_jalali::{JalaliConfig, Weekday};
 Application::configure().with_config(|config, _env| {
     config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
 });
+```
+
+```go
+jalali.New(func(cfg *jalali.Config) {
+	cfg.Weekend = []jalali.Weekday{jalali.Friday}
+})
 ```
 
 ```php

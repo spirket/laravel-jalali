@@ -6,17 +6,6 @@ There are two types: a date, and a date with a time. Neither changes in place, s
 
 ## Create
 
-```go
-date := jalali.D(1405, 10, 5)                                // a date you know is real
-date, err := jalali.NewDate(1405, 10, 5)                     // or an error
-moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
-
-jalali.Now(ctx)
-jalali.Today(ctx)
-date.At(14, 30, 0)
-date.StartOfDay()
-```
-
 ```rust
 use laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
 
@@ -28,6 +17,17 @@ JalaliDateTime::now();
 JalaliDate::today();
 date.at(14, 30, 0)?;
 date.start_of_day();
+```
+
+```go
+date := jalali.D(1405, 10, 5)                                // a date you know is real
+date, err := jalali.NewDate(1405, 10, 5)                     // or an error
+moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
+
+jalali.Now(ctx)
+jalali.Today(ctx)
+date.At(14, 30, 0)
+date.StartOfDay()
 ```
 
 ```php
@@ -45,16 +45,6 @@ $date->startOfDay();
 
 ## Read text
 
-```go
-jalali.Parse("1405/10/05 14:30")
-jalali.Parse("۵ دی ۱۴۰۵")
-jalali.Parse("1405-10-05T14:30:00+03:30")
-jalali.ParseFormat("d/m/Y", "05/10/1405")
-
-jalali.Parse("1404/12/30") // error: Esfand 1404 has 29 days
-jalali.Parse("2026-12-26") // error: a Gregorian date
-```
-
 ```rust
 JalaliDateTime::parse("1405/10/05 14:30")?;
 JalaliDateTime::parse("۵ دی ۱۴۰۵")?;
@@ -63,6 +53,16 @@ JalaliDateTime::parse_format("d/m/Y", "05/10/1405")?;
 
 assert!(JalaliDateTime::parse("1404/12/30").is_err()); // Esfand 1404 has 29 days
 assert!(JalaliDateTime::parse("2026-12-26").is_err()); // a Gregorian date
+```
+
+```go
+jalali.Parse("1405/10/05 14:30")
+jalali.Parse("۵ دی ۱۴۰۵")
+jalali.Parse("1405-10-05T14:30:00+03:30")
+jalali.ParseFormat("d/m/Y", "05/10/1405")
+
+jalali.Parse("1404/12/30") // error: Esfand 1404 has 29 days
+jalali.Parse("2026-12-26") // error: a Gregorian date
 ```
 
 ```php
@@ -79,20 +79,6 @@ A weekday may be one word or two, as in پنجشنبه and پنج شنبه, and 
 
 ## Read the parts
 
-```go
-date.Year            // => 1405
-date.Month           // => 10
-date.Day             // => 5
-date.MonthName()     // => دی
-date.Quarter()       // => 4
-date.DayOfYear()     // => 281
-date.WeekOfYear()    // => 41
-date.DaysInMonth()   // => 30
-date.IsLeapYear()    // => false
-date.IsWorkingDay()  // => true
-date.Gregorian()     // => 2026-12-26
-```
-
 ```rust
 date.year();         // => 1405
 date.month();        // => 10
@@ -105,6 +91,20 @@ date.days_in_month(); // => 30
 date.is_leap_year(); // => false
 date.is_working_day(); // => true
 date.gregorian();    // => 2026-12-26
+```
+
+```go
+date.Year            // => 1405
+date.Month           // => 10
+date.Day             // => 5
+date.MonthName()     // => دی
+date.Quarter()       // => 4
+date.DayOfYear()     // => 281
+date.WeekOfYear()    // => 41
+date.DaysInMonth()   // => 30
+date.IsLeapYear()    // => false
+date.IsWorkingDay()  // => true
+date.Gregorian()     // => 2026-12-26
 ```
 
 ```php
@@ -123,21 +123,6 @@ $date->toGregorian();   // => 2026-12-26
 
 ## Change
 
-```go
-date.AddDays(30)          // => 1405-11-05
-date.AddMonths(-1)        // => 1405-09-05
-date.AddYears(1)          // => 1406-10-05
-date.WithDay(1)           // => 1405-10-01
-date.StartOfWeek()        // => 1405-10-05
-date.EndOfMonth()         // => 1405-10-30
-date.StartOfQuarter()     // => 1405-10-01
-date.EndOfYear()          // => 1405-12-29
-
-// A month or a year later stops at the end of a shorter month.
-jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
-jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
-```
-
 ```rust
 date.add_days(30);        // => 1405-11-05
 date.add_months(-1);      // => 1405-09-05
@@ -151,6 +136,21 @@ date.end_of_year();       // => 1405-12-29
 // A month or a year later stops at the end of a shorter month.
 jalali!(1405/6/31).add_months(1);  // => 1405-07-30
 jalali!(1403/12/30).add_years(1);  // => 1404-12-29
+```
+
+```go
+date.AddDays(30)          // => 1405-11-05
+date.AddMonths(-1)        // => 1405-09-05
+date.AddYears(1)          // => 1406-10-05
+date.WithDay(1)           // => 1405-10-01
+date.StartOfWeek()        // => 1405-10-05
+date.EndOfMonth()         // => 1405-10-30
+date.StartOfQuarter()     // => 1405-10-01
+date.EndOfYear()          // => 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
+jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
 ```
 
 ```php
@@ -172,18 +172,6 @@ JalaliDate::of(1403, 12, 30)->addYears(1);  // => 1404-12-29
 
 A difference counts whole units, and is negative when the other date is earlier.
 
-```go
-nowruz := jalali.D(1406, 1, 1)
-
-date.Before(nowruz)                       // => true
-date.Between(date.AddDays(-1), nowruz)    // => true
-date.DiffInDays(nowruz)                   // => 85
-date.DiffInWeeks(nowruz)                  // => 12
-date.DiffInMonths(nowruz)                 // => 2
-nowruz.DiffInDays(date)                   // => -85
-date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
-```
-
 ```rust
 let nowruz = jalali!(1406/1/1);
 
@@ -194,6 +182,18 @@ date.diff_in_weeks(nowruz);               // => 12
 date.diff_in_months(nowruz);              // => 2
 nowruz.diff_in_days(date);                // => -85
 date.start_of_day().diff_for_humans(&nowruz.start_of_day()); // => 2 ماه قبل
+```
+
+```go
+nowruz := jalali.D(1406, 1, 1)
+
+date.Before(nowruz)                       // => true
+date.Between(date.AddDays(-1), nowruz)    // => true
+date.DiffInDays(nowruz)                   // => 85
+date.DiffInWeeks(nowruz)                  // => 12
+date.DiffInMonths(nowruz)                 // => 2
+nowruz.DiffInDays(date)                   // => -85
+date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
 ```
 
 ```php
@@ -212,16 +212,6 @@ $date->startOfDay()->forHumans(other: $nowruz->startOfDay()); // => 2 ماه ق�
 
 These follow the application's clock, so time travel in tests works.
 
-```go
-order.PaidAt.ForHumans(ctx)   // 3 دقیقه قبل
-order.PaidAt.IsToday(ctx)
-order.PaidAt.IsPast(ctx)
-user.Birthday.Age(ctx)
-user.Birthday.IsBirthday(jalali.Today(ctx))
-due.IsCurrentWeek(ctx)
-due.IsNextMonth(ctx)
-```
-
 ```rust
 order.paid_at.for_humans();   // 3 دقیقه قبل
 order.paid_at.is_today();
@@ -230,6 +220,16 @@ birthday.age();
 birthday.is_birthday(JalaliDate::today());
 due.is_current_week();
 due.is_next_month();
+```
+
+```go
+order.PaidAt.ForHumans(ctx)   // 3 دقیقه قبل
+order.PaidAt.IsToday(ctx)
+order.PaidAt.IsPast(ctx)
+user.Birthday.Age(ctx)
+user.Birthday.IsBirthday(jalali.Today(ctx))
+due.IsCurrentWeek(ctx)
+due.IsNextMonth(ctx)
 ```
 
 ```php
