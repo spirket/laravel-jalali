@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/banner.jpg" alt="laravel-jalali: تاریخ شمسی برای لاراول گو، لاراول راست و لاراول PHP. تصویر روزهای سال ۱۴۰۵ را نشان می‌دهد و هر ردیف یک ماه است." width="100%"></a>
+  <a href="https://spirket.github.io/laravel-jalali/fa/"><img src="docs/images/banner.jpg" alt="laravel-jalali: تاریخ شمسی برای لاراول گو، لاراول راست و لاراول PHP. تصویر روزهای سال ۱۴۰۵ را نشان می‌دهد و هر ردیف یک ماه است." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/fa/"><b>مستندات</b></a> &nbsp; <a href="README.md"><b>English</b></a>
+  <a href="https://spirket.github.io/laravel-jalali/fa/"><b>مستندات</b></a> &nbsp; <a href="README.md"><b>English</b></a>
 </p>
 
 <div dir="rtl">
@@ -483,7 +483,7 @@ Period::month(1405, 10)->holidays();    // the date and the name of each
 
 <div dir="rtl">
 
-تعطیلات هر سال ممکن است عوض شود. در یک فایل JSON که نامش در `JALALI_HOLIDAYS` است، یا در کد، روزی را اضافه یا حذف کنید. [بیشتر دربارهٔ تعطیلات](https://m-negahi.github.io/laravel-jalali/fa/holidays/)
+تعطیلات هر سال ممکن است عوض شود. در یک فایل JSON که نامش در `JALALI_HOLIDAYS` است، یا در کد، روزی را اضافه یا حذف کنید. [بیشتر دربارهٔ تعطیلات](https://spirket.github.io/laravel-jalali/fa/holidays/)
 
 </div>
 
@@ -560,11 +560,11 @@ Jalali::setHolidays([
 
 </div>
 
-<a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ اول مستندات با تقویمی که یک روز را در هر دو تقویم، همراه با کد و متن آن نشان می‌دهد" width="100%"></a>
+<a href="https://spirket.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ اول مستندات با تقویمی که یک روز را در هر دو تقویم، همراه با کد و متن آن نشان می‌دهد" width="100%"></a>
 
 <div dir="rtl">
 
-[راهنمای کامل](https://m-negahi.github.io/laravel-jalali/fa/) خواندن از متن، مقایسه، زبان‌ها، تنظیمات و تست را برای Go، Rust و PHP توضیح می‌دهد. تقویم آن هر روزی را تبدیل می‌کند.
+[راهنمای کامل](https://spirket.github.io/laravel-jalali/fa/) خواندن از متن، مقایسه، زبان‌ها، تنظیمات و تست را برای Go، Rust و PHP توضیح می‌دهد. تقویم آن هر روزی را تبدیل می‌کند.
 
 ## اطمینان‌پذیری
 
@@ -603,7 +603,7 @@ composer install && composer test
 
 ## مشارکت
 
-گزارش باگ، ایده و pull request، به فارسی یا انگلیسی: [راهنمای مشارکت](CONTRIBUTING.fa.md). فایل [AGENTS.md](AGENTS.md) قواعد این مخزن را برای هوش مصنوعی دارد و یک [skill](.agents/skills/laravel-jalali/SKILL.md) استفاده از پکیج را در [برنامهٔ شما](https://m-negahi.github.io/laravel-jalali/fa/ai/) به آن یاد می‌دهد.
+گزارش باگ، ایده و pull request، به فارسی یا انگلیسی: [راهنمای مشارکت](CONTRIBUTING.fa.md). فایل [AGENTS.md](AGENTS.md) قواعد این مخزن را برای هوش مصنوعی دارد و یک [skill](.agents/skills/laravel-jalali/SKILL.md) استفاده از پکیج را در [برنامهٔ شما](https://spirket.github.io/laravel-jalali/fa/ai/) به آن یاد می‌دهد.
 
 ## مجوز
 

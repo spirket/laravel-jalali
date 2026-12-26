@@ -7,9 +7,9 @@ const { snippets } = require("./snippets");
 const official = require("../../holidays.json");
 
 const docs = path.join(__dirname, "../../docs");
-const site = "https://m-negahi.github.io/laravel-jalali/";
+const site = "https://spirket.github.io/laravel-jalali/";
 const person = "https://github.com/m-negahi";
-const repository = `${person}/laravel-jalali`;
+const repository = "https://github.com/spirket/laravel-jalali";
 
 const languages = {
   en: {
@@ -668,7 +668,7 @@ fs.writeFileSync(
 // llms.txt lists the pages for language models, as https://llmstxt.org describes.
 fs.writeFileSync(
   path.join(docs, "llms.txt"),
-  `# laravel-jalali\n\n> ${languages.en.description}\n\n${index.join("\n\n")}\n\n## Source\n\n- [The whole guide in one file](${site}llms-full.txt)\n- [Skill for coding agents](https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md)\n- [Repository](${repository})\n- Author: ${languages.en.author}\n`,
+  `# laravel-jalali\n\n> ${languages.en.description}\n\n${index.join("\n\n")}\n\n## Source\n\n- [The whole guide in one file](${site}llms-full.txt)\n- [Skill for coding agents](https://raw.githubusercontent.com/spirket/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md)\n- [Repository](${repository})\n- Author: ${languages.en.author}\n`,
 );
 
 const alternates = (at) =>

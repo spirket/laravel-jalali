@@ -1,10 +1,10 @@
 # Laravel Jalali: Jalali (Shamsi) dates for Laravel Rust
 
-Jalali (Shamsi, Persian) dates for [Laravel Rust](https://github.com/laravel/rust-framework): model fields, JSON, forms, validation rules, view filters, and formatting. [The same package for Laravel Go](https://github.com/m-negahi/laravel-jalali) has the same name and features.
+Jalali (Shamsi, Persian) dates for [Laravel Rust](https://github.com/laravel/rust-framework): model fields, JSON, forms, validation rules, view filters, and formatting. [The same package for Laravel Go](https://github.com/spirket/laravel-jalali) has the same name and features.
 
-تاریخ شمسی (جلالی) برای لاراول راست. [راهنمای فارسی](https://m-negahi.github.io/laravel-jalali/fa/rust/)
+تاریخ شمسی (جلالی) برای لاراول راست. [راهنمای فارسی](https://spirket.github.io/laravel-jalali/fa/rust/)
 
-The [guide for Rust](https://m-negahi.github.io/laravel-jalali/rust/) has every method, and a calendar that converts a day.
+The [guide for Rust](https://spirket.github.io/laravel-jalali/rust/) has every method, and a calendar that converts a day.
 
 ## Installation
 
@@ -32,7 +32,7 @@ pub fn configure() -> ApplicationBuilder {
 | `JALALI_LOCALE` | `fa` | The language: `fa`, `en`, `fa_AF`, `ar`, `az`, `haz`, `ku`, or `ps` |
 | `JALALI_DATE_FORMAT` | `Y-m-d` | A date in JSON and `to_string` |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | A date and time in JSON and `to_string` |
-| `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](https://m-negahi.github.io/laravel-jalali/holidays/#change) |
+| `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](https://spirket.github.io/laravel-jalali/holidays/#change) |
 
 ## Models: the accessor and the mutator
 

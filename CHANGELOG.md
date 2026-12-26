@@ -57,4 +57,4 @@ Go and Rust gave the same answer in a comparison of 720,000 random results, apar
 
 The first release, for Laravel Go 0.5 and Laravel Rust 0.5.
 
-The documentation is at https://m-negahi.github.io/laravel-jalali/, in English and Persian.
+The documentation is at https://spirket.github.io/laravel-jalali/, in English and Persian.

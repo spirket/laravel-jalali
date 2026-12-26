@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/banner.jpg" alt="laravel-jalali: Jalali dates for Laravel in Go, Rust, and PHP. The picture shows the days of 1405, one row for each month." width="100%"></a>
+  <a href="https://spirket.github.io/laravel-jalali/"><img src="docs/images/banner.jpg" alt="laravel-jalali: Jalali dates for Laravel in Go, Rust, and PHP. The picture shows the days of 1405, one row for each month." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/php/"><b>Laravel PHP</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
+  <a href="https://spirket.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/php/"><b>Laravel PHP</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
 
 # Laravel Jalali Date: Shamsi (Persian) calendar for PHP, Golang, and Rust
@@ -445,7 +445,7 @@ Period::month(1405, 10)->workingDays(); // 20
 Period::month(1405, 10)->holidays();    // the date and the name of each
 ```
 
-A year's holidays can change. Add or remove a day in a JSON file that `JALALI_HOLIDAYS` names, or in code. [More about holidays](https://m-negahi.github.io/laravel-jalali/holidays/)
+A year's holidays can change. Add or remove a day in a JSON file that `JALALI_HOLIDAYS` names, or in code. [More about holidays](https://spirket.github.io/laravel-jalali/holidays/)
 
 **Go**
 
@@ -512,9 +512,9 @@ Jalali::setHolidays([
 
 ## Documentation
 
-<a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The first page of the documentation, with a calendar that shows a day in both calendars, its code, and its text" width="100%"></a>
+<a href="https://spirket.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The first page of the documentation, with a calendar that shows a day in both calendars, its code, and its text" width="100%"></a>
 
-The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go, Rust, and PHP, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
+The [full guide](https://spirket.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go, Rust, and PHP, in English and [Persian](https://spirket.github.io/laravel-jalali/fa/). Its calendar converts any day.
 
 ## Reliability
 
@@ -551,7 +551,7 @@ To change the documentation, edit the Markdown files in `tools/docs`. Then run `
 
 ## Contributing
 
-Bugs, ideas, and pull requests are welcome, in English or Persian: see [CONTRIBUTING.md](CONTRIBUTING.md). A coding agent finds the rules of this repository in [AGENTS.md](AGENTS.md), and a [skill](.agents/skills/laravel-jalali/SKILL.md) teaches it to use the package in [your application](https://m-negahi.github.io/laravel-jalali/ai/).
+Bugs, ideas, and pull requests are welcome, in English or Persian: see [CONTRIBUTING.md](CONTRIBUTING.md). A coding agent finds the rules of this repository in [AGENTS.md](AGENTS.md), and a [skill](.agents/skills/laravel-jalali/SKILL.md) teaches it to use the package in [your application](https://spirket.github.io/laravel-jalali/ai/).
 
 ## License
 

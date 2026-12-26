@@ -2,15 +2,15 @@
     "name": "m-negahi/laravel-jalali",
     "description": "Jalali (Shamsi, Persian) dates for Laravel: conversion, Eloquent casts, validation rules, queries, holidays, and views.",
     "keywords": ["laravel", "jalali", "shamsi", "persian", "date", "calendar", "validation", "eloquent", "cast", "iran", "holidays", "carbon"],
-    "homepage": "https://m-negahi.github.io/laravel-jalali/",
+    "homepage": "https://spirket.github.io/laravel-jalali/",
     "license": "MIT",
     "authors": [
         { "name": "Morteza Negahi" }
     ],
     "support": {
-        "issues": "https://github.com/m-negahi/laravel-jalali/issues",
-        "source": "https://github.com/m-negahi/laravel-jalali",
-        "docs": "https://m-negahi.github.io/laravel-jalali/"
+        "issues": "https://github.com/spirket/laravel-jalali/issues",
+        "source": "https://github.com/spirket/laravel-jalali",
+        "docs": "https://spirket.github.io/laravel-jalali/"
     },
     "require": {
         "php": "^8.1",

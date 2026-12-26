@@ -13,6 +13,6 @@
 //
 //	Packages: []laravel.Package{jalali.New()},
 //
-// The guide is at https://m-negahi.github.io/laravel-jalali/go/, and in Persian
-// at https://m-negahi.github.io/laravel-jalali/fa/go/.
+// The guide is at https://spirket.github.io/laravel-jalali/go/, and in Persian
+// at https://spirket.github.io/laravel-jalali/fa/go/.
 package jalali

@@ -4,7 +4,7 @@ Thank you for helping to improve laravel-jalali! These rules follow those of [La
 
 ## How an issue becomes a change
 
-1. You open an [issue](https://github.com/m-negahi/laravel-jalali/issues/new/choose) that describes a bug or an idea.
+1. You open an [issue](https://github.com/spirket/laravel-jalali/issues/new/choose) that describes a bug or an idea.
 2. We agree on the change there. Small fixes, such as a typo or a wrong holiday, can skip this step.
 3. You, or we, open a pull request that links to the issue.
 
@@ -25,7 +25,7 @@ Start with the problem in your application, not with the name of a method. Then 
 
 ## Changing the holidays
 
-Holidays are in `holidays.json`. A pull request for a new year needs a link to the official calendar, or to a news agency that published it. Days off that the government announces during a year don't belong in the package: an application [adds them itself](https://m-negahi.github.io/laravel-jalali/holidays/#change).
+Holidays are in `holidays.json`. A pull request for a new year needs a link to the official calendar, or to a news agency that published it. Days off that the government announces during a year don't belong in the package: an application [adds them itself](https://spirket.github.io/laravel-jalali/holidays/#change).
 
 ## Pull requests
 
