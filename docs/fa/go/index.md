@@ -5,7 +5,7 @@
 ## نصب
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
+go get github.com/spirket/laravel-jalali
 ```
 
 به Go 1.27 یا جدیدتر و Laravel Go 0.5 نیاز دارد. آن را به برنامه معرفی کنید تا آمادهٔ کار شود:
@@ -14,7 +14,7 @@ go get github.com/m-negahi/laravel-jalali
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {

@@ -7,7 +7,7 @@ import (
 
 	"go.laravel.com/date"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func at(t *testing.T, text string) jalali.DateTime {

@@ -33,9 +33,9 @@
 
 | | |
 | --- | --- |
-| **Go** | `go get github.com/m-negahi/laravel-jalali` |
+| **Go** | `go get github.com/spirket/laravel-jalali` |
 | **Rust** | `cargo add laravel-jalali` |
-| **PHP** | `composer require m-negahi/laravel-jalali` |
+| **PHP** | `composer require spirket/laravel-jalali` |
 
 <div dir="rtl">
 
@@ -49,7 +49,7 @@
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {

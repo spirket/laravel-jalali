@@ -25,9 +25,9 @@ A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github
 
 | | |
 | --- | --- |
-| **Go** | `go get github.com/m-negahi/laravel-jalali` |
+| **Go** | `go get github.com/spirket/laravel-jalali` |
 | **Rust** | `cargo add laravel-jalali` |
-| **PHP** | `composer require m-negahi/laravel-jalali` |
+| **PHP** | `composer require spirket/laravel-jalali` |
 
 Then list the package in your application. Laravel for PHP finds it by itself.
 
@@ -37,7 +37,7 @@ Then list the package in your application. Laravel for PHP finds it by itself.
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {

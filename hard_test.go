@@ -14,8 +14,8 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/validation"
 
-	jalali "github.com/m-negahi/laravel-jalali"
-	"github.com/m-negahi/laravel-jalali/jrule"
+	jalali "github.com/spirket/laravel-jalali"
+	"github.com/spirket/laravel-jalali/jrule"
 )
 
 var everyLocale = []jalali.Locale{

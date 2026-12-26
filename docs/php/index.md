@@ -5,7 +5,7 @@ Jalali (Shamsi, Persian) dates in a Laravel application in PHP: install the pack
 ## Install it
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 It needs PHP 8.1 or newer, and Laravel 10, 11, 12, or 13. It adds no other package to your application, and Laravel finds it by itself. A request that shows no date doesn't load its calendar, languages, or holidays.

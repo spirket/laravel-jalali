@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 // reference is what a PHP implementation answers, as tools/reference/record.php

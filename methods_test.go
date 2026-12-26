@@ -11,7 +11,7 @@ import (
 	"go.laravel.com/date"
 	"go.laravel.com/laraveltest"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 // newYear is a context of Saturday 1 Farvardin 1405, the first day of a week, a

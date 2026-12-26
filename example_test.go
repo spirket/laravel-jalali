@@ -3,7 +3,7 @@ package jalali_test
 import (
 	"fmt"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Example() {

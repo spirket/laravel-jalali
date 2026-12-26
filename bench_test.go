@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 // Run them with go test -run xxx -bench . -benchmem

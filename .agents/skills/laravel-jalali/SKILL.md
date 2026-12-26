@@ -5,7 +5,7 @@ description: Use when a Laravel application, in Go, Rust, or PHP, reads, stores,
 
 # Jalali dates with laravel-jalali
 
-The package has the same features in Go (`github.com/m-negahi/laravel-jalali`), Rust (`laravel-jalali`), and PHP (`m-negahi/laravel-jalali`, for Laravel 10 to 13). Use only the examples of your application's language.
+The package has the same features in Go (`github.com/spirket/laravel-jalali`), Rust (`laravel-jalali`), and PHP (`spirket/laravel-jalali`, for Laravel 10 to 13). Use only the examples of your application's language.
 
 ## Rules
 
@@ -27,11 +27,11 @@ cargo add laravel-jalali
 ```
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
+go get github.com/spirket/laravel-jalali
 ```
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 ```rust
@@ -50,7 +50,7 @@ pub fn configure() -> ApplicationBuilder {
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {

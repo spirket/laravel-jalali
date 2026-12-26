@@ -12,8 +12,8 @@ import (
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 
-	jalali "github.com/m-negahi/laravel-jalali"
-	"github.com/m-negahi/laravel-jalali/jrule"
+	jalali "github.com/spirket/laravel-jalali"
+	"github.com/spirket/laravel-jalali/jrule"
 )
 
 type form struct {

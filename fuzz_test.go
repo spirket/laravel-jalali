@@ -8,7 +8,7 @@ import (
 
 	"go.laravel.com/date"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 // The fuzz targets run their seeds in go test, and search for more with

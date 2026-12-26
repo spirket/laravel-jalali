@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+The package moved to `spirket/laravel-jalali`. Rust has no change: its crate is still `laravel-jalali`.
+
+- In Go, the module is `github.com/spirket/laravel-jalali`. Replace `github.com/m-negahi/laravel-jalali` in your imports, then run `go get github.com/spirket/laravel-jalali && go mod tidy`.
+- In PHP, the package is `spirket/laravel-jalali`: run `composer remove m-negahi/laravel-jalali`, then `composer require spirket/laravel-jalali`. The namespace is still `Negahi\Jalali`, so your code stays as it is.
+
 ## 0.1.2
 
 Go and Rust have no change in behaviour, only more tests.

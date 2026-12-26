@@ -23,8 +23,8 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	jalali "github.com/m-negahi/laravel-jalali"
-	"github.com/m-negahi/laravel-jalali/jrule"
+	jalali "github.com/spirket/laravel-jalali"
+	"github.com/spirket/laravel-jalali/jrule"
 )
 
 // Shop has a timestamp named day, and Invoice a DATE named day.

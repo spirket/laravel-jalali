@@ -131,7 +131,7 @@ Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: ins
 ## Install it
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
+go get github.com/spirket/laravel-jalali
 ```
 
 It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and it is ready:
@@ -140,7 +140,7 @@ It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and i
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {
@@ -237,7 +237,7 @@ Jalali (Shamsi, Persian) dates in a Laravel application in PHP: install the pack
 ## Install it
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 It needs PHP 8.1 or newer, and Laravel 10, 11, 12, or 13. It adds no other package to your application, and Laravel finds it by itself. A request that shows no date doesn't load its calendar, languages, or holidays.
@@ -389,11 +389,11 @@ cargo add laravel-jalali
 ```
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
+go get github.com/spirket/laravel-jalali
 ```
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 ## Register it
@@ -416,7 +416,7 @@ pub fn configure() -> ApplicationBuilder {
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {
@@ -1570,7 +1570,7 @@ Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, o
 Your columns stay as they are, because all three packages keep Gregorian dates in the database. The old package can stay installed while you move, so there is no need to change everything at once. Use version 0.1.2 or newer: before it, the `jdate()` function of this package could take the place of morilog's.
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 ## Move one model at a time

@@ -5,7 +5,7 @@ description: Use when a Laravel application reads, stores, validates, queries, o
 
 # Jalali dates with laravel-jalali
 
-The package is `m-negahi/laravel-jalali`, for Laravel 10 to 13.
+The package is `spirket/laravel-jalali`, for Laravel 10 to 13.
 
 ## Rules
 
@@ -22,7 +22,7 @@ The package is `m-negahi/laravel-jalali`, for Laravel 10 to 13.
 ## Install
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 ```php

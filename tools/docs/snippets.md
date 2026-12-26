@@ -3,7 +3,7 @@ The code of both guides, in Go, Rust, and PHP. A line that ends in `// =>` says 
 ## install
 
 ```go
-go get github.com/m-negahi/laravel-jalali
+go get github.com/spirket/laravel-jalali
 ```
 
 ```rust
@@ -11,7 +11,7 @@ cargo add laravel-jalali
 ```
 
 ```php
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 ## register
@@ -20,7 +20,7 @@ composer require m-negahi/laravel-jalali
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {

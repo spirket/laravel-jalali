@@ -1,4 +1,4 @@
-module github.com/m-negahi/laravel-jalali
+module github.com/spirket/laravel-jalali
 
 go 1.27
 

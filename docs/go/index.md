@@ -5,7 +5,7 @@ Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: ins
 ## Install it
 
 ```sh
-go get github.com/m-negahi/laravel-jalali
+go get github.com/spirket/laravel-jalali
 ```
 
 It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and it is ready:
@@ -14,7 +14,7 @@ It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and i
 import (
 	laravel "go.laravel.com"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 func Options() laravel.Options {

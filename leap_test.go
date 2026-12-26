@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 // The leap years from 1300 to 1450.

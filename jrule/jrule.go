@@ -27,7 +27,7 @@ import (
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 
-	jalali "github.com/m-negahi/laravel-jalali"
+	jalali "github.com/spirket/laravel-jalali"
 )
 
 // The messages for a field whose Go type is [jalali.Date] or

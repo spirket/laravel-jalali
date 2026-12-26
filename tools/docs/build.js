@@ -645,7 +645,7 @@ const skill = fs.readFileSync(path.join(__dirname, "skill.md"), "utf8");
 // Laravel Boost installs this one into a PHP application, where the other languages would be noise.
 const phpSkill = skill
   .replace(", in Go, Rust, or PHP,", "")
-  .replace(/^The package has the same features .*$/m, "The package is `m-negahi/laravel-jalali`, for Laravel 10 to 13.")
+  .replace(/^The package has the same features .*$/m, "The package is `spirket/laravel-jalali`, for Laravel 10 to 13.")
   .replace(/^- In Laravel Go, .*\n/m, "")
   .replace(/^- In PHP, (.)/gm, (_, letter) => `- ${letter.toUpperCase()}`);
 for (const [folder, text] of [

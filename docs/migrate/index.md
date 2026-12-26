@@ -7,7 +7,7 @@ Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, o
 Your columns stay as they are, because all three packages keep Gregorian dates in the database. The old package can stay installed while you move, so there is no need to change everything at once. Use version 0.1.2 or newer: before it, the `jdate()` function of this package could take the place of morilog's.
 
 ```sh
-composer require m-negahi/laravel-jalali
+composer require spirket/laravel-jalali
 ```
 
 ## Move one model at a time
