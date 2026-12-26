@@ -17,6 +17,7 @@
 - [تعطیلات رسمی و روز کاری در لاراول](https://spirket.github.io/laravel-jalali/fa/holidays/index.md): تعطیلات رسمی ایران را بشناسید، روزهای کاری را بشمارید و اگر تقویم سال عوض شد فهرست را تغییر دهید.
 - [تبدیل تاریخ میلادی به شمسی در PHP، Golang و Rust](https://spirket.github.io/laravel-jalali/fa/convert/index.md): تاریخ میلادی را به شمسی و تاریخ شمسی را به میلادی تبدیل کنید، با یک خط کد Go، Rust یا PHP.
 - [تقویم شمسی و مبدل تاریخ](https://spirket.github.io/laravel-jalali/fa/calendar/index.md): هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.
+- [همه‌ی متدهای Laravel Jalali در PHP، Go و Rust](https://spirket.github.io/laravel-jalali/fa/methods/index.md): متدهایی که صفحه‌های دیگر نشان نمی‌دهند، با نامشان در Go، Rust و PHP و یک نتیجه‌ی واقعی.
 - [تست تاریخ شمسی در لاراول](https://spirket.github.io/laravel-jalali/fa/testing/index.md): زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.
 - [اطمینان‌پذیری و لبه‌های تقویم شمسی](https://spirket.github.io/laravel-jalali/fa/reliability/index.md): آنچه پکیج به یک سیستم عملیاتی قول می‌دهد، و پاسخ آن در هر لبهٔ تقویم.
 - [مهاجرت از morilog/jalali و Verta به Laravel Jalali](https://spirket.github.io/laravel-jalali/fa/migrate/index.md): پکیج morilog/jalali یا hekmatinasser/verta را در برنامهٔ لاراول PHP مدل به مدل جایگزین کنید. جدول‌ها معادل هر دستور قدیمی را نشان می‌دهند.

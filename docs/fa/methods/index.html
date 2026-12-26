@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-code="rust">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>همه‌ی متدهای Laravel Jalali در PHP، Go و Rust | Laravel Jalali</title>
+  <meta name="description" content="متدهایی که صفحه‌های دیگر نشان نمی‌دهند، با نامشان در Go، Rust و PHP و یک نتیجه‌ی واقعی.">
+  <meta name="author" content="مرتضی نگهی">
+  <link rel="canonical" href="https://spirket.github.io/laravel-jalali/fa/methods/">
+  <link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/methods/">
+  <link rel="alternate" hreflang="fa" href="https://spirket.github.io/laravel-jalali/fa/methods/">
+  <link rel="alternate" hreflang="x-default" href="https://spirket.github.io/laravel-jalali/methods/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="همه‌ی متدهای Laravel Jalali در PHP، Go و Rust | Laravel Jalali">
+  <meta property="og:description" content="متدهایی که صفحه‌های دیگر نشان نمی‌دهند، با نامشان در Go، Rust و PHP و یک نتیجه‌ی واقعی.">
+  <meta property="og:url" content="https://spirket.github.io/laravel-jalali/fa/methods/">
+  <meta property="og:image" content="https://spirket.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://spirket.github.io/laravel-jalali/fa/methods/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"همه‌ی متدهای Laravel Jalali در PHP، Go و Rust","description":"متدهایی که صفحه‌های دیگر نشان نمی‌دهند، با نامشان در Go، Rust و PHP و یک نتیجه‌ی واقعی.","inLanguage":"fa","url":"https://spirket.github.io/laravel-jalali/fa/methods/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"همه‌ی متدهای Laravel Jalali در PHP، Go و Rust","item":"https://spirket.github.io/laravel-jalali/fa/methods/"}]}]}</script>
+  <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=5f5a679f">
+  <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
+  <script src="../../site.js?v=5f5a679f" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">رفتن به محتوا</a>
+  <header class="bar">
+    <div class="inner">
+      <div class="names"><a class="brand" href="https://spirket.github.io/fa/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15"/><path class="day" d="M13.75 7h4.5v13h-4.5z"/></svg><span>اسپرکت</span></a><i aria-hidden="true">/</i><a class="name" href="../" dir="ltr">laravel-jalali</a></div>
+      <nav>
+        <a href="../install/" aria-current="true">راهنما</a>
+        <a href="../calendar/">تقویم</a>
+        <a href="https://github.com/spirket/laravel-jalali">گیت‌هاب</a>
+        <spirket-packages lang="fa" current="laravel-jalali"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
+        <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../../methods/" lang="en" hreflang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.3" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>English</a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="columns">
+    <aside id="menu">
+      <p class="ways"><a class="all" href="https://spirket.github.io/fa/packages/"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>همهٔ پکیج‌ها</a><a class="other" href="../../methods/" lang="en" hreflang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.3" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>English</a></p>
+      <nav aria-label="راهنما">
+        <strong>شروع</strong><ul><li><a href="../rust/">لاراول راست</a></li><li><a href="../go/">لاراول گو</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/">نصب</a></li></ul>
+        <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
+        <strong>مرجع</strong><ul><li><a href="../methods/" aria-current="page">همه‌ی متدها</a></li><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../migrate/">مهاجرت از morilog/jalali یا Verta</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <h1>همه‌ی متدهای Laravel Jalali در PHP، Go و Rust</h1>
+      <p class="lead">متدهایی که صفحه‌های دیگر نشان نمی‌دهند، با نامشان در Go، Rust و PHP و یک نتیجه‌ی واقعی.</p>
+      <div class="text">
+<p>صفحه‌های <a href="../dates/">تاریخ</a>، <a href="../formatting/">قالب‌بندی</a>، <a href="../holidays/">تعطیلات</a> و <a href="../queries/">کوئری</a> متدهای پرکاربرد را با کد نشان می‌دهند. این صفحه بقیه را فهرست می‌کند. خط تیره یعنی آن زبان این کار را جور دیگری انجام می‌دهد و متن می‌گوید چطور.</p>
+<h2 id="time"><a href="#time">ساعت، دقیقه و ثانیه</a></h2>
+<p>مثال‌ها از <code dir="ltr">1405-10-05 14:30:45</code> شروع می‌کنند.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">AddHours</code></td>
+<td><code dir="ltr">add_hours</code></td>
+<td><code dir="ltr">addHours</code></td>
+<td>سه ساعت بعد: <code dir="ltr">1405-10-05 17:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AddMinutes</code></td>
+<td><code dir="ltr">add_minutes</code></td>
+<td><code dir="ltr">addMinutes</code></td>
+<td>۴۵ دقیقه بعد: <code dir="ltr">1405-10-05 15:15:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AddSeconds</code></td>
+<td><code dir="ltr">add_seconds</code></td>
+<td><code dir="ltr">addSeconds</code></td>
+<td>۳۰ ثانیه بعد: <code dir="ltr">1405-10-05 14:31:15</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AddWeeks</code></td>
+<td><code dir="ltr">add_weeks</code></td>
+<td><code dir="ltr">addWeeks</code></td>
+<td>دو هفته بعد: <code dir="ltr">1405-10-19 14:30:45</code>. تاریخ بدون ساعت هم آن را دارد</td>
+</tr>
+<tr>
+<td><code dir="ltr">WithTime</code></td>
+<td><code dir="ltr">with_time</code></td>
+<td><code dir="ltr">withTime</code></td>
+<td>ساعت را ۹:۰۰:۰۰ می‌کند: <code dir="ltr">1405-10-05 09:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithTimeString</code></td>
+<td><code dir="ltr">with_time_string</code></td>
+<td><code dir="ltr">withTimeString</code></td>
+<td>ساعت را از متن <code dir="ltr">09:15</code> می‌گیرد: <code dir="ltr">1405-10-05 09:15:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithHour</code></td>
+<td>—</td>
+<td><code dir="ltr">withHour</code></td>
+<td>فقط ساعت را ۹ می‌کند: <code dir="ltr">1405-10-05 09:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithMinute</code></td>
+<td>—</td>
+<td><code dir="ltr">withMinute</code></td>
+<td>فقط دقیقه را صفر می‌کند: <code dir="ltr">1405-10-05 14:00:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithSecond</code></td>
+<td>—</td>
+<td><code dir="ltr">withSecond</code></td>
+<td>فقط ثانیه را صفر می‌کند: <code dir="ltr">1405-10-05 14:30:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithDate</code></td>
+<td><code dir="ltr">with_date</code></td>
+<td><code dir="ltr">withDate</code></td>
+<td>همان ساعت در روز دیگر، ۱ فروردین ۱۴۰۶: <code dir="ltr">1406-01-01 14:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithYear</code></td>
+<td><code dir="ltr">with_year</code></td>
+<td><code dir="ltr">withYear</code></td>
+<td>سال را ۱۴۰۶ می‌کند: <code dir="ltr">1406-10-05 14:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithMonth</code></td>
+<td><code dir="ltr">with_month</code></td>
+<td><code dir="ltr">withMonth</code></td>
+<td>ماه را ۱۲ می‌کند: <code dir="ltr">1405-12-05 14:30:45</code>. روزی که آن ماه ندارد آخرین روز ماه می‌شود: ۳۱ شهریور می‌شود <code dir="ltr">1405-12-29</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Hour</code></td>
+<td><code dir="ltr">hour</code></td>
+<td><code dir="ltr">$time-&gt;hour</code></td>
+<td>ساعت: <code dir="ltr">14</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Minute</code></td>
+<td><code dir="ltr">minute</code></td>
+<td><code dir="ltr">$time-&gt;minute</code></td>
+<td>دقیقه: <code dir="ltr">30</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Second</code></td>
+<td><code dir="ltr">second</code></td>
+<td><code dir="ltr">$time-&gt;second</code></td>
+<td>ثانیه: <code dir="ltr">45</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="edges"><a href="#edges">شروع و پایان</a></h2>
+<p>مثال‌ها از <code dir="ltr">1405-10-05 14:30:45</code> شروع می‌کنند که شنبه است.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">StartOfMinute</code></td>
+<td><code dir="ltr">start_of_minute</code></td>
+<td><code dir="ltr">startOfMinute</code></td>
+<td><code dir="ltr">1405-10-05 14:30:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfMinute</code></td>
+<td><code dir="ltr">end_of_minute</code></td>
+<td><code dir="ltr">endOfMinute</code></td>
+<td><code dir="ltr">1405-10-05 14:30:59</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfHour</code></td>
+<td><code dir="ltr">start_of_hour</code></td>
+<td><code dir="ltr">startOfHour</code></td>
+<td><code dir="ltr">1405-10-05 14:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfHour</code></td>
+<td><code dir="ltr">end_of_hour</code></td>
+<td><code dir="ltr">endOfHour</code></td>
+<td><code dir="ltr">1405-10-05 14:59:59</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfDay</code></td>
+<td><code dir="ltr">start_of_day</code></td>
+<td><code dir="ltr">startOfDay</code></td>
+<td><code dir="ltr">1405-10-05 00:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfDay</code></td>
+<td><code dir="ltr">end_of_day</code></td>
+<td><code dir="ltr">endOfDay</code></td>
+<td><code dir="ltr">1405-10-05 23:59:59</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfWeek</code></td>
+<td><code dir="ltr">start_of_week</code></td>
+<td><code dir="ltr">startOfWeek</code></td>
+<td>شنبه‌ی همان هفته: <code dir="ltr">1405-10-05</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfWeek</code></td>
+<td><code dir="ltr">end_of_week</code></td>
+<td><code dir="ltr">endOfWeek</code></td>
+<td>جمعه‌ی همان هفته: <code dir="ltr">1405-10-11</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfMonth</code></td>
+<td><code dir="ltr">start_of_month</code></td>
+<td><code dir="ltr">startOfMonth</code></td>
+<td><code dir="ltr">1405-10-01</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfQuarter</code></td>
+<td><code dir="ltr">end_of_quarter</code></td>
+<td><code dir="ltr">endOfQuarter</code></td>
+<td>آخرین روز زمستان: <code dir="ltr">1405-12-29</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfYear</code></td>
+<td><code dir="ltr">start_of_year</code></td>
+<td><code dir="ltr">startOfYear</code></td>
+<td><code dir="ltr">1405-01-01</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DaysInYear</code></td>
+<td><code dir="ltr">days_in_year</code></td>
+<td><code dir="ltr">Jalali::daysInYear</code></td>
+<td>برای ۱۴۰۳ که کبیسه است <code dir="ltr">366</code> و برای ۱۴۰۵ <code dir="ltr">365</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="differences"><a href="#differences">اختلاف و انتخاب</a></h2>
+<p>مثال‌ها <code dir="ltr">1405-10-05 14:30:45</code> را با <code dir="ltr">1405-10-20 08:00:00</code> مقایسه می‌کنند.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">DiffInHours</code></td>
+<td><code dir="ltr">diff_in_hours</code></td>
+<td><code dir="ltr">diffInHours</code></td>
+<td>ساعت‌های کامل تا زمان دیگر: <code dir="ltr">353</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffInMinutes</code></td>
+<td><code dir="ltr">diff_in_minutes</code></td>
+<td><code dir="ltr">diffInMinutes</code></td>
+<td><code dir="ltr">21209</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffInSeconds</code></td>
+<td><code dir="ltr">diff_in_seconds</code></td>
+<td><code dir="ltr">diffInSeconds</code></td>
+<td><code dir="ltr">1272555</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffInYears</code></td>
+<td><code dir="ltr">diff_in_years</code></td>
+<td><code dir="ltr">diffInYears</code></td>
+<td>سال‌های کامل: از ۱۴ خرداد ۱۳۸۰ تا ۵ دی ۱۴۰۵ می‌شود <code dir="ltr">25</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Min</code></td>
+<td><code dir="ltr">Ord::min</code></td>
+<td><code dir="ltr">min</code></td>
+<td>زودترِ این دو: <code dir="ltr">1405-10-05 14:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Max</code></td>
+<td><code dir="ltr">Ord::max</code></td>
+<td><code dir="ltr">max</code></td>
+<td>دیرترِ این دو: <code dir="ltr">1405-10-20 08:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Closest</code></td>
+<td><code dir="ltr">closest</code></td>
+<td><code dir="ltr">closest</code></td>
+<td>نزدیک‌ترِ دو زمان دیگر</td>
+</tr>
+<tr>
+<td><code dir="ltr">Farthest</code></td>
+<td><code dir="ltr">farthest</code></td>
+<td><code dir="ltr">farthest</code></td>
+<td>دورترِ دو زمان دیگر</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsSameDay</code></td>
+<td><code dir="ltr">is_same_day</code></td>
+<td><code dir="ltr">isSameDay</code></td>
+<td>آیا دو زمان در یک روز هستند</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsSameMonth</code></td>
+<td><code dir="ltr">is_same_month</code></td>
+<td><code dir="ltr">isSameMonth</code></td>
+<td>آیا دو تاریخ در یک ماهِ یک سال هستند</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsSameAs</code></td>
+<td><code dir="ltr">is_same_as</code></td>
+<td><code dir="ltr">isSameAs</code></td>
+<td>آیا دو زمان با یک قالب یک متن می‌دهند. با <code dir="ltr">Y/m</code> دو زمان بالا یکی هستند: <code dir="ltr">true</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="today"><a href="#today">پرسش درباره‌ی امروز</a></h2>
+<p>این‌ها از ساعت برنامه پیروی می‌کنند و در تست با جابه‌جایی زمان عوض می‌شوند.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">Tomorrow</code></td>
+<td><code dir="ltr">tomorrow</code></td>
+<td><code dir="ltr">tomorrow</code></td>
+<td>تاریخ فردا</td>
+</tr>
+<tr>
+<td><code dir="ltr">Yesterday</code></td>
+<td><code dir="ltr">yesterday</code></td>
+<td><code dir="ltr">yesterday</code></td>
+<td>تاریخ دیروز</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsTomorrow</code></td>
+<td><code dir="ltr">is_tomorrow</code></td>
+<td><code dir="ltr">isTomorrow</code></td>
+<td>آیا تاریخ فرداست</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsYesterday</code></td>
+<td><code dir="ltr">is_yesterday</code></td>
+<td><code dir="ltr">isYesterday</code></td>
+<td>آیا تاریخ دیروز است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsFuture</code></td>
+<td><code dir="ltr">is_future</code></td>
+<td><code dir="ltr">isFuture</code></td>
+<td>آیا بعد از اکنون است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsCurrentMonth</code></td>
+<td><code dir="ltr">is_current_month</code></td>
+<td><code dir="ltr">isCurrentMonth</code></td>
+<td>آیا در همین ماه است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsCurrentYear</code></td>
+<td><code dir="ltr">is_current_year</code></td>
+<td><code dir="ltr">isCurrentYear</code></td>
+<td>آیا در همین سال است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsLastWeek</code></td>
+<td><code dir="ltr">is_last_week</code></td>
+<td><code dir="ltr">isLastWeek</code></td>
+<td>آیا در هفته‌ی قبل است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsLastMonth</code></td>
+<td><code dir="ltr">is_last_month</code></td>
+<td><code dir="ltr">isLastMonth</code></td>
+<td>آیا در ماه قبل است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsLastYear</code></td>
+<td><code dir="ltr">is_last_year</code></td>
+<td><code dir="ltr">isLastYear</code></td>
+<td>آیا در سال قبل است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsNextWeek</code></td>
+<td><code dir="ltr">is_next_week</code></td>
+<td><code dir="ltr">isNextWeek</code></td>
+<td>آیا در هفته‌ی بعد است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsNextYear</code></td>
+<td><code dir="ltr">is_next_year</code></td>
+<td><code dir="ltr">isNextYear</code></td>
+<td>آیا در سال بعد است</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsWeekend</code></td>
+<td><code dir="ltr">is_weekend</code></td>
+<td><code dir="ltr">isWeekend</code></td>
+<td>آیا روز در آخر هفته‌ی تنظیمات است: برای جمعه ۴ دی ۱۴۰۵ <code dir="ltr">true</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">IsWeekday</code></td>
+<td><code dir="ltr">is_weekday</code></td>
+<td><code dir="ltr">isWeekday</code></td>
+<td>برعکسِ بالایی: برای شنبه ۵ دی ۱۴۰۵ <code dir="ltr">true</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">IsValidTime</code></td>
+<td><code dir="ltr">is_valid_time</code></td>
+<td><code dir="ltr">Jalali::isValidTime</code></td>
+<td>آیا ساعت، دقیقه و ثانیه یک زمان می‌سازند: برای ۲۴:۰۰:۰۰ <code dir="ltr">false</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="zones"><a href="#zones">منطقه‌ی زمانی و timestamp</a></h2>
+<p>تاریخ با ساعت در منطقه‌ی زمانی تنظیمات است، مگر منطقه‌ی دیگری نام ببرید.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">FromUnix</code></td>
+<td><code dir="ltr">from_unix</code></td>
+<td><code dir="ltr">JalaliDateTime::from</code></td>
+<td>از timestamp یونیکس: <code dir="ltr">1798329600</code> در تهران می‌شود <code dir="ltr">1405-10-06 03:30:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AtIn</code></td>
+<td><code dir="ltr">at_in</code></td>
+<td>—</td>
+<td>یک تاریخ در ساعتی از منطقه‌ی زمانی‌ای که نام می‌برید</td>
+</tr>
+<tr>
+<td><code dir="ltr">ParseIn</code></td>
+<td><code dir="ltr">parse_in</code></td>
+<td><code dir="ltr">JalaliDateTime::parse</code></td>
+<td>خواندن متن در منطقه‌ی زمانی‌ای که نام می‌برید. در PHP آرگومان دوم <code dir="ltr">parse</code> است</td>
+</tr>
+<tr>
+<td><code dir="ltr">ParseFormatIn</code></td>
+<td><code dir="ltr">parse_format_in</code></td>
+<td><code dir="ltr">JalaliDateTime::parseFormat</code></td>
+<td>همان برای متن با قالب. در PHP آرگومان سوم <code dir="ltr">parseFormat</code> است</td>
+</tr>
+<tr>
+<td><code dir="ltr">Location</code></td>
+<td><code dir="ltr">time_zone</code></td>
+<td><code dir="ltr">timezone</code></td>
+<td>منطقه‌ی زمانی مقدار: <code dir="ltr">Asia/Tehran</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="periods"><a href="#periods">بازه‌ها</a></h2>
+<p>بازه از شروع تا درست قبل از پایانش است؛ همان شکلی که کوئری لازم دارد.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">DayPeriod</code></td>
+<td><code dir="ltr">Period::day</code></td>
+<td><code dir="ltr">Period::day</code></td>
+<td>یک روز: از <code dir="ltr">1405-10-05 00:00:00</code> تا <code dir="ltr">1405-10-06 00:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WeekPeriod</code></td>
+<td><code dir="ltr">Period::week</code></td>
+<td><code dir="ltr">Period::week</code></td>
+<td>هفته‌ی یک تاریخ، از شنبه: از <code dir="ltr">1405-10-05 00:00:00</code> تا <code dir="ltr">1405-10-12 00:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">QuarterPeriod</code></td>
+<td><code dir="ltr">Period::quarter</code></td>
+<td><code dir="ltr">Period::quarter</code></td>
+<td>یک فصل از سال: زمستان ۱۴۰۵ <code dir="ltr">89</code> روز دارد</td>
+</tr>
+<tr>
+<td><code dir="ltr">Start</code></td>
+<td><code dir="ltr">start</code></td>
+<td><code dir="ltr">start</code></td>
+<td>اولین لحظه‌ی بازه</td>
+</tr>
+<tr>
+<td><code dir="ltr">Until</code></td>
+<td><code dir="ltr">until</code></td>
+<td><code dir="ltr">until</code></td>
+<td>لحظه‌ای که بازه قبل از آن تمام می‌شود</td>
+</tr>
+<tr>
+<td><code dir="ltr">Contains</code></td>
+<td><code dir="ltr">contains</code></td>
+<td><code dir="ltr">contains</code></td>
+<td>آیا یک تاریخ در بازه است: دی ۱۴۰۵ روز ۵ دی را دارد، <code dir="ltr">true</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="words"><a href="#words">کلمه و رقم</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">ToArabicDigits</code></td>
+<td><code dir="ltr">to_arabic_digits</code></td>
+<td><code dir="ltr">Jalali::toArabicDigits</code></td>
+<td><code dir="ltr">1405/10/05</code> می‌شود <code>١٤٠٥/١٠/٠٥</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">FormatWordIn</code></td>
+<td><code dir="ltr">format_word_in</code></td>
+<td><code dir="ltr">formatWord</code></td>
+<td>تاریخ با حروفِ زبان دیگر: به انگلیسی <code dir="ltr">five Dey one thousand four hundred five</code>. در PHP آرگومان دوم <code dir="ltr">formatWord</code> است</td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffForHumansIn</code></td>
+<td><code dir="ltr">diff_for_humans_in</code></td>
+<td><code dir="ltr">forHumans</code></td>
+<td>فاصله تا زمان دیگر به یک زبان: <code dir="ltr">2 هفته قبل</code>، <code dir="ltr">2 weeks ago</code>. در PHP آرگومان‌های <code dir="ltr">forHumans</code> هستند</td>
+</tr>
+</tbody></table></div>
+
+      </div>
+      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../calendar/"><span>قبلی</span><strong>تقویم</strong></a><a class="next" href="../testing/"><span>بعدی</span><strong>تست</strong></a></nav>
+      <footer><a class="family" href="https://spirket.github.io/fa/">از پکیج‌های اسپرکت</a><span>ساختهٔ <a href="https://github.com/m-negahi" rel="author">مرتضی نگهی</a></span><a href="https://spirket.github.io/fa/packages/">همهٔ پکیج‌ها</a><a href="https://github.com/spirket/laravel-jalali">گیت‌هاب</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.fa.md">مشارکت</a><a href="https://github.com/spirket/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>کپی به‌صورت Markdown</span></button>
+      <nav class="toc" aria-label="در این صفحه"><strong>در این صفحه</strong><ul><li><a href="#time">ساعت، دقیقه و ثانیه</a></li><li><a href="#edges">شروع و پایان</a></li><li><a href="#differences">اختلاف و انتخاب</a></li><li><a href="#today">پرسش درباره‌ی امروز</a></li><li><a href="#zones">منطقه‌ی زمانی و timestamp</a></li><li><a href="#periods">بازه‌ها</a></li><li><a href="#words">کلمه و رقم</a></li></ul></nav>
+    </div>
+  </div>
+  <p class="unseen" role="status" data-copied="کپی شد"></p>
+  <dialog class="finder" aria-label="جست‌وجو در راهنما" data-nothing="چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="جست‌وجو در راهنما" aria-label="جست‌وجو در راهنما" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

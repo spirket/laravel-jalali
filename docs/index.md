@@ -17,6 +17,7 @@ Shamsi in your models, forms, and pages. Gregorian in your database.
 - [Iran's public holidays and working days in Laravel](https://spirket.github.io/laravel-jalali/holidays/index.md): Know Iran's official holidays, count working days, and change the list when a year's calendar does.
 - [Convert Gregorian to Jalali dates in PHP, Golang, and Rust](https://spirket.github.io/laravel-jalali/convert/index.md): Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.
 - [Jalali calendar and date converter](https://spirket.github.io/laravel-jalali/calendar/index.md): Convert any day, see which years are leap years, and learn how the package counts them.
+- [Every method of Laravel Jalali in PHP, Golang, and Rust](https://spirket.github.io/laravel-jalali/methods/index.md): The methods that the other pages don't show, with their names in Go, Rust, and PHP, and a real result.
 - [Test Jalali dates in Laravel](https://spirket.github.io/laravel-jalali/testing/index.md): Fix the time in a test, and check the dates that your application shows.
 - [Reliability and edge cases of Jalali dates](https://spirket.github.io/laravel-jalali/reliability/index.md): What the package promises to a production system, and its answer at each edge of the calendar.
 - [Move from morilog/jalali or Verta to Laravel Jalali](https://spirket.github.io/laravel-jalali/migrate/index.md): Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its new one.

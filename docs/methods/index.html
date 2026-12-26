@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="rust">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every method of Laravel Jalali in PHP, Golang, and Rust | Laravel Jalali</title>
+  <meta name="description" content="The methods that the other pages don't show, with their names in Go, Rust, and PHP, and a real result.">
+  <meta name="author" content="Morteza Negahi">
+  <link rel="canonical" href="https://spirket.github.io/laravel-jalali/methods/">
+  <link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/methods/">
+  <link rel="alternate" hreflang="fa" href="https://spirket.github.io/laravel-jalali/fa/methods/">
+  <link rel="alternate" hreflang="x-default" href="https://spirket.github.io/laravel-jalali/methods/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
+  <meta property="og:title" content="Every method of Laravel Jalali in PHP, Golang, and Rust | Laravel Jalali">
+  <meta property="og:description" content="The methods that the other pages don't show, with their names in Go, Rust, and PHP, and a real result.">
+  <meta property="og:url" content="https://spirket.github.io/laravel-jalali/methods/">
+  <meta property="og:image" content="https://spirket.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://spirket.github.io/laravel-jalali/methods/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Every method of Laravel Jalali in PHP, Golang, and Rust","description":"The methods that the other pages don't show, with their names in Go, Rust, and PHP, and a real result.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/methods/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Every method of Laravel Jalali in PHP, Golang, and Rust","item":"https://spirket.github.io/laravel-jalali/methods/"}]}]}</script>
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=5f5a679f">
+  <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
+  <script src="../site.js?v=5f5a679f" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <div class="names"><a class="brand" href="https://spirket.github.io/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15"/><path class="day" d="M13.75 7h4.5v13h-4.5z"/></svg><span>Spirket</span></a><i aria-hidden="true">/</i><a class="name" href="../" dir="ltr">laravel-jalali</a></div>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/spirket/laravel-jalali">GitHub</a>
+        <spirket-packages lang="en" current="laravel-jalali"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/methods/" lang="fa" hreflang="fa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>فارسی</a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="columns">
+    <aside id="menu">
+      <p class="ways"><a class="all" href="https://spirket.github.io/packages/"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>All packages</a><a class="other" href="../fa/methods/" lang="fa" hreflang="fa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>فارسی</a></p>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Reference</strong><ul><li><a href="../methods/" aria-current="page">Every method</a></li><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../migrate/">Move from morilog/jalali or Verta</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <h1>Every method of Laravel Jalali in PHP, Golang, and Rust</h1>
+      <p class="lead">The methods that the other pages don't show, with their names in Go, Rust, and PHP, and a real result.</p>
+      <div class="text">
+<p>The pages on <a href="../dates/">dates</a>, <a href="../formatting/">formatting</a>, <a href="../holidays/">holidays</a>, and <a href="../queries/">queries</a> show the common methods with code. This page lists the others. A dash means that the language does it in another way, which the text says.</p>
+<h2 id="time"><a href="#time">Hours, minutes, and seconds</a></h2>
+<p>The examples start from <code dir="ltr">1405-10-05 14:30:45</code>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">AddHours</code></td>
+<td><code dir="ltr">add_hours</code></td>
+<td><code dir="ltr">addHours</code></td>
+<td>Add 3 hours: <code dir="ltr">1405-10-05 17:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AddMinutes</code></td>
+<td><code dir="ltr">add_minutes</code></td>
+<td><code dir="ltr">addMinutes</code></td>
+<td>Add 45 minutes: <code dir="ltr">1405-10-05 15:15:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AddSeconds</code></td>
+<td><code dir="ltr">add_seconds</code></td>
+<td><code dir="ltr">addSeconds</code></td>
+<td>Add 30 seconds: <code dir="ltr">1405-10-05 14:31:15</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">AddWeeks</code></td>
+<td><code dir="ltr">add_weeks</code></td>
+<td><code dir="ltr">addWeeks</code></td>
+<td>Add 2 weeks: <code dir="ltr">1405-10-19 14:30:45</code>. A date has it too</td>
+</tr>
+<tr>
+<td><code dir="ltr">WithTime</code></td>
+<td><code dir="ltr">with_time</code></td>
+<td><code dir="ltr">withTime</code></td>
+<td>Set the time to 9:00:00: <code dir="ltr">1405-10-05 09:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithTimeString</code></td>
+<td><code dir="ltr">with_time_string</code></td>
+<td><code dir="ltr">withTimeString</code></td>
+<td>Set the time from the text <code dir="ltr">09:15</code>: <code dir="ltr">1405-10-05 09:15:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithHour</code></td>
+<td>—</td>
+<td><code dir="ltr">withHour</code></td>
+<td>Set only the hour to 9: <code dir="ltr">1405-10-05 09:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithMinute</code></td>
+<td>—</td>
+<td><code dir="ltr">withMinute</code></td>
+<td>Set only the minute to 0: <code dir="ltr">1405-10-05 14:00:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithSecond</code></td>
+<td>—</td>
+<td><code dir="ltr">withSecond</code></td>
+<td>Set only the second to 0: <code dir="ltr">1405-10-05 14:30:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithDate</code></td>
+<td><code dir="ltr">with_date</code></td>
+<td><code dir="ltr">withDate</code></td>
+<td>Keep the time on another day, 1 Farvardin 1406: <code dir="ltr">1406-01-01 14:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithYear</code></td>
+<td><code dir="ltr">with_year</code></td>
+<td><code dir="ltr">withYear</code></td>
+<td>Set the year to 1406: <code dir="ltr">1406-10-05 14:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WithMonth</code></td>
+<td><code dir="ltr">with_month</code></td>
+<td><code dir="ltr">withMonth</code></td>
+<td>Set the month to 12: <code dir="ltr">1405-12-05 14:30:45</code>. A day that the month doesn&#39;t have becomes its last day: 31 Shahrivar becomes <code dir="ltr">1405-12-29</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Hour</code></td>
+<td><code dir="ltr">hour</code></td>
+<td><code dir="ltr">$time-&gt;hour</code></td>
+<td>The hour: <code dir="ltr">14</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Minute</code></td>
+<td><code dir="ltr">minute</code></td>
+<td><code dir="ltr">$time-&gt;minute</code></td>
+<td>The minute: <code dir="ltr">30</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Second</code></td>
+<td><code dir="ltr">second</code></td>
+<td><code dir="ltr">$time-&gt;second</code></td>
+<td>The second: <code dir="ltr">45</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="edges"><a href="#edges">Starts and ends</a></h2>
+<p>The examples start from <code dir="ltr">1405-10-05 14:30:45</code>, which is a Saturday.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">StartOfMinute</code></td>
+<td><code dir="ltr">start_of_minute</code></td>
+<td><code dir="ltr">startOfMinute</code></td>
+<td><code dir="ltr">1405-10-05 14:30:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfMinute</code></td>
+<td><code dir="ltr">end_of_minute</code></td>
+<td><code dir="ltr">endOfMinute</code></td>
+<td><code dir="ltr">1405-10-05 14:30:59</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfHour</code></td>
+<td><code dir="ltr">start_of_hour</code></td>
+<td><code dir="ltr">startOfHour</code></td>
+<td><code dir="ltr">1405-10-05 14:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfHour</code></td>
+<td><code dir="ltr">end_of_hour</code></td>
+<td><code dir="ltr">endOfHour</code></td>
+<td><code dir="ltr">1405-10-05 14:59:59</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfDay</code></td>
+<td><code dir="ltr">start_of_day</code></td>
+<td><code dir="ltr">startOfDay</code></td>
+<td><code dir="ltr">1405-10-05 00:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfDay</code></td>
+<td><code dir="ltr">end_of_day</code></td>
+<td><code dir="ltr">endOfDay</code></td>
+<td><code dir="ltr">1405-10-05 23:59:59</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfWeek</code></td>
+<td><code dir="ltr">start_of_week</code></td>
+<td><code dir="ltr">startOfWeek</code></td>
+<td>The Saturday of the week: <code dir="ltr">1405-10-05</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfWeek</code></td>
+<td><code dir="ltr">end_of_week</code></td>
+<td><code dir="ltr">endOfWeek</code></td>
+<td>The Friday of the week: <code dir="ltr">1405-10-11</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfMonth</code></td>
+<td><code dir="ltr">start_of_month</code></td>
+<td><code dir="ltr">startOfMonth</code></td>
+<td><code dir="ltr">1405-10-01</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">EndOfQuarter</code></td>
+<td><code dir="ltr">end_of_quarter</code></td>
+<td><code dir="ltr">endOfQuarter</code></td>
+<td>The last day of the winter: <code dir="ltr">1405-12-29</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">StartOfYear</code></td>
+<td><code dir="ltr">start_of_year</code></td>
+<td><code dir="ltr">startOfYear</code></td>
+<td><code dir="ltr">1405-01-01</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DaysInYear</code></td>
+<td><code dir="ltr">days_in_year</code></td>
+<td><code dir="ltr">Jalali::daysInYear</code></td>
+<td><code dir="ltr">366</code> for 1403, which is a leap year, and <code dir="ltr">365</code> for 1405</td>
+</tr>
+</tbody></table></div>
+<h2 id="differences"><a href="#differences">Differences and choices</a></h2>
+<p>The examples compare <code dir="ltr">1405-10-05 14:30:45</code> with <code dir="ltr">1405-10-20 08:00:00</code>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">DiffInHours</code></td>
+<td><code dir="ltr">diff_in_hours</code></td>
+<td><code dir="ltr">diffInHours</code></td>
+<td>Whole hours to the other time: <code dir="ltr">353</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffInMinutes</code></td>
+<td><code dir="ltr">diff_in_minutes</code></td>
+<td><code dir="ltr">diffInMinutes</code></td>
+<td><code dir="ltr">21209</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffInSeconds</code></td>
+<td><code dir="ltr">diff_in_seconds</code></td>
+<td><code dir="ltr">diffInSeconds</code></td>
+<td><code dir="ltr">1272555</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffInYears</code></td>
+<td><code dir="ltr">diff_in_years</code></td>
+<td><code dir="ltr">diffInYears</code></td>
+<td>Whole years: from 14 Khordad 1380 to 5 Dey 1405 is <code dir="ltr">25</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Min</code></td>
+<td><code dir="ltr">Ord::min</code></td>
+<td><code dir="ltr">min</code></td>
+<td>The earlier of the two: <code dir="ltr">1405-10-05 14:30:45</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Max</code></td>
+<td><code dir="ltr">Ord::max</code></td>
+<td><code dir="ltr">max</code></td>
+<td>The later of the two: <code dir="ltr">1405-10-20 08:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Closest</code></td>
+<td><code dir="ltr">closest</code></td>
+<td><code dir="ltr">closest</code></td>
+<td>The nearer of two other times</td>
+</tr>
+<tr>
+<td><code dir="ltr">Farthest</code></td>
+<td><code dir="ltr">farthest</code></td>
+<td><code dir="ltr">farthest</code></td>
+<td>The farther of two other times</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsSameDay</code></td>
+<td><code dir="ltr">is_same_day</code></td>
+<td><code dir="ltr">isSameDay</code></td>
+<td>Whether two times are on one day</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsSameMonth</code></td>
+<td><code dir="ltr">is_same_month</code></td>
+<td><code dir="ltr">isSameMonth</code></td>
+<td>Whether two dates are in one month of one year</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsSameAs</code></td>
+<td><code dir="ltr">is_same_as</code></td>
+<td><code dir="ltr">isSameAs</code></td>
+<td>Whether two times format to the same text. With <code dir="ltr">Y/m</code>, the two above are the same: <code dir="ltr">true</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="today"><a href="#today">Questions about today</a></h2>
+<p>These follow the application&#39;s clock, so they change with time travel in tests.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">Tomorrow</code></td>
+<td><code dir="ltr">tomorrow</code></td>
+<td><code dir="ltr">tomorrow</code></td>
+<td>The date of tomorrow</td>
+</tr>
+<tr>
+<td><code dir="ltr">Yesterday</code></td>
+<td><code dir="ltr">yesterday</code></td>
+<td><code dir="ltr">yesterday</code></td>
+<td>The date of yesterday</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsTomorrow</code></td>
+<td><code dir="ltr">is_tomorrow</code></td>
+<td><code dir="ltr">isTomorrow</code></td>
+<td>Whether the date is tomorrow</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsYesterday</code></td>
+<td><code dir="ltr">is_yesterday</code></td>
+<td><code dir="ltr">isYesterday</code></td>
+<td>Whether the date is yesterday</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsFuture</code></td>
+<td><code dir="ltr">is_future</code></td>
+<td><code dir="ltr">isFuture</code></td>
+<td>Whether it is after now</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsCurrentMonth</code></td>
+<td><code dir="ltr">is_current_month</code></td>
+<td><code dir="ltr">isCurrentMonth</code></td>
+<td>Whether it is in this month</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsCurrentYear</code></td>
+<td><code dir="ltr">is_current_year</code></td>
+<td><code dir="ltr">isCurrentYear</code></td>
+<td>Whether it is in this year</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsLastWeek</code></td>
+<td><code dir="ltr">is_last_week</code></td>
+<td><code dir="ltr">isLastWeek</code></td>
+<td>Whether it is in the week before this one</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsLastMonth</code></td>
+<td><code dir="ltr">is_last_month</code></td>
+<td><code dir="ltr">isLastMonth</code></td>
+<td>Whether it is in the month before this one</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsLastYear</code></td>
+<td><code dir="ltr">is_last_year</code></td>
+<td><code dir="ltr">isLastYear</code></td>
+<td>Whether it is in the year before this one</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsNextWeek</code></td>
+<td><code dir="ltr">is_next_week</code></td>
+<td><code dir="ltr">isNextWeek</code></td>
+<td>Whether it is in the week after this one</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsNextYear</code></td>
+<td><code dir="ltr">is_next_year</code></td>
+<td><code dir="ltr">isNextYear</code></td>
+<td>Whether it is in the year after this one</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsWeekend</code></td>
+<td><code dir="ltr">is_weekend</code></td>
+<td><code dir="ltr">isWeekend</code></td>
+<td>Whether the day is in the weekend of the settings: <code dir="ltr">true</code> for Friday 4 Dey 1405</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsWeekday</code></td>
+<td><code dir="ltr">is_weekday</code></td>
+<td><code dir="ltr">isWeekday</code></td>
+<td>The opposite of the one above: <code dir="ltr">true</code> for Saturday 5 Dey 1405</td>
+</tr>
+<tr>
+<td><code dir="ltr">IsValidTime</code></td>
+<td><code dir="ltr">is_valid_time</code></td>
+<td><code dir="ltr">Jalali::isValidTime</code></td>
+<td>Whether an hour, a minute, and a second make a time: <code dir="ltr">false</code> for 24:00:00</td>
+</tr>
+</tbody></table></div>
+<h2 id="zones"><a href="#zones">Time zones and timestamps</a></h2>
+<p>A date with a time is in the time zone of the settings unless you name another.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">FromUnix</code></td>
+<td><code dir="ltr">from_unix</code></td>
+<td><code dir="ltr">JalaliDateTime::from</code></td>
+<td>From a Unix timestamp: <code dir="ltr">1798329600</code> is <code dir="ltr">1405-10-06 03:30:00</code> in Tehran</td>
+</tr>
+<tr>
+<td><code dir="ltr">AtIn</code></td>
+<td><code dir="ltr">at_in</code></td>
+<td>—</td>
+<td>A date at a time in a time zone that you name</td>
+</tr>
+<tr>
+<td><code dir="ltr">ParseIn</code></td>
+<td><code dir="ltr">parse_in</code></td>
+<td><code dir="ltr">JalaliDateTime::parse</code></td>
+<td>Read text in a time zone that you name. In PHP it is the second argument of <code dir="ltr">parse</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">ParseFormatIn</code></td>
+<td><code dir="ltr">parse_format_in</code></td>
+<td><code dir="ltr">JalaliDateTime::parseFormat</code></td>
+<td>The same for text with a layout. In PHP it is the third argument of <code dir="ltr">parseFormat</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Location</code></td>
+<td><code dir="ltr">time_zone</code></td>
+<td><code dir="ltr">timezone</code></td>
+<td>The time zone of the value: <code dir="ltr">Asia/Tehran</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="periods"><a href="#periods">Periods</a></h2>
+<p>A period runs from its start to just before its end, which is the form that a query needs.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">DayPeriod</code></td>
+<td><code dir="ltr">Period::day</code></td>
+<td><code dir="ltr">Period::day</code></td>
+<td>One day: from <code dir="ltr">1405-10-05 00:00:00</code> until <code dir="ltr">1405-10-06 00:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">WeekPeriod</code></td>
+<td><code dir="ltr">Period::week</code></td>
+<td><code dir="ltr">Period::week</code></td>
+<td>The week of a date, from Saturday: from <code dir="ltr">1405-10-05 00:00:00</code> until <code dir="ltr">1405-10-12 00:00:00</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">QuarterPeriod</code></td>
+<td><code dir="ltr">Period::quarter</code></td>
+<td><code dir="ltr">Period::quarter</code></td>
+<td>A quarter of a year: winter 1405 has <code dir="ltr">89</code> days</td>
+</tr>
+<tr>
+<td><code dir="ltr">Start</code></td>
+<td><code dir="ltr">start</code></td>
+<td><code dir="ltr">start</code></td>
+<td>The first moment of the period</td>
+</tr>
+<tr>
+<td><code dir="ltr">Until</code></td>
+<td><code dir="ltr">until</code></td>
+<td><code dir="ltr">until</code></td>
+<td>The moment that the period ends before</td>
+</tr>
+<tr>
+<td><code dir="ltr">Contains</code></td>
+<td><code dir="ltr">contains</code></td>
+<td><code dir="ltr">contains</code></td>
+<td>Whether a date is in the period: Dey 1405 has 5 Dey, <code dir="ltr">true</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="words"><a href="#words">Words and digits</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Go</th>
+<th>Rust</th>
+<th>PHP</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">ToArabicDigits</code></td>
+<td><code dir="ltr">to_arabic_digits</code></td>
+<td><code dir="ltr">Jalali::toArabicDigits</code></td>
+<td><code dir="ltr">1405/10/05</code> becomes <code>١٤٠٥/١٠/٠٥</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">FormatWordIn</code></td>
+<td><code dir="ltr">format_word_in</code></td>
+<td><code dir="ltr">formatWord</code></td>
+<td>A date in the words of another language: <code dir="ltr">five Dey one thousand four hundred five</code> in English. In PHP it is the second argument of <code dir="ltr">formatWord</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">DiffForHumansIn</code></td>
+<td><code dir="ltr">diff_for_humans_in</code></td>
+<td><code dir="ltr">forHumans</code></td>
+<td>The distance to another time in a language: <code dir="ltr">2 هفته قبل</code>, <code dir="ltr">2 weeks ago</code>. In PHP they are the arguments of <code dir="ltr">forHumans</code></td>
+</tr>
+</tbody></table></div>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../calendar/"><span>Previous</span><strong>The calendar</strong></a><a class="next" href="../testing/"><span>Next</span><strong>Tests</strong></a></nav>
+      <footer><a class="family" href="https://spirket.github.io/">A Spirket package</a><span>Made by <a href="https://github.com/m-negahi" rel="author">Morteza Negahi</a></span><a href="https://spirket.github.io/packages/">All packages</a><a href="https://github.com/spirket/laravel-jalali">GitHub</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/spirket/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#time">Hours, minutes, and seconds</a></li><li><a href="#edges">Starts and ends</a></li><li><a href="#differences">Differences and choices</a></li><li><a href="#today">Questions about today</a></li><li><a href="#zones">Time zones and timestamps</a></li><li><a href="#periods">Periods</a></li><li><a href="#words">Words and digits</a></li></ul></nav>
+    </div>
+  </div>
+  <p class="unseen" role="status" data-copied="Copied"></p>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>
