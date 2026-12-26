@@ -471,7 +471,13 @@
 
 ### اضافه کردن skill {#skill}
 
-برنامه‌های لاراول راهنمای هوش مصنوعی را در `AGENTS.md` و `.agents/skills` نگه می‌دارند. این پکیج برای همان پوشه یک skill دارد. این متن را به دستیار خود بدهید:
+این پکیج یک skill دارد که قواعد و کد آن را به دستیار یاد می‌دهد. با این دستور به برنامهٔ خود اضافه کنید:
+
+```text
+npx skills add m-negahi/laravel-jalali
+```
+
+در لاراول PHP با [Laravel Boost](https://laravel.com/docs/boost)، دستور `php artisan boost:install` هم آن را پیشنهاد می‌دهد. اگر Node ندارید، این متن را به دستیار خود بدهید:
 
 ```text
 Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn't already there, and use it for every Jalali date in this application.

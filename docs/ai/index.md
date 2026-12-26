@@ -4,7 +4,13 @@ Teach a coding agent, such as Claude Code, Cursor, or Codex, to use the package 
 
 ## Add the skill
 
-Laravel applications keep instructions for agents in `AGENTS.md` and `.agents/skills`. This package has a skill for that folder. Paste this into your agent:
+The package has a skill, which tells an agent its rules and its code. Add it to your application with:
+
+```text
+npx skills add m-negahi/laravel-jalali
+```
+
+In Laravel PHP with [Laravel Boost](https://laravel.com/docs/boost), `php artisan boost:install` offers it too. Without Node, ask your agent to do it:
 
 ```text
 Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn't already there, and use it for every Jalali date in this application.

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Laravel Jalali",
+  "description": "Jalali (Shamsi, Persian) dates for Laravel Rust, Laravel Go, and Laravel PHP: model fields, validation rules, queries, views, formatting, conversion, and Iran's official holidays.",
+  "folders": ["docs"],
+  "excludeFolders": ["docs/fa"],
+  "excludeFiles": ["index.html", "404.html", "googlef1c368d67c7f6f6f.html", "llms.txt", "llms-full.txt", "README.fa.md"],
+  "rules": [
+    "Keep Gregorian DATE and TIMESTAMP columns. Don't store a Jalali date as text or in a second column.",
+    "Give the model's field a Jalali type instead of writing an accessor or a conversion in a handler.",
+    "Use the package's methods for months, leap years, and month lengths instead of computing them.",
+    "Read a Jalali month or year with a period in the query instead of filtering records in code.",
+    "In Laravel Go, keep CreatedAt and UpdatedAt as time.Time, because Laravel fills in only that type.",
+    "In Laravel PHP, validate with JalaliRule or the jalali_ rules, because date, after, and before read a Jalali date as a Gregorian one."
+  ]
+}

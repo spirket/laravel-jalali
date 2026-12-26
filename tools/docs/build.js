@@ -328,13 +328,13 @@ function markdown(page, text) {
   return `# ${text.titles[page.id]}\n\n${page.summary}\n${written(page.body)}`;
 }
 
-// written has the code in the place of each mark.
-function written(source) {
+// written has the code in the place of each mark, in every language or in one.
+function written(source, language) {
   return source
     .replace("{{board}}\n\n", "")
     .replace(/^### (.*?) \{#[a-z-]+\}$/gm, "## $1")
     .replace(/^\{\{([a-z-]+)(?: (go|rust|php))?\}\}$/gm, (_, name, only) =>
-      (only ? [only] : Object.keys(codes))
+      (language ? [language] : only ? [only] : Object.keys(codes))
         .map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${snippets[name][language]}\n\`\`\``)
         .join("\n\n"),
     )
@@ -636,9 +636,21 @@ for (const id of Object.keys(languages)) {
 addresses.pop();
 
 // The skill teaches the package to an agent that works on an application: https://agentskills.io
-const skill = path.join(__dirname, "../../.agents/skills/laravel-jalali/SKILL.md");
-fs.mkdirSync(path.dirname(skill), { recursive: true });
-fs.writeFileSync(skill, written(fs.readFileSync(path.join(__dirname, "skill.md"), "utf8")));
+const skill = fs.readFileSync(path.join(__dirname, "skill.md"), "utf8");
+// Laravel Boost installs this one into a PHP application, where the other languages would be noise.
+const phpSkill = skill
+  .replace(", in Go, Rust, or PHP,", "")
+  .replace(/^The package has the same features .*$/m, "The package is `m-negahi/laravel-jalali`, for Laravel 10 to 13.")
+  .replace(/^- In Laravel Go, .*\n/m, "")
+  .replace(/^- In PHP, (.)/gm, (_, letter) => `- ${letter.toUpperCase()}`);
+for (const [folder, text] of [
+  [".agents/skills", written(skill)],
+  ["resources/boost/skills", written(phpSkill, "php")],
+]) {
+  const file = path.join(__dirname, "../..", folder, "laravel-jalali/SKILL.md");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+}
 
 // llms-full.txt is the English guide in one file.
 fs.writeFileSync(

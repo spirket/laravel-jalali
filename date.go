@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"database/sql/driver"
+	"errors"
 	"fmt"
 	"time"
 
@@ -516,7 +517,7 @@ func (d Date) Value() (driver.Value, error) {
 // a DATE column holds.
 func (d *Date) Scan(src any) error {
 	if src == nil {
-		return fmt.Errorf("jalali: the column is NULL, which a jalali.Date can't hold: declare the field as a *jalali.Date")
+		return errors.New("jalali: the column is NULL, which a jalali.Date can't hold: declare the field as a *jalali.Date")
 	}
 	var g date.Date
 	if err := g.Scan(src); err != nil {

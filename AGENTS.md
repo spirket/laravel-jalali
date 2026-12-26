@@ -42,7 +42,7 @@ cd tools/docs && npm install && npm run check && npm run build
 - Leap years follow the 33-year cycle. Don't replace it with an astronomical rule or a table.
 - After you change a shared data file, copy it to `rust/` and run `composer resources`.
 - Holidays need an official source. Days off that are announced during a year stay out.
-- Never edit an HTML or Markdown page in `docs/`, or `.agents/skills/laravel-jalali/SKILL.md`. Edit `tools/docs/` and build.
+- Never edit an HTML or Markdown page in `docs/`, `.agents/skills/laravel-jalali/SKILL.md`, or `resources/boost/skills/laravel-jalali/SKILL.md`. Edit `tools/docs/` and build.
 - Every line of code in the guide is in `snippets.md`, which `npm run check` compiles. A line that ends in `// => text` is also run and compared.
 - Write each change of the guide in `en.md` and `fa.md`.
 - Don't publish, tag, or change a version. The maintainer does that.

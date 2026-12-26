@@ -3,6 +3,7 @@ package jalali
 import (
 	"context"
 	"database/sql/driver"
+	"errors"
 	"fmt"
 	"time"
 
@@ -590,7 +591,7 @@ const columnLayout = "2006-01-02 15:04:05.999999"
 // Value implements [driver.Valuer] with the moment in UTC, to the microsecond.
 func (t DateTime) Value() (driver.Value, error) {
 	if t.IsZero() {
-		return nil, fmt.Errorf("jalali: a zero jalali.DateTime can't be stored: use a *jalali.DateTime for a column that may be NULL")
+		return nil, errors.New("jalali: a zero jalali.DateTime can't be stored: use a *jalali.DateTime for a column that may be NULL")
 	}
 
 	return t.t.UTC().Format(columnLayout), nil
@@ -602,7 +603,7 @@ func (t *DateTime) Scan(src any) error {
 	var text string
 	switch src := src.(type) {
 	case nil:
-		return fmt.Errorf("jalali: the column is NULL, which a jalali.DateTime can't hold: declare the field as a *jalali.DateTime")
+		return errors.New("jalali: the column is NULL, which a jalali.DateTime can't hold: declare the field as a *jalali.DateTime")
 	case time.Time:
 		*t = From(src)
 		return nil

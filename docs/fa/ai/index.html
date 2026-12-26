@@ -64,7 +64,9 @@
       <p class="lead">به دستیار کدنویسی، مثل Claude Code، Cursor یا Codex، یاد بدهید که از پکیج بدون حدس زدن استفاده کند.</p>
       <div class="text">
 <h2 id="skill"><a href="#skill">اضافه کردن skill</a></h2>
-<p>برنامه‌های لاراول راهنمای هوش مصنوعی را در <code dir="ltr">AGENTS.md</code> و <code dir="ltr">.agents/skills</code> نگه می‌دارند. این پکیج برای همان پوشه یک skill دارد. این متن را به دستیار خود بدهید:</p>
+<p>این پکیج یک skill دارد که قواعد و کد آن را به دستیار یاد می‌دهد. با این دستور به برنامهٔ خود اضافه کنید:</p>
+<figure class="code prompt" dir="ltr"><pre tabindex="0"><code dir="ltr">npx skills add m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>در لاراول PHP با <a href="https://laravel.com/docs/boost">Laravel Boost</a>، دستور <code dir="ltr">php artisan boost:install</code> هم آن را پیشنهاد می‌دهد. اگر Node ندارید، این متن را به دستیار خود بدهید:</p>
 <figure class="code prompt" dir="ltr"><pre tabindex="0"><code dir="ltr">Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn&#39;t already there, and use it for every Jalali date in this application.</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>این skill قواعد پکیج و کد آن را به هر سه زبان دارد، و تست‌ها آن کد را اجرا می‌کنند.</p>
 <h2 id="llms"><a href="#llms">همهٔ راهنما در یک فایل</a></h2>

@@ -64,7 +64,9 @@
       <p class="lead">Teach a coding agent, such as Claude Code, Cursor, or Codex, to use the package without guessing.</p>
       <div class="text">
 <h2 id="skill"><a href="#skill">Add the skill</a></h2>
-<p>Laravel applications keep instructions for agents in <code dir="ltr">AGENTS.md</code> and <code dir="ltr">.agents/skills</code>. This package has a skill for that folder. Paste this into your agent:</p>
+<p>The package has a skill, which tells an agent its rules and its code. Add it to your application with:</p>
+<figure class="code prompt" dir="ltr"><pre tabindex="0"><code dir="ltr">npx skills add m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>In Laravel PHP with <a href="https://laravel.com/docs/boost">Laravel Boost</a>, <code dir="ltr">php artisan boost:install</code> offers it too. Without Node, ask your agent to do it:</p>
 <figure class="code prompt" dir="ltr"><pre tabindex="0"><code dir="ltr">Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn&#39;t already there, and use it for every Jalali date in this application.</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>The skill has the rules of the package and its code in every language, which the tests run.</p>
 <h2 id="llms"><a href="#llms">Give it the whole guide</a></h2>
