@@ -3,20 +3,20 @@
 <meta charset="utf-8" />
 <style>
   @font-face {
-    font-family: Estedad;
-    src: url(../../../docs/fonts/estedad-arabic-wght-normal.woff2);
+    font-family: Vazirmatn;
+    src: url(../../../docs/fonts/vazirmatn-arabic.woff2);
     font-weight: 100 900;
-    unicode-range: U+0600-06FF;
+    unicode-range: U+0600-06FF, U+200C-200E;
   }
   @font-face {
-    font-family: Estedad;
-    src: url(../../../docs/fonts/estedad-latin-wght-normal.woff2);
+    font-family: Vazirmatn;
+    src: url(../../../docs/fonts/vazirmatn-latin.woff2);
     font-weight: 100 900;
     unicode-range: U+0000-00FF;
   }
   body {
     margin: 0;
-    background: #22211e;
+    background: #000e12;
   }
   canvas {
     display: block;
@@ -30,7 +30,7 @@
   import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
   import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-  await Promise.all([document.fonts.load("700 40px Estedad", "۱۲"), document.fonts.load("700 40px Estedad", "12")]);
+  await Promise.all([document.fonts.load("700 40px Vazirmatn", "۱۲"), document.fonts.load("700 40px Vazirmatn", "12")]);
 
   const size = [1280, 640];
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -43,7 +43,7 @@
   document.body.append(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#22211e");
+  scene.background = new THREE.Color("#000e12");
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.55;
 
@@ -79,15 +79,15 @@
     new THREE.MeshStandardMaterial({ color, metalness, roughness, roughnessMap: rough, bumpMap: rough, bumpScale: 0.25 });
   const brass = material("#c9973f", 0.85, 0.52);
   const cream = material("#d9ccb0", 0, 0.85);
-  const copper = material("#cf5a30", 0.45, 0.5);
-  const steel = material("#8f8b82", 0.7, 0.55);
-  const dark = material("#34322d", 0.2, 0.8);
+  const copper = material("#ff8a2e", 0.45, 0.5);
+  const steel = material("#5f8388", 0.7, 0.55);
+  const dark = material("#05232a", 0.2, 0.8);
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.5 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
-  const lines = new THREE.GridHelper(120, 120, "#38362f", "#2c2b27");
+  const lines = new THREE.GridHelper(120, 120, "#0a343c", "#05232a");
   lines.position.y = -0.01;
   scene.add(lines);
 
@@ -107,7 +107,7 @@
     canvas.width = Math.round(span.x * 200);
     canvas.height = Math.round(span.z * 200);
     const context = canvas.getContext("2d");
-    context.font = `${weight} ${height * 200}px Estedad`;
+    context.font = `${weight} ${height * 200}px Vazirmatn`;
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.direction = "ltr";

@@ -4,36 +4,40 @@
 <link rel="stylesheet" href="../../../docs/style.css">
 <style>
   html { color-scheme: dark; }
-  body { margin: 0; background: #22211e; }
-  section { display: none; background: #22211e; color: #eeeeec; }
+  body { margin: 0; background: #000e12; }
+  section { display: none; background: #000e12; color: #f6e3c5; }
   section:target { display: block; }
   .cover { position: relative; inline-size: 1280px; block-size: 640px; overflow: hidden; }
   .cover img { position: absolute; inset: 0; inline-size: 100%; }
-  .cover div { position: absolute; inset: 44px 60px auto; display: grid; grid-template-columns: 1fr auto; align-items: end; }
-  .cover h1 { font-size: 96px; line-height: 1; letter-spacing: -.06em; }
-  .cover p { font-size: 22px; line-height: 1.6; color: #b5b3ad; }
-  .cover [lang="fa"] { font-family: Estedad; }
+  .cover div { position: absolute; inset: 40px 60px auto; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  .cover .brand { grid-column: 1 / -1; margin-block-end: 6px; min-block-size: 0; gap: 10px; }
+  .cover .brand span { font-size: 34px; }
+  .cover .mark { inline-size: 34px; block-size: 34px; }
+  .cover h1 { font-size: 104px; line-height: .9; }
+  .cover p { font-size: 21px; line-height: 1.6; color: #a9c6c8; white-space: nowrap; }
+  .cover [lang="fa"] { font-family: Vazirmatn; }
   .flow { inline-size: 1280px; }
-  .flow ol { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #3b3a37; }
+  .flow ol { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #0b4c55; }
   .flow li { position: relative; display: flex; flex-direction: column; padding: 30px 28px 28px; }
-  .flow li + li { border-inline-start: 1px solid #3b3a37; }
-  .flow li:not(:last-child)::after { content: ""; position: absolute; inset-inline-end: -14px; inset-block-end: 63px; z-index: 1; inline-size: 28px; block-size: 20px; background: var(--red); clip-path: polygon(0 38%, 58% 38%, 58% 0, 100% 50%, 58% 100%, 58% 62%, 0 62%); }
+  .flow li + li { border-inline-start: 1px solid #0b4c55; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; inset-inline-end: -14px; inset-block-end: 63px; z-index: 1; inline-size: 28px; block-size: 20px; background: var(--lamp); clip-path: polygon(0 38%, 58% 38%, 58% 0, 100% 50%, 58% 100%, 58% 62%, 0 62%); }
   [dir="rtl"] li:not(:last-child)::after { transform: scaleX(-1); }
-  .flow h2 { font-size: 31px; line-height: 1.4; letter-spacing: -.035em; }
-  .flow p { flex: 1; margin-block: 6px 22px; font-size: 18px; line-height: 1.55; color: #b5b3ad; }
-  .flow b { display: grid; place-items: center; block-size: 90px; border-radius: 3px; background: var(--tile); box-shadow: inset 0 2px #ffffff59, inset 0 -5px #0000002e; color: #21201c; font: 500 23px var(--code); }
-  .flow li { --tile: #c99a45; }
-  .flow li:nth-child(3) { --tile: #ddd1b8; }
-  .flow .persian { font: 650 25px Estedad; }
-  .flow[lang="fa"] :is(h2, p) { font-family: Estedad; letter-spacing: 0; }
+  .flow h2 { font: 800 38px/1.2 var(--display); text-transform: uppercase; }
+  .flow p { flex: 1; margin-block: 6px 22px; font-size: 18px; line-height: 1.55; color: #a9c6c8; }
+  .flow b { display: grid; place-items: center; block-size: 90px; border-radius: 3px; background: var(--tile); box-shadow: inset 0 2px #ffffff59, inset 0 -5px #0000002e; color: #000e12; font: 500 23px var(--code); }
+  .flow li { --tile: #ff9d45; }
+  .flow li:nth-child(3) { --tile: #f6e3c5; }
+  .flow .persian { font: 650 25px Vazirmatn; }
+  .flow[lang="fa"] h2 { font: 800 34px/1.4 Lalezar, "Big Shoulders"; font-synthesis: none; }
+  .flow[lang="fa"] p { font-family: Vazirmatn; }
 </style>
 <section class="cover" id="banner">
   <img src="year.webp" alt="">
-  <div><h1>laravel-jalali<span class="dot">.</span></h1><p>Jalali dates for Laravel Go and Laravel Rust<br><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول گو و لاراول راست</span></p></div>
+  <div><span class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15"/><path class="day" d="M13.75 7h4.5v13h-4.5z"/></svg><span>Spirket</span></span><h1>laravel-jalali</h1><p>Jalali dates for Laravel in Rust, Go, and PHP<br><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول راست، گو و PHP</span></p></div>
 </section>
 <section class="cover" id="social">
   <img src="year.webp" alt="">
-  <div><h1>laravel-jalali<span class="dot">.</span></h1><p>Jalali dates for Laravel Go and Laravel Rust<br><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول گو و لاراول راست</span></p></div>
+  <div><span class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15"/><path class="day" d="M13.75 7h4.5v13h-4.5z"/></svg><span>Spirket</span></span><h1>laravel-jalali</h1><p>Jalali dates for Laravel in Rust, Go, and PHP<br><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول راست، گو و PHP</span></p></div>
 </section>
 <section class="flow" id="flow-en"><ol>
   <li><h2>Form</h2><p>Someone types a Shamsi date, in any digits.</p><b class="persian" dir="rtl">۱۴۰۵/۱۰/۰۵</b></li>

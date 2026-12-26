@@ -57,7 +57,7 @@ with sync_playwright() as playwright:
         page.close()
 
     for name, path in [("site-en", ""), ("site-fa", "fa/")]:
-        page = browser.new_page(viewport={"width": 1360, "height": 1240}, device_scale_factor=1.5, color_scheme="light")
+        page = browser.new_page(viewport={"width": 1360, "height": 1240}, device_scale_factor=1.5)
         page.goto(f"{address}/docs/{path}")
         page.locator(".find input").fill("1405/10/05")
         page.locator(".find button").click()
