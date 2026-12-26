@@ -65,7 +65,8 @@ document.querySelector(".markdown")?.addEventListener("click", async ({ currentT
 // Light and dark
 
 document.querySelector(".theme").addEventListener("click", () => {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  // With no choice saved, the page is dark, as the rest of spirket.github.io is.
+  const dark = root.dataset.theme !== "light";
   root.dataset.theme = dark ? "light" : "dark";
   try {
     localStorage.setItem("theme", root.dataset.theme);

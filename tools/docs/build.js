@@ -94,6 +94,10 @@ const languages = {
     unread: "Write a date such as 1405/10/05 or 2026-12-26.",
     author: "Morteza Negahi",
     made: "Made by",
+    family: "A Spirket package",
+    packages: "All packages",
+    brand: "Spirket",
+    spirket: "https://spirket.github.io/",
     contribute: "Contribute",
   },
   fa: {
@@ -178,6 +182,10 @@ const languages = {
     unread: "تاریخ را مثل \u20661405/10/05\u2069 یا \u20662026-12-26\u2069 بنویسید.",
     author: "مرتضی نگهی",
     made: "ساختهٔ",
+    family: "از پکیج‌های اسپرکت",
+    packages: "همهٔ پکیج‌ها",
+    brand: "اسپرکت",
+    spirket: "https://spirket.github.io/fa/",
     contribute: "مشارکت",
   },
 };
@@ -221,7 +229,13 @@ function languageSwitch(text, label = "") {
     .join("")}</div>`;
 }
 
-const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg>`;
+// The mark of Spirket, as on spirket.github.io.
+const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15"/><path class="day" d="M13.75 7h4.5v13h-4.5z"/></svg>`;
+// A small flag stands beside the name of the other language, as on spirket.github.io.
+const flags = {
+  fa: `<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>`,
+  en: `<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.3" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>`,
+};
 const icon = (path, name = "") => `<svg class="icon ${name}" viewBox="0 0 20 20" aria-hidden="true"><path d="${path}"/></svg>`;
 const icons = {
   search: icon("M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"),
@@ -437,7 +451,7 @@ function linked(id, at, title, description) {
 function footer(id) {
   const text = languages[id];
 
-  return `<footer><span>${text.made} <a href="${person}" rel="author">${text.author}</a></span><a href="${repository}">${text.source}</a><a href="${repository}/blob/main/CONTRIBUTING${id === "fa" ? ".fa" : ""}.md">${text.contribute}</a><a href="${repository}/blob/main/LICENSE">MIT</a></footer>`;
+  return `<footer><a class="family" href="${text.spirket}">${text.family}</a><span>${text.made} <a href="${person}" rel="author">${text.author}</a></span><a href="${text.spirket}packages/">${text.packages}</a><a href="${repository}">${text.source}</a><a href="${repository}/blob/main/CONTRIBUTING${id === "fa" ? ".fa" : ""}.md">${text.contribute}</a><a href="${repository}/blob/main/LICENSE">MIT</a></footer>`;
 }
 
 // A page about one language has it as its code, whatever the reader chose before.
@@ -476,7 +490,7 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
 ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4iU3G0feBYr8rqGeX7zXVyw69U">\n'}  <link rel="alternate" type="text/markdown" href="${text.url}${at}index.md">
   <script type="application/ld+json">${linked(id, at, headline, description)}</script>
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${up}fonts/${id === "fa" ? "vazirmatn-arabic" : "schibsted-grotesk"}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ${JSON.stringify(Object.keys(codes)).replace(/"/g, "'")}.includes(code) ? code : "${firstCode}"; } catch {}</script>
   <script src="${up}site.js" defer></script>
@@ -485,7 +499,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
   <a class="skip" href="#content">${text.skip}</a>
   <header class="bar">
     <div class="inner">
-      <a class="name" href="${home}" dir="ltr">${mark}<span>laravel-jalali</span></a>
+      <div class="names"><a class="brand" href="${text.spirket}">${mark}<span>${text.brand}</span></a><i aria-hidden="true">/</i><a class="name" href="${home}" dir="ltr">laravel-jalali</a></div>
       <nav>
         <a href="${home}install/"${kind === "docs" && at !== "calendar/" ? ' aria-current="true"' : ""}>${text.guide}</a>
         <a href="${home}calendar/"${at === "calendar/" ? ' aria-current="true"' : ""}>${text.calendar}</a>
@@ -495,7 +509,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
         <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span></button>
         <div class="code-in"><span>${text.language}</span>${languageSwitch(text)}</div>
         <button type="button" class="theme" aria-label="${text.theme}">${icons.theme}</button>
-        <a class="other" href="${up}${text.other.lang === "fa" ? "fa/" : ""}${at || (text.other.lang === "fa" ? "" : "./")}" lang="${text.other.lang}" hreflang="${text.other.lang}">${text.other.label}</a>
+        <a class="other" href="${up}${text.other.lang === "fa" ? "fa/" : ""}${at || (text.other.lang === "fa" ? "" : "./")}" lang="${text.other.lang}" hreflang="${text.other.lang}">${flags[text.other.lang]}${text.other.label}</a>
         ${kind === "docs" ? `<button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="${text.menu}">${icons.menu}</button>` : ""}
       </div>
     </div>

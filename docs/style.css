@@ -1,35 +1,41 @@
-@font-face { font-family: Figtree; src: url(fonts/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
-@font-face { font-family: Estedad; src: url(fonts/estedad-arabic-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: Estedad; src: url(fonts/estedad-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
-@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Big Shoulders Stencil"; src: url(fonts/big-shoulders-stencil.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Big Shoulders"; src: url(fonts/big-shoulders.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Lalezar; src: url(fonts/lalezar.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/vazirmatn-arabic.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Vazirmatn; src: url(fonts/vazirmatn-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
 
+/* The colors and the type are those of spirket.github.io. The night is the site's own look, so it is the default. */
 :root {
-  color-scheme: light dark;
-  --page: light-dark(#fff, #111110);
-  --panel: light-dark(#f9f9f8, #191918);
-  --ink: light-dark(#21201c, #eeeeec);
-  --text: light-dark(#4b4a45, #b5b3ad);
-  --quiet: light-dark(#63635e, #9b9a94);
-  --line: light-dark(#e9e8e6, #2a2a28);
-  --edge: light-dark(#d0cfca, #3b3a37);
-  --red: #ff2d20;
-  --red-text: light-dark(#d31d12, #ff715b);
+  color-scheme: dark;
+  --page: light-dark(#fffaf0, #000e12);
+  --panel: light-dark(#f6eedd, #05232a);
+  --ink: light-dark(#05232a, #f6e3c5);
+  --text: light-dark(#24454b, #c3d6d7);
+  --quiet: light-dark(#4a666b, #a9c6c8);
+  --line: light-dark(#e9dfca, #0a343c);
+  --edge: light-dark(#d2c6ac, #0b4c55);
+  --lamp: #ff9d45;
+  --red: var(--lamp);
+  --red-text: light-dark(#b23a12, #ff9d45);
+  --holiday: light-dark(#cf2f1b, #ff7a5c);
 
-  --keyword: light-dark(#7d4a96, #c0a2d1);
-  --string: light-dark(#4d6630, #a8b993);
-  --name: light-dark(#2f5a93, #9db4d4);
-  --number: light-dark(#8a5a13, #c9ae89);
-  --comment: light-dark(#6b6b66, #94948f);
+  --keyword: light-dark(#8a4a12, #ffb873);
+  --string: light-dark(#3f6a3a, #a8cf9a);
+  --name: light-dark(#0b5c68, #8fd0d6);
+  --number: light-dark(#9a3a22, #f0b59c);
+  --comment: light-dark(#5f7377, #7fa0a3);
 
-  --body: Figtree, Estedad, system-ui, sans-serif;
-  --code: "IBM Plex Mono", Estedad, ui-monospace, monospace;
+  --body: "Schibsted Grotesk", Vazirmatn, system-ui, sans-serif;
+  --display: "Big Shoulders", "Schibsted Grotesk", system-ui, sans-serif;
+  --code: "JetBrains Mono", Vazirmatn, ui-monospace, monospace;
   --gutter: clamp(1.125rem, 2.8vw, 2.5rem);
   --bar: 4rem;
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
-[lang="fa"] { --body: Estedad, system-ui, sans-serif; }
+[lang="fa"] { --body: Vazirmatn, system-ui, sans-serif; --display: Lalezar, "Big Shoulders", Vazirmatn, system-ui, sans-serif; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -45,7 +51,7 @@ h1, h2, strong { font-weight: 550; }
 [id] { scroll-margin-top: calc(var(--bar) + 1.5rem); }
 .icon { inline-size: 1.125rem; block-size: 1.125rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
 [dir="rtl"] .icon.arrow { transform: scaleX(-1); }
-.skip { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; z-index: 5; padding: .5rem 1rem; background: var(--red); color: #000; }
+.skip { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; z-index: 5; padding: .5rem 1rem; background: var(--lamp); color: #000e12; }
 .unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { inset-block-start: .5rem; }
 [data-code="go"] :is(.rust, .php), [data-code="rust"] :is(.go, .php), [data-code="php"] :is(.go, .rust) { display: none !important; }
@@ -53,11 +59,19 @@ h1, h2, strong { font-weight: 550; }
 /* The bar */
 .bar { position: sticky; inset-block-start: 0; z-index: 3; background: var(--page); border-block-end: 1px solid var(--line); }
 .bar .inner { display: flex; align-items: center; gap: 2.5rem; max-inline-size: 84rem; block-size: calc(var(--bar) - 1px); margin-inline: auto; padding-inline: var(--gutter); }
-.name { display: flex; align-items: center; gap: .6rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
-.mark { inline-size: 1.75rem; block-size: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
-.mark .day { fill: var(--red); stroke: var(--red); }
+.names { display: flex; align-items: center; gap: .7rem; min-inline-size: 0; }
+.brand { display: flex; align-items: center; gap: .6rem; min-block-size: 2.75rem; }
+.brand span { font: 800 1.75rem/1 "Big Shoulders Stencil", var(--display); letter-spacing: .01em; text-transform: uppercase; }
+[lang="fa"] .brand span { font: 400 1.75rem/1.2 Lalezar, sans-serif; }
+.mark { inline-size: 1.875rem; block-size: 1.875rem; flex: none; fill: none; stroke: currentColor; stroke-width: 4.5; }
+.mark .day { fill: var(--lamp); stroke: none; }
+.names i { color: var(--edge); font-style: normal; font-size: 1.25rem; }
+.name { display: flex; align-items: center; min-block-size: 2.75rem; font: 500 .9375rem/1 var(--code); white-space: nowrap; }
+.name:hover, .brand:hover { color: var(--lamp); }
 .bar nav { display: flex; gap: 1.5rem; }
 .bar nav a, .other { color: var(--quiet); font-size: .9375rem; }
+.other { display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; }
+.flag { inline-size: 1.5rem; block-size: 1rem; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
 .bar :is(nav a, .other, .tools > button):hover, .bar [aria-current] { color: var(--ink); }
 .tools { display: flex; align-items: center; gap: 1.25rem; margin-inline-start: auto; }
 .tools > button { display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; color: var(--quiet); font-size: .9375rem; }
@@ -67,7 +81,7 @@ h1, h2, strong { font-weight: 550; }
 .code-in { display: flex; align-items: center; gap: .6rem; }
 .code-in span { color: var(--quiet); font-size: .875rem; }
 .switch { display: inline-flex; padding: 3px; border: 1px solid var(--edge); border-radius: 6px; }
-.switch button { min-block-size: 1.875rem; padding-inline: .9rem; white-space: nowrap; border-radius: 3px; color: var(--quiet); font: 550 .875rem/1.2 Figtree, sans-serif; }
+.switch button { min-block-size: 1.875rem; padding-inline: .9rem; white-space: nowrap; border-radius: 3px; color: var(--quiet); font: 550 .875rem/1.2 "Schibsted Grotesk", sans-serif; }
 .switch button:hover { color: var(--ink); }
 .switch button:focus-visible { outline-offset: 1px; }
 [data-code="go"] .switch [data-code="go"], [data-code="rust"] .switch [data-code="rust"], [data-code="php"] .switch [data-code="php"] { background: var(--ink); color: var(--page); }
@@ -76,12 +90,15 @@ h1, h2, strong { font-weight: 550; }
 .home main { max-inline-size: 84rem; margin-inline: auto; padding-inline: var(--gutter); }
 .home .code-in { display: none; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 3rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5.5rem); }
-.hero h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
-[lang="fa"] .hero h1 { font-size: clamp(2.2rem, 4.1vw, 3.5rem); line-height: 1.4; letter-spacing: -.01em; }
+h1, .home h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+/* Lalezar has one weight. The Latin words in a Persian heading come from Big Shoulders, at the weight of the English headings. */
+[lang="fa"] :is(h1, .home h2) { font-synthesis: none; }
+.hero h1 { font-size: clamp(3rem, 5.6vw, 5rem); line-height: .95; text-wrap: balance; }
+[lang="fa"] .hero h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.35; }
 .promise p { margin-block: 1.25rem 2rem; max-inline-size: 28em; color: var(--quiet); font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
 [lang="fa"] .promise p { line-height: 1.9; }
-.button { display: inline-flex; align-items: center; gap: .6rem; block-size: 2.75rem; padding-inline: 1.15rem; border-radius: 4px; background: var(--ink); color: var(--page); font-weight: 550; }
-.button:hover { background: var(--red); color: #000; }
+.button { display: inline-flex; align-items: center; gap: .6rem; block-size: 2.75rem; padding-inline: 1.15rem; border-radius: 4px; background: var(--lamp); color: #000e12; font-weight: 650; }
+.button:hover { background: var(--ink); color: var(--page); }
 .try .switch { display: flex; }
 .try .switch button { flex: 1; min-block-size: 2.5rem; font-size: 1rem; }
 .try > p { margin-block-end: .6rem; color: var(--quiet); font-size: .875rem; }
@@ -92,8 +109,8 @@ h1, h2, strong { font-weight: 550; }
 .try .code { margin-block: .75rem 0; }
 .try pre { min-block-size: 16.4rem; font-size: .8125rem; }
 .day, .does, .index { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-block-start: 1px solid var(--line); }
-.day h2, .does h2, .index h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.035em; }
-[lang="fa"] :is(.day, .does, .index) h2 { letter-spacing: 0; }
+.day h2, .does h2, .index h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.1; }
+[lang="fa"] :is(.day, .does, .index) h2 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.5; }
 .day > p { margin-block: .35rem 2rem; color: var(--quiet); }
 .does ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 4vw, 4rem); margin-block-start: 2rem; }
 .does strong { display: block; font-size: 1.0625rem; }
@@ -105,6 +122,7 @@ h1, h2, strong { font-weight: 550; }
 .index li a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .3em; }
 footer { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: 1.5rem 2.5rem; border-block-start: 1px solid var(--line); color: var(--quiet); font-size: .875rem; }
 footer span { margin-inline-end: auto; }
+footer .family { color: var(--ink); font-weight: 600; }
 footer a:hover { color: var(--ink); }
 
 /* The calendar */
@@ -134,11 +152,11 @@ footer a:hover { color: var(--ink); }
 .days button { font-size: 1.1875rem; font-weight: 500; line-height: 1; }
 .days small { position: absolute; inset-block-end: .4rem; inset-inline-end: .5rem; color: var(--quiet); font: 400 .6875rem/1 var(--code); }
 .days button:hover { background: var(--panel); }
-.days :is(.friday, .holiday) { color: var(--red-text); }
+.days :is(.friday, .holiday) { color: var(--holiday); }
 .days .holiday:not([aria-selected="true"])::after { content: ""; position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; inline-size: .3rem; block-size: .3rem; background: currentColor; }
 .days button[aria-current="date"] { box-shadow: inset 0 0 0 1.5px var(--quiet); }
-.days button[aria-selected="true"] { background: var(--red); box-shadow: none; color: #000; font-weight: 700; }
-.days button[aria-selected="true"] small { color: #000; }
+.days button[aria-selected="true"] { background: var(--lamp); box-shadow: none; color: #000e12; font-weight: 700; }
+.days button[aria-selected="true"] small { color: #000e12; }
 .days button:focus-visible { z-index: 1; outline-offset: 2px; outline-color: var(--ink); }
 .days .missing { display: grid; place-items: center; color: var(--quiet); font-size: 1.1875rem; text-decoration: line-through; text-decoration-color: var(--red); }
 .picked { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.75rem; border-radius: 4px; background: var(--panel); }
@@ -172,7 +190,7 @@ footer a:hover { color: var(--ink); }
 }
 
 .lost main { display: grid; gap: 1.5rem; justify-items: start; max-inline-size: 48rem; margin-inline: auto; padding: 18vh var(--gutter); }
-.lost h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -.045em; }
+.lost h1 { font-size: clamp(2.6rem, 6.5vw, 4.5rem); line-height: 1; }
 .lost p + p a { text-decoration: underline; text-underline-offset: .3em; }
 
 /* The guide */
@@ -184,8 +202,8 @@ aside li a, .toc a { display: block; padding-block: .25rem; color: var(--text); 
 aside li a:hover, .toc a:hover { color: var(--ink); }
 aside li a[aria-current] { color: var(--red-text); font-weight: 600; }
 .docs main { inline-size: 100%; max-inline-size: 46rem; margin-inline: auto; padding-block-start: 3rem; }
-.docs h1 { font-size: clamp(2rem, 3.4vw, 2.5rem); line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
-[lang="fa"] .docs h1 { line-height: 1.5; letter-spacing: 0; }
+.docs h1 { font-size: clamp(2.4rem, 4vw, 3.25rem); line-height: 1.05; text-wrap: balance; }
+[lang="fa"] .docs h1 { font-size: clamp(2.1rem, 3.5vw, 2.75rem); line-height: 1.5; }
 .lead { margin-block-start: .75rem; color: var(--quiet); font-size: 1.125rem; line-height: 1.65; text-wrap: pretty; }
 [lang="fa"] .lead { line-height: 1.9; }
 .text { margin-block-start: 3rem; color: var(--text); }
@@ -201,7 +219,7 @@ aside li a[aria-current] { color: var(--red-text); font-weight: 600; }
 .text li::marker { color: var(--red); }
 .text strong { color: var(--ink); font-weight: 600; }
 .text .picked strong { font-weight: 550; }
-.text :not(pre) > code { padding: .12em .35em; border-radius: 3px; background: light-dark(#f1f0ef, #222221); color: var(--ink); font: 400 .875em var(--code); overflow-wrap: anywhere; }
+.text :not(pre) > code { padding: .12em .35em; border-radius: 3px; background: light-dark(#f1e7d2, #0a343c); color: var(--ink); font: 400 .875em var(--code); overflow-wrap: anywhere; }
 .note { margin-block: 1.5rem; padding-inline: 1.15rem; border-radius: 4px; background: var(--panel); }
 .note p { padding-block: 1rem; margin: 0 !important; }
 
@@ -245,7 +263,7 @@ td code { white-space: nowrap; }
 /* The search */
 .finder { inline-size: min(40rem, calc(100vw - 2rem)); max-block-size: 70dvh; margin-block-start: 12dvh; padding: 0; border: 1px solid var(--edge); background: var(--page); color: var(--ink); overflow: hidden; }
 .finder[open] { display: flex; flex-direction: column; }
-.finder::backdrop { background: #111110a6; }
+.finder::backdrop { background: #000e12b3; }
 .finder form { display: flex; align-items: center; gap: .75rem; padding-inline: 1.1rem; border-block-end: 1px solid var(--line); }
 .finder input { flex: 1; min-inline-size: 0; block-size: 3.5rem; border: 0; outline: 0; background: none; font-size: 1.0625rem; }
 .finder input::-webkit-search-cancel-button { display: none; }
@@ -290,7 +308,7 @@ td code { white-space: nowrap; }
   .pairs td + td { padding-block: 0 .7rem; border-block-end: 1px solid var(--line); }
   .pairs td:first-child code { background: none; padding-inline: 0; color: var(--quiet); }
   .does ul { grid-template-columns: 1fr; gap: 1.5rem; }
-  .home .bar nav, .docs .name span { display: none; }
+  .home .bar nav, .names i, .name, .docs .brand span, .docs .flag { display: none; }
   .bar .inner, .tools { gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
