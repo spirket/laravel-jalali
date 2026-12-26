@@ -3,7 +3,9 @@
 namespace Negahi\Jalali;
 
 use Closure;
+use DateTimeInterface;
 use Illuminate\Container\Container;
+use Stringable;
 
 /** Conversions, digits, and the settings of the package. The dates are JalaliDate and JalaliDateTime. */
 final class Jalali
@@ -67,8 +69,38 @@ final class Jalali
         return $hour >= 0 && $hour <= 23 && $minute >= 0 && $minute <= 59 && $second >= 0 && $second <= 59;
     }
 
+    /**
+     * Writes a date, such as "5 دی 1405", or nothing for null, as jdate() and the
+     * directive of the same name do. Another package may have a jdate() too, and this is always ours.
+     */
+    public static function format(DateTimeInterface|JalaliDateTime|JalaliDate|int|string|null $value, string $layout = 'j F Y', ?string $locale = null): string
+    {
+        return self::date($value)?->format($layout, $locale) ?? '';
+    }
+
+    /** Writes a date with its numbers in words, such as "شنبه پنجم دی یک هزار و چهارصد و پنج", or nothing for null, as jwords() does. */
+    public static function formatWord(DateTimeInterface|JalaliDateTime|JalaliDate|int|string|null $value, string $layout = 'l jS F Y', ?string $locale = null): string
+    {
+        return self::date($value)?->formatWord($layout, $locale) ?? '';
+    }
+
+    /** Describes a date relative to now, such as "3 دقیقه قبل", or nothing for null, as jago() does. */
+    public static function forHumans(DateTimeInterface|JalaliDateTime|JalaliDate|int|string|null $value, ?string $locale = null): string
+    {
+        return self::date($value)?->forHumans($locale) ?? '';
+    }
+
+    private static function date(DateTimeInterface|JalaliDateTime|JalaliDate|int|string|null $value): JalaliDateTime|JalaliDate|null
+    {
+        return match (true) {
+            $value === null || $value === '' => null,
+            $value instanceof JalaliDateTime || $value instanceof JalaliDate => $value,
+            default => JalaliDateTime::from($value),
+        };
+    }
+
     /** Replaces Latin and Arabic digits, so "1405/10/05" becomes "۱۴۰۵/۱۰/۰۵". */
-    public static function toPersianDigits(string|int|float $text): string
+    public static function toPersianDigits(Stringable|string|int|float|null $text): string
     {
         return Words::toPersianDigits((string) $text);
     }

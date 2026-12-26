@@ -471,18 +471,24 @@ final class JalaliDate implements Castable, Expression, Htmlable, JsonSerializab
     /** The date a number of working days later, such as the day that a payment clears. */
     public function addWorkingDays(int $days): self
     {
+        // A number that leaves the calendar fails here, and not at the end of a long search.
+        $this->addDays($days);
+
         $step = $days < 0 ? -1 : 1;
-        $date = $this;
+        $weekend = Settings::get()->weekend;
+        $weekday = $this->weekday()->value;
+        $day = $this->toDays();
         // The search ends when the whole week is the weekend.
         for ($left = abs($days), $idle = 0; $left > 0 && $idle < 366; $idle++) {
-            $date = $date->addDays($step);
-            if ($date->isWorkingDay()) {
+            $day += $step;
+            $weekday = ($weekday + $step + 7) % 7;
+            if (! isset($weekend[$weekday]) && ! Holidays::has(self::fromDays($day))) {
                 $left--;
                 $idle = -1;
             }
         }
 
-        return $date;
+        return self::fromDays($day);
     }
 
     /** Writes the date in a layout with the letters of PHP's date(), such as "l j F Y". */

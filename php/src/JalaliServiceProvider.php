@@ -5,8 +5,9 @@ namespace Negahi\Jalali;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Factory;
 use Illuminate\Validation\Validator;
+use Illuminate\View\Compilers\BladeCompiler;
 
-/** Reads the settings, translates the validation messages, and adds the rules written as text. Laravel finds it by itself. */
+/** Reads the settings, translates the validation messages, and adds the rules written as text and the directives of Blade. Laravel finds it by itself. */
 final class JalaliServiceProvider extends ServiceProvider
 {
     public function register(): void
@@ -21,9 +22,18 @@ final class JalaliServiceProvider extends ServiceProvider
     {
         $this->loadJsonTranslationsFrom(dirname(__DIR__, 2).'/lang');
         $this->callAfterResolving('validator', self::addRules(...));
+        $this->callAfterResolving('blade.compiler', self::addDirectives(...));
 
         if ($this->app->runningInConsole()) {
             $this->publishes([dirname(__DIR__).'/config/jalali.php' => $this->app->configPath('jalali.php')], 'jalali-config');
+        }
+    }
+
+    /** They call the package by the names of its classes, so another package's jdate() doesn't change what they write. */
+    private static function addDirectives(BladeCompiler $blade): void
+    {
+        foreach (['jdate' => 'format', 'jwords' => 'formatWord', 'jago' => 'forHumans', 'jdigits' => 'toPersianDigits'] as $name => $method) {
+            $blade->directive($name, static fn (string $value): string => '<?php echo e(\\'.Jalali::class."::$method($value)); ?>");
         }
     }
 

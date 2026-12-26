@@ -15,6 +15,7 @@ The package is `m-negahi/laravel-jalali`, for Laravel 10 to 13.
 - To read a Jalali month or year, use a period in the query. Don't load the records and filter them in code.
 - Pass a `JalaliDate` or `JalaliDateTime` to `where`, `firstOrCreate`, `upsert`, and `Rule::unique()->where()`, never Jalali text, because Laravel doesn't cast the values there. `(string) $date` is Gregorian: use `format()` or `toJalali()` for people.
 - Use `JalaliRule` or the `jalali_*` rules. Laravel's own `date`, `after`, and `before` read a Jalali date as a Gregorian one.
+- Show a date in Blade with `@jdate($date, 'Y/m/d')`, `@jago($date)`, `@jwords($date)`, or `@jdigits($text)`. When morilog/jalali or Verta is installed, `jdate()` and `jalali()` are theirs: use the directives, and `JalaliDateTime::from($date)` in code.
 - A day that doesn't exist, such as 1404/12/30, is an error. Handle it, or let validation refuse it.
 - Only the holidays of 1403 to 1406 are complete. For another year, or for a day off that the government announced, change the list.
 

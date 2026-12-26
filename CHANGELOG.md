@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2
+
+Go and Rust have no change in behaviour, only more tests.
+
+### Added in PHP
+
+- `@jdate`, `@jwords`, `@jago`, and `@jdigits` in Blade, and `Jalali::format`, `Jalali::formatWord`, and `Jalali::forHumans`. They write nothing for null, and no other package can take their place.
+- A skill for AI agents, which `php artisan boost:install` of Laravel Boost offers.
+- Guides for moving from morilog/jalali or Verta, and for Filament's forms.
+
+### Fixed in PHP
+
+- `jdate()` stays morilog's when morilog/jalali is installed, and `jalali()` stays the one of Verta or ariaieboy/jalali. Before, the package that Composer loaded first decided, so installing this one could break `jdate($date)->format()`.
+- `addWorkingDays` with a number that leaves the calendar fails at once, not after a search of many seconds. Counting working days is also about twice as fast.
+
 ## 0.1.1
 
 Go and Rust gave the same answer in a comparison of 720,000 random results, apart from times on 31 December 9999. They are also faster: a date with its month's name reads about 40 times as fast, and dates format up to 6 times as fast.

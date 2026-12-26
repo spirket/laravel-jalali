@@ -150,6 +150,8 @@ A month becomes a range of Gregorian dates, so the column's index is used. [More
 
 {{view php}}
 
+`@jdate`, `@jwords`, `@jago`, and `@jdigits` write the same as the functions of those names, and stay this package's when another one has a function named `jdate()`.
+
 ### Use it in Filament {#filament}
 
 Filament's pickers work with Gregorian text, so tell each field how to read and write the model's Jalali date:

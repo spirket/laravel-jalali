@@ -121,8 +121,10 @@ final class Period
     public function workingDays(): int
     {
         $days = 0;
-        for ($day = $this->from->toDays(), $last = $this->to->toDays(); $day <= $last; $day++) {
-            if (JalaliDate::fromDays($day)->isWorkingDay()) {
+        $weekend = Settings::get()->weekend;
+        $weekday = $this->from->weekday()->value;
+        for ($day = $this->from->toDays(), $last = $this->to->toDays(); $day <= $last; $day++, $weekday = ($weekday + 1) % 7) {
+            if (! isset($weekend[$weekday]) && ! Holidays::has(JalaliDate::fromDays($day))) {
                 $days++;
             }
         }
