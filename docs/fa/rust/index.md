@@ -8,7 +8,7 @@
 cargo add laravel-jalali
 ```
 
-به Rust 1.99 یا جدیدتر و Laravel Rust 0.5 نیاز دارد. آن را در `src/app.rs` به برنامه معرفی کنید تا آمادهٔ کار شود:
+به Rust 1.99 یا جدیدتر و Laravel Rust 0.5 تا 0.7 نیاز دارد. آن را در `src/app.rs` به برنامه معرفی کنید تا آمادهٔ کار شود:
 
 ```rust
 // src/app.rs
