@@ -433,3 +433,9 @@ if (links.size) {
   addEventListener("scroll", mark, { passive: true });
   mark();
 }
+
+// Each cell of a table knows the name of its column, which a phone shows where the head of the table doesn't fit.
+document.querySelectorAll(".table table").forEach((table) => {
+  const labels = [...table.querySelectorAll("thead th")].map((head) => head.textContent.trim());
+  table.querySelectorAll("tbody tr").forEach((row) => [...row.children].forEach((cell, at) => cell.dataset.label ?? (cell.dataset.label = labels[at] ?? "")));
+});
