@@ -27,10 +27,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"مهاجرت از morilog/jalali و Verta به Laravel Jalali","description":"پکیج morilog/jalali یا hekmatinasser/verta را در برنامهٔ لاراول PHP مدل به مدل جایگزین کنید. جدول‌ها معادل هر دستور قدیمی را نشان می‌دهند.","inLanguage":"fa","url":"https://spirket.github.io/laravel-jalali/fa/migrate/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"مهاجرت از morilog/jalali و Verta به Laravel Jalali","item":"https://spirket.github.io/laravel-jalali/fa/migrate/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../style.css?v=54d8c648">
+  <link rel="stylesheet" href="../../style.css?v=55840e0a">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../../site.js?v=54d8c648" defer></script>
+  <script src="../../site.js?v=55840e0a" defer></script>
 </head>
 <body class="docs" data-home="../">
   <a class="skip" href="#content">رفتن به محتوا</a>
@@ -63,8 +63,10 @@
       </nav>
     </aside>
     <main id="content">
+      <p class="crumb"><a href="../" dir="ltr">laravel-jalali</a><i aria-hidden="true">/</i><span>مرجع</span></p>
       <h1>مهاجرت از morilog/jalali و Verta به Laravel Jalali</h1>
       <p class="lead">پکیج morilog/jalali یا hekmatinasser/verta را در برنامهٔ لاراول PHP مدل به مدل جایگزین کنید. جدول‌ها معادل هر دستور قدیمی را نشان می‌دهند.</p>
+      <details class="jump"><summary>در این صفحه</summary><ul><li><a href="#start">پیش از شروع</a></li><li><a href="#steps">مدل به مدل</a></li><li><a href="#morilog">از morilog/jalali</a></li><li><a href="#verta">از Verta</a></li><li><a href="#rules">قانون‌های اعتبارسنجی Verta</a></li><li><a href="#differences">چه چیزی جواب دیگری می‌دهد</a></li></ul></details>
       <div class="text">
 <h2 id="start"><a href="#start">پیش از شروع</a></h2>
 <p>ستون‌های پایگاه داده تغییری نمی‌کنند، چون هر سه پکیج تاریخ را میلادی ذخیره می‌کنند. پکیج قبلی می‌تواند تا پایان کار نصب بماند، پس لازم نیست همه‌چیز را یک‌باره عوض کنید. نسخهٔ 0.1.2 یا جدیدتر را نصب کنید. پیش از آن، تابع <code dir="ltr">jdate()</code> این پکیج ممکن بود جای تابع morilog را بگیرد.</p>
