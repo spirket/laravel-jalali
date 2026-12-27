@@ -21,7 +21,7 @@ final class Settings
     /** @var (Closure(): array<string, mixed>)|null */
     private static ?Closure $source = null;
 
-    /** @var array<string, mixed> The configuration that is made of. */
+    /** @var array<string, mixed> The configuration that the current settings are made of. */
     private static array $config = [];
 
     /** @var (Closure(): (array<string, mixed>|null))|null */
@@ -61,17 +61,31 @@ final class Settings
         }
 
         // A resolver that reads a model with a Jalali date gets the configuration, and doesn't ask itself again.
-        return self::$resolver === null || self::$resolving ? self::$current : self::resolve(self::$resolver, self::$current);
+        if (self::$resolver === null || self::$resolving) {
+            return self::$current;
+        }
+
+        $answers = Answers::current();
+        if ($answers?->settings !== null) {
+            return $answers->settings;
+        }
+        $settings = self::resolve(self::$resolver, self::$current);
+        if ($answers !== null) {
+            $answers->settings = $settings;
+        }
+
+        return $settings;
     }
 
     /**
-     * Asks the application for the settings at each call, so that a change applies without a restart.
+     * Asks the application for the settings in each request and job, so that a change applies without a restart.
      *
      * @param  (Closure(): (array<string, mixed>|null))|null  $resolver
      */
     public static function resolveUsing(?Closure $resolver): void
     {
         [self::$resolver, self::$asked, self::$resolved] = [$resolver, null, null];
+        Answers::forget();
     }
 
     /** @param Closure(): (array<string, mixed>|null) $resolver */
@@ -135,6 +149,7 @@ final class Settings
     {
         self::$source = $source;
         self::$current = self::$asked = self::$resolved = null;
+        Answers::forget();
         if (class_exists(Holidays::class, false)) {
             Holidays::change(null);
         }

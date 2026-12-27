@@ -142,15 +142,18 @@ jalali.SettingsUsing(func(cfg *jalali.Config) {
 ```
 
 ```php
-// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
-// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
-use Illuminate\Support\Facades\Cache;
+// app/Providers/AppServiceProvider.php, in boot(). Setting is your own model, whose value is an array with the keys of config/jalali.php:
+// Setting::create(['name' => 'jalali', 'value' => ['locale' => 'en', 'weekend' => ['friday']]]);
+use App\Models\Setting;
 use Negahi\Jalali\Jalali;
 
-Jalali::settingsUsing(fn () => Cache::get('jalali'));
+Jalali::settingsUsing(fn () => Setting::firstWhere('name', 'jalali')?->value);
 ```
 
-این تابع در هر عملیات، مثل قالب‌بندی یک تاریخ، اجرا می‌شود و پکیج جوابش را هیچ‌وقت نگه نمی‌دارد. تغییر بدون راه‌اندازی دوبارهٔ سرور، Octane یا queue worker همان لحظه اثر می‌کند. پس تابع باید سریع باشد: از حافظه یا cache بخوانید، نه از پایگاه داده. در Go و Rust، خود تابع نمی‌تواند از تاریخ‌های پکیج استفاده کند.
+پکیج این تابع را بارها صدا می‌زند، پس تغییر بدون راه‌اندازی دوبارهٔ سرور، Octane یا queue worker اثر می‌کند:
+
+- **PHP:** در هر درخواست و هر job یک بار، وقتی اولین تاریخ به تنظیمات نیاز دارد. تابع می‌تواند از پایگاه داده بخواند، که یک query هزینه دارد. تغییر از درخواست یا job بعدی اثر می‌کند. اگر دستوری از خودتان دارید که هیچ‌وقت تمام نمی‌شود، در حلقهٔ آن `app()->forgetScopedInstances()` را صدا بزنید.
+- **Go و Rust:** برای هر عملیات، مثل قالب‌بندی یک تاریخ، پس تغییر همان لحظه اثر می‌کند. تابع آنچه را برنامه در حافظه دارد می‌خواند، مثل نمونهٔ بالا، و خودش نمی‌تواند از تاریخ‌های پکیج استفاده کند.
 
 تنظیمی که نباشد، `null` باشد یا متن خالی باشد از تنظیمات جایگزین می‌آید. فهرست خالی همان‌طور که هست استفاده می‌شود، مثل آخر هفتهٔ بدون روز. اگر تنظیمی قابل استفاده نباشد، مثل منطقهٔ زمانی ناشناخته، خطا در log نوشته می‌شود و تنظیمات جایگزین به جای کل جواب می‌آید. تعطیلاتی که [در کد می‌دهید](../holidays/#change) بر تعطیلات این تابع مقدم‌اند.
 

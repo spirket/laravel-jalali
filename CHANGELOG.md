@@ -4,11 +4,11 @@
 
 ### Added
 
-- `jalali.SettingsUsing` in Go, `settings_using` in Rust, and `Jalali::settingsUsing` in PHP ask the application for the settings in each operation, so a change in an admin panel applies without a restart. The configuration is the fallback.
+- `jalali.SettingsUsing` in Go, `settings_using` in Rust, and `Jalali::settingsUsing` in PHP ask the application for the settings, so a change in an admin panel applies without a restart. The configuration is the fallback. PHP asks once in a request or a queue job, and Go and Rust ask for each operation.
 
 ### Changed in PHP
 
-- The closure of `Jalali::setHolidays` runs for each operation that needs the holidays. Before, its first answer stayed for the life of the process, so Octane and queue workers didn't see a change. If your closure reads the database, cache the list.
+- The closure of `Jalali::setHolidays` runs once in each request and queue job that needs the holidays. Before, its first answer stayed for the life of the process, so Octane and queue workers didn't see a change.
 
 ## 0.2.0
 

@@ -6,6 +6,9 @@ use Carbon\Carbon;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use InvalidArgumentException;
 use Negahi\Jalali\InvalidDateException;
 use Negahi\Jalali\Jalali;
@@ -400,19 +403,24 @@ final class DatesTest extends TestCase
         $day = self::d(1405, 10, 5);
         $evening = Carbon::parse('2026-12-25 20:00:00', 'UTC');
         $this->assertSame('5 دی', $day->format('j F'));
+        $day->format('l');
         $this->assertSame(1, $calls);
 
-        // Each change applies to the next operation, and what is empty comes from the configuration.
+        // Each change applies to the next request, and what is empty comes from the configuration.
+        $this->app->forgetScopedInstances();
         $saved = ['locale' => 'en', 'timezone' => '', 'date_format' => null];
         $this->assertSame('5 Dey', $day->format('j F'));
         $this->assertSame('1405-10-05 00:30:00', jalali($evening)->toJalali());
+        $this->app->forgetScopedInstances();
         $saved = ['timezone' => 'Asia/Tehran', 'date_format' => 'Y/m/d', 'weekend' => ['friday'], 'holidays' => ['1405-10-05' => 'a']];
         $this->assertSame('1405-10-04 23:30:00', jalali($evening)->toJalali());
         $this->assertSame('1405/10/05', $day->toJalali());
         $this->assertFalse(self::d(1405, 10, 10)->isWeekend());
         $this->assertSame('a', $day->holiday());
+        $this->app->forgetScopedInstances();
         $saved['holidays'] = [];
         $this->assertNull($day->holiday());
+        $this->app->forgetScopedInstances();
         $saved = ['weekend' => []];
         $this->assertFalse(self::d(1405, 10, 11)->isWeekend());
 
@@ -435,13 +443,58 @@ final class DatesTest extends TestCase
             return $saved;
         });
         foreach ([['timezone' => 'Tehran'], ['locale' => 'xx'], ['weekend' => ['jome']], ['holidays' => ['1404-12-30' => 'x']], ['holidays_file' => '/no/such/file']] as $wrong) {
+            $this->app->forgetScopedInstances();
             $saved = $wrong + ['date_format' => 'd'];
             $this->assertSame(['1405-10-05', '1405-10-05'], [self::d(1405, 10, 5)->toJalali(), self::d(1405, 10, 5)->toJalali()]);
         }
         $this->assertSame(5, $reported);
+        $this->app->forgetScopedInstances();
         $saved = ['date_format' => 'd'];
         $this->assertSame('05', self::d(1405, 10, 5)->toJalali());
     }
+
+    public function test_each_request_and_job_asks_for_the_settings_once(): void
+    {
+        [$saved, $calls] = [['locale' => 'fa'], 0];
+        Jalali::settingsUsing(function () use (&$saved, &$calls): array {
+            $calls++;
+
+            return $saved;
+        });
+        $show = static fn (): string => self::d(1405, 10, 5)->format('j F').' '.self::d(1405, 10, 6)->format('j F');
+        Route::get('/dates', $show);
+        $this->get('/dates')->assertSee('5 دی 6 دی');
+        $this->assertSame(1, $calls);
+        $saved = ['locale' => 'en'];
+        $this->get('/dates')->assertSee('5 Dey 6 Dey');
+        $this->assertSame(2, $calls);
+
+        // A queue worker forgets what is scoped before each job, as Octane does before each request.
+        $saved = ['locale' => 'fa'];
+        config(['queue.default' => 'database', 'cache.default' => 'array', 'database.default' => 'jobs', 'database.connections.jobs' => ['driver' => 'sqlite', 'database' => ':memory:']]);
+        Schema::create('jobs', function (Blueprint $table): void {
+            $table->id();
+            $table->string('queue');
+            $table->longText('payload');
+            $table->unsignedTinyInteger('attempts');
+            $table->unsignedInteger('reserved_at')->nullable();
+            $table->unsignedInteger('available_at');
+            $table->unsignedInteger('created_at');
+        });
+        self::$shown = [];
+        foreach ([1, 2] as $_) {
+            dispatch(static function (): void {
+                self::$shown[] = self::d(1405, 10, 5)->format('j F').self::d(1405, 10, 5)->format(' l');
+            });
+        }
+        $calls = 0;
+        $this->artisan('queue:work', ['--stop-when-empty' => true])->assertSuccessful();
+        $this->assertSame(['5 دی شنبه', '5 دی شنبه'], self::$shown);
+        $this->assertSame(2, $calls);
+    }
+
+    /** @var list<string> */
+    public static array $shown = [];
 
     public function test_a_language_of_the_application(): void
     {

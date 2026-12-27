@@ -264,6 +264,7 @@ const php = `<?php
 ${phpFile("App", code("model", "php"))}
 ${phpFile("App", code("json", "php"))}
 ${phpFile("App", code("form", "php"))}
+${phpFile("App\\Models", "class Setting extends Model { protected $guarded = []; protected $casts = ['value' => 'array']; }", ["Illuminate\\Database\\Eloquent\\Model"])}
 ${phpFile(
   "App",
   `class Order extends Model { protected $guarded = []; protected $casts = ['shipped_on' => 'date']; }
@@ -357,9 +358,11 @@ ${code("set-holidays", "php")}
 
     public function test_settings_from_a_panel(): void
     {
+        Schema::create('settings', function ($table) { $table->id(); $table->string('name'); $table->json('value'); $table->timestamps(); });
 ${code("settings-using", "php")}
         $this->show(JalaliDate::of(1405, 10, 5)->format('j F'), '5 دی');
-        Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['thursday']]);
+        Setting::create(['name' => 'jalali', 'value' => ['locale' => 'en', 'weekend' => ['thursday']]]);
+        $this->app->forgetScopedInstances();
         $this->show(JalaliDate::of(1405, 10, 5)->format('j F'), '5 Dey');
         $this->show(JalaliDate::of(1405, 10, 11)->isWeekend(), 'false');
     }

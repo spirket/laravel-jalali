@@ -179,13 +179,17 @@ jalali.SettingsUsing(<span class="hljs-function"><span class="hljs-keyword">func
 		cfg.Locale = panel.Locale
 		cfg.Weekend = panel.Weekend
 	}
-})</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:</span>
-<span class="hljs-comment">// Cache::forever(&#x27;jalali&#x27;, [&#x27;locale&#x27; =&gt; &#x27;en&#x27;, &#x27;weekend&#x27; =&gt; [&#x27;friday&#x27;]]);</span>
-<span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Support</span>\<span class="hljs-title">Facades</span>\<span class="hljs-title">Cache</span>;
+})</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// app/Providers/AppServiceProvider.php, in boot(). Setting is your own model, whose value is an array with the keys of config/jalali.php:</span>
+<span class="hljs-comment">// Setting::create([&#x27;name&#x27; =&gt; &#x27;jalali&#x27;, &#x27;value&#x27; =&gt; [&#x27;locale&#x27; =&gt; &#x27;en&#x27;, &#x27;weekend&#x27; =&gt; [&#x27;friday&#x27;]]]);</span>
+<span class="hljs-keyword">use</span> <span class="hljs-title">App</span>\<span class="hljs-title">Models</span>\<span class="hljs-title">Setting</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
 
-<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">settingsUsing</span>(fn () =&gt; <span class="hljs-title class_">Cache</span>::<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-string">&#x27;jalali&#x27;</span>));</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>The function runs for each operation, such as formatting a date, and the package never keeps its answer. A change applies at once, without a restart of the server, Octane, or a queue worker. So it must be fast: read from memory or a cache, not from the database. In Go and Rust, it can&#39;t use the package&#39;s dates itself.</p>
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">settingsUsing</span>(fn () =&gt; <span class="hljs-title class_">Setting</span>::<span class="hljs-title function_ invoke__">firstWhere</span>(<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;jalali&#x27;</span>)?-&gt;value);</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>The package asks the function again and again, so a change applies without a restart of the server, Octane, or a queue worker:</p>
+<ul>
+<li><strong>PHP:</strong> once in each request and each queue job, when a date first needs the settings. The function can read the database, which costs one query. A change applies to the next request or job. A command of yours that never ends calls <code dir="ltr">app()-&gt;forgetScopedInstances()</code> in its loop.</li>
+<li><strong>Go and Rust:</strong> for each operation, such as formatting a date, so a change applies at once. The function reads what the application keeps in memory, as above, and can&#39;t use the package&#39;s dates itself.</li>
+</ul>
 <p>A setting that is missing, <code dir="ltr">null</code>, or an empty text comes from the fallback. An empty list is used as it is, such as a weekend without days. When a setting can&#39;t be used, such as an unknown time zone, the error goes to the log and the whole answer is replaced by the fallback. Holidays that you <a href="../holidays/#change">set in code</a> win over the ones from this function.</p>
 
       </div>
