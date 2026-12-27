@@ -1675,7 +1675,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-jalali"
-version = "0.1.2"
+version = "0.3.0"
 dependencies = [
  "laravel-rust",
  "serde",
