@@ -30,6 +30,17 @@ composer require spirket/laravel-jalali
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
+For settings that an admin changes in a panel, give a function that returns them. It runs for each operation, so read from memory or a cache, never from the database. The configuration is the fallback.
+
+```php
+// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
+// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
+use Illuminate\Support\Facades\Cache;
+use Negahi\Jalali\Jalali;
+
+Jalali::settingsUsing(fn () => Cache::get('jalali'));
+```
+
 ## Models
 
 ```php

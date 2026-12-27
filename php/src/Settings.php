@@ -5,12 +5,14 @@ namespace Negahi\Jalali;
 use Closure;
 use DateTimeZone;
 use Exception;
+use Illuminate\Container\Container;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use InvalidArgumentException;
 
 /**
  * The package's settings, which every date in the process shares.
  *
- * @internal Change them in config/jalali.php or with Jalali::configure().
+ * @internal Change them in config/jalali.php, with Jalali::configure(), or with Jalali::settingsUsing().
  */
 final class Settings
 {
@@ -18,6 +20,22 @@ final class Settings
 
     /** @var (Closure(): array<string, mixed>)|null */
     private static ?Closure $source = null;
+
+    /** @var array<string, mixed> The configuration that is made of. */
+    private static array $config = [];
+
+    /** @var (Closure(): (array<string, mixed>|null))|null */
+    private static ?Closure $resolver = null;
+
+    private static bool $resolving = false;
+
+    /** @var array<string, mixed>|null The resolver's last answer, and the settings that it became. They are used again only for an equal answer. */
+    private static ?array $asked = null;
+
+    private static ?self $resolved = null;
+
+    /** @var array<int, string>|null */
+    private ?array $changes = null;
 
     /** @var array<string, DateTimeZone> */
     private static array $timezones = [];
@@ -36,7 +54,75 @@ final class Settings
 
     public static function get(): self
     {
-        return self::$current ??= self::make(self::$source === null ? [] : (self::$source)());
+        if (self::$current === null) {
+            $config = self::$source === null ? [] : (self::$source)();
+            self::$current = self::make($config);
+            self::$config = $config;
+        }
+
+        // A resolver that reads a model with a Jalali date gets the configuration, and doesn't ask itself again.
+        return self::$resolver === null || self::$resolving ? self::$current : self::resolve(self::$resolver, self::$current);
+    }
+
+    /**
+     * Asks the application for the settings at each call, so that a change applies without a restart.
+     *
+     * @param  (Closure(): (array<string, mixed>|null))|null  $resolver
+     */
+    public static function resolveUsing(?Closure $resolver): void
+    {
+        [self::$resolver, self::$asked, self::$resolved] = [$resolver, null, null];
+    }
+
+    /** @param Closure(): (array<string, mixed>|null) $resolver */
+    private static function resolve(Closure $resolver, self $configured): self
+    {
+        self::$resolving = true;
+        try {
+            $asked = array_filter($resolver() ?? [], static fn (mixed $value): bool => $value !== null && $value !== '');
+            if ($asked === []) {
+                return $configured;
+            }
+            $same = $asked === self::$asked;
+            if ($same && self::$resolved !== null) {
+                return self::$resolved;
+            }
+
+            [self::$asked, self::$resolved] = [$asked, null];
+            try {
+                $settings = self::make([...self::$config, ...$asked]);
+                if (isset($asked['holidays']) || isset($asked['holidays_file'])) {
+                    $settings->changes();
+                }
+
+                return self::$resolved = $settings;
+            } catch (InvalidArgumentException $e) {
+                if (! $same) {
+                    self::report($e);
+                }
+
+                return $configured;
+            }
+        } finally {
+            self::$resolving = false;
+        }
+    }
+
+    private static function report(InvalidArgumentException $e): void
+    {
+        $e = new InvalidArgumentException('The settings of Jalali::settingsUsing() can\'t be used, so the ones of the configuration are: '.$e->getMessage(), previous: $e);
+        $app = class_exists(Container::class, false) ? Container::getInstance() : null;
+        if ($app?->bound(ExceptionHandler::class)) {
+            $app->make(ExceptionHandler::class)->report($e);
+        } else {
+            error_log($e->getMessage());
+        }
+    }
+
+    /** @return array<int, string> The changes to the official holidays, by date. */
+    public function changes(): array
+    {
+        return $this->changes ??= Holidays::fromSettings($this);
     }
 
     /**
@@ -48,7 +134,7 @@ final class Settings
     public static function use(?Closure $source): void
     {
         self::$source = $source;
-        self::$current = null;
+        self::$current = self::$asked = self::$resolved = null;
         if (class_exists(Holidays::class, false)) {
             Holidays::change(null);
         }

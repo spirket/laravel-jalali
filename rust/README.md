@@ -34,6 +34,8 @@ pub fn configure() -> ApplicationBuilder {
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | A date and time in JSON and `to_string` |
 | `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](https://spirket.github.io/laravel-jalali/holidays/#change) |
 
+For settings that an admin changes in a panel, give [`settings_using`](https://docs.rs/laravel-jalali/latest/laravel_jalali/fn.settings_using.html) a function that returns them.
+
 ## Models: the accessor and the mutator
 
 Give a field the type `JalaliDate` or `JalaliDateTime`. Reading the model converts the column to a Jalali date, and saving it converts it back, so you write no accessor and no mutator. The database keeps the Gregorian date, so its own date functions and indexes keep working.

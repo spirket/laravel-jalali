@@ -4,7 +4,10 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/laraveltest"
@@ -93,4 +96,93 @@ func TestHolidaysCanChange(t *testing.T) {
 	equal(t, jalali.D(1405, 1, 1).Holiday(), "Nowruz, Eid al-Fitr")
 	// No day is a working day, and the search for one ends.
 	equal(t, jalali.D(1405, 1, 1).AddWorkingDays(1).After(jalali.D(1405, 1, 1)), true)
+}
+
+func TestSettingsUsing(t *testing.T) {
+	configure(t, jalali.Config{Timezone: "Asia/Kabul"})
+	t.Cleanup(func() { jalali.SettingsUsing(nil) })
+
+	var saved jalali.Config
+	asked := 0
+	jalali.SettingsUsing(func(cfg *jalali.Config) {
+		asked++
+		timezone := cfg.Timezone
+		*cfg = saved
+		if cfg.Timezone == "same" {
+			cfg.Timezone = timezone
+		}
+	})
+	day, evening := jalali.D(1405, 10, 5), time.Date(2026, 12, 25, 20, 0, 0, 0, time.UTC)
+	equal(t, day.Format("j F"), "5 دی")
+	equal(t, asked, 1)
+
+	// Each change applies to the next operation, and what is empty comes from the configuration.
+	saved.Locale = "en"
+	equal(t, day.Format("j F"), "5 Dey")
+	saved.DateFormat = "Y/m/d"
+	equal(t, day.String(), "1405/10/05")
+	equal(t, jalali.From(evening).String(), "1405-10-05 00:30:00")
+	saved.Timezone = "Asia/Tehran"
+	equal(t, jalali.From(evening).String(), "1405-10-04 23:30:00")
+	saved.Timezone = "same"
+	equal(t, jalali.From(evening).String(), "1405-10-05 00:30:00")
+
+	// The application's own list can change in place.
+	saved.Weekend = []jalali.Weekday{jalali.Friday}
+	equal(t, jalali.D(1405, 10, 10).IsWeekend(), false)
+	saved.Weekend[0] = jalali.Thursday
+	equal(t, jalali.D(1405, 10, 10).IsWeekend(), true)
+	saved.Weekend = []jalali.Weekday{}
+	equal(t, jalali.D(1405, 10, 10).IsWeekend(), false)
+	saved.Holidays = map[jalali.Date]string{day: "a"}
+	equal(t, day.Holiday(), "a")
+	saved.Holidays[day] = "b"
+	equal(t, day.Holiday(), "b")
+
+	// One operation asks once.
+	asked = 0
+	jalali.MonthPeriod(1405, 10).WorkingDays()
+	day.AddWorkingDays(30)
+	_ = day.String()
+	equal(t, asked, 3)
+
+	if err := jalali.SetHolidays(nil); err != nil {
+		t.Fatal(err)
+	}
+	equal(t, day.IsHoliday(), false)
+
+	// Settings that can't be used leave the configuration, and a later answer works again.
+	for _, wrong := range []jalali.Config{{Timezone: "Tehran"}, {Locale: "xx"}, {HolidaysFile: "/no/such/file"}} {
+		wrong.DateFormat = "d"
+		saved = wrong
+		equal(t, day.String(), "1405-10-05")
+		equal(t, day.String(), "1405-10-05")
+	}
+	saved = jalali.Config{DateFormat: "d"}
+	equal(t, day.String(), "05")
+
+	jalali.SettingsUsing(nil)
+	equal(t, day.String(), "1405-10-05")
+}
+
+func TestSettingsUsingInManyGoroutines(t *testing.T) {
+	t.Cleanup(func() { jalali.SettingsUsing(nil) })
+	var english atomic.Bool
+	jalali.SettingsUsing(func(cfg *jalali.Config) {
+		if english.Load() {
+			cfg.Locale, cfg.DateFormat = jalali.English, "j F"
+		}
+	})
+	var group sync.WaitGroup
+	for range 4 {
+		group.Go(func() {
+			for i := range 500 {
+				english.Store(i%2 == 0)
+				if text := jalali.D(1405, 10, 5).String(); text != "1405-10-05" && text != "5 Dey" {
+					t.Errorf("a mix of two settings: %s", text)
+				}
+			}
+		})
+	}
+	group.Wait()
 }

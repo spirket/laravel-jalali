@@ -5,6 +5,7 @@ namespace Negahi\Jalali\Tests;
 use Carbon\Carbon;
 use DateTimeImmutable;
 use DateTimeZone;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use InvalidArgumentException;
 use Negahi\Jalali\InvalidDateException;
 use Negahi\Jalali\Jalali;
@@ -385,6 +386,61 @@ final class DatesTest extends TestCase
         }
         Jalali::configure([]);
         $this->assertSame('Asia/Tehran', jalali()->timezone()->getName());
+    }
+
+    public function test_settings_from_the_application(): void
+    {
+        config(['jalali.timezone' => 'Asia/Kabul']);
+        [$saved, $calls] = [null, 0];
+        Jalali::settingsUsing(function () use (&$saved, &$calls): ?array {
+            $calls++;
+
+            return $saved;
+        });
+        $day = self::d(1405, 10, 5);
+        $evening = Carbon::parse('2026-12-25 20:00:00', 'UTC');
+        $this->assertSame('5 دی', $day->format('j F'));
+        $this->assertSame(1, $calls);
+
+        // Each change applies to the next operation, and what is empty comes from the configuration.
+        $saved = ['locale' => 'en', 'timezone' => '', 'date_format' => null];
+        $this->assertSame('5 Dey', $day->format('j F'));
+        $this->assertSame('1405-10-05 00:30:00', jalali($evening)->toJalali());
+        $saved = ['timezone' => 'Asia/Tehran', 'date_format' => 'Y/m/d', 'weekend' => ['friday'], 'holidays' => ['1405-10-05' => 'a']];
+        $this->assertSame('1405-10-04 23:30:00', jalali($evening)->toJalali());
+        $this->assertSame('1405/10/05', $day->toJalali());
+        $this->assertFalse(self::d(1405, 10, 10)->isWeekend());
+        $this->assertSame('a', $day->holiday());
+        $saved['holidays'] = [];
+        $this->assertNull($day->holiday());
+        $saved = ['weekend' => []];
+        $this->assertFalse(self::d(1405, 10, 11)->isWeekend());
+
+        Jalali::settingsUsing(null);
+        $this->assertSame('1405-10-05', $day->toJalali());
+    }
+
+    public function test_settings_of_the_application_that_are_wrong_leave_the_configuration(): void
+    {
+        [$saved, $reported] = [null, 0];
+        $this->app->make(ExceptionHandler::class)->reportable(function (InvalidArgumentException $e) use (&$reported): bool {
+            $reported++;
+
+            return false;
+        });
+        Jalali::settingsUsing(function () use (&$saved): ?array {
+            // The function can read a model that has a Jalali date.
+            self::d(1405, 10, 5)->format('j F');
+
+            return $saved;
+        });
+        foreach ([['timezone' => 'Tehran'], ['locale' => 'xx'], ['weekend' => ['jome']], ['holidays' => ['1404-12-30' => 'x']], ['holidays_file' => '/no/such/file']] as $wrong) {
+            $saved = $wrong + ['date_format' => 'd'];
+            $this->assertSame(['1405-10-05', '1405-10-05'], [self::d(1405, 10, 5)->toJalali(), self::d(1405, 10, 5)->toJalali()]);
+        }
+        $this->assertSame(5, $reported);
+        $saved = ['date_format' => 'd'];
+        $this->assertSame('05', self::d(1405, 10, 5)->toJalali());
     }
 
     public function test_a_language_of_the_application(): void

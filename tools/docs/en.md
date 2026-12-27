@@ -36,6 +36,16 @@ The weekend is Thursday and Friday. Set other days in the same file that lists t
 
 {{weekend}}
 
+### Settings from a panel {#settings-using}
+
+When an admin changes the settings in a panel, give the package a function that returns them. It is optional, and the settings above are the fallback:
+
+{{settings-using}}
+
+The function runs for each operation, such as formatting a date, and the package never keeps its answer. A change applies at once, without a restart of the server, Octane, or a queue worker. So it must be fast: read from memory or a cache, not from the database. In Go and Rust, it can't use the package's dates itself.
+
+A setting that is missing, `null`, or an empty text comes from the fallback. An empty list is used as it is, such as a weekend without days. When a setting can't be used, such as an unknown time zone, the error goes to the log and the whole answer is replaced by the fallback. Holidays that you [set in code](../holidays/#change) win over the ones from this function.
+
 ## Laravel Go {#go}
 
 > Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
@@ -325,7 +335,7 @@ Or keep the days in your database, and pass them when the application starts and
 
 {{set-holidays}}
 
-Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs only when a date asks for a holiday.
+Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs for each operation that needs the holidays, so a change applies without a restart. Cache a list that is in the database. In Go and Rust, [a function for the settings](../install/#settings-using) can return the holidays in the same way.
 
 ## Formatting {#formatting}
 

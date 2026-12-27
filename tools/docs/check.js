@@ -32,6 +32,7 @@ const go = `package jalali_test
 import (
 	"context"
 	"fmt"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -143,6 +144,15 @@ ${code("set-holidays", "go")}
 	show(t, jalali.D(1406, 1, 14).IsHoliday(), "false")
 }
 
+func TestPanelSettings(t *testing.T) {
+	t.Cleanup(func() { jalali.SettingsUsing(nil) })
+${code("settings-using", "go")}
+	show(t, jalali.D(1405, 10, 5).Format("j F"), "5 دی")
+	saved.Store(&jalali.Config{Locale: jalali.English, Weekend: []jalali.Weekday{jalali.Friday}})
+	show(t, jalali.D(1405, 10, 5).Format("j F"), "5 Dey")
+	show(t, jalali.D(1405, 10, 10).IsWeekend(), "false")
+}
+
 func TestParsing(t *testing.T) {
 ${code("parse", "go").replace(/^(jalali\..*?\))(\s*\/\/ error.*)?$/gm, (_, call, error) => `if _, err := ${call}; (err != nil) != ${Boolean(error)} { t.Error(err) }`)}
 }
@@ -222,6 +232,12 @@ ${rustValues("working-days")}
 ${code("set-holidays", "rust").replace("jalali, ", "")}
 assert!(jalali!(1406/2/5).is_holiday() && !jalali!(1406/1/14).is_holiday());
 set_holidays::<String>([]);
+${code("settings-using", "rust")}
+assert_eq!(jalali!(1405/10/5).format("j F"), "5 دی");
+*SAVED.write().unwrap() = Some(("en".to_owned(), vec![Weekday::Friday]));
+assert_eq!(jalali!(1405/10/5).format("j F"), "5 Dey");
+assert!(!jalali!(1405/10/10).is_weekend());
+*SAVED.write().unwrap() = None;
     Ok(())
 }
 `;
@@ -339,6 +355,15 @@ ${code("set-holidays", "php")}
         $this->show(JalaliDate::of(1406, 1, 14)->isHoliday(), 'false');
     }
 
+    public function test_settings_from_a_panel(): void
+    {
+${code("settings-using", "php")}
+        $this->show(JalaliDate::of(1405, 10, 5)->format('j F'), '5 دی');
+        Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['thursday']]);
+        $this->show(JalaliDate::of(1405, 10, 5)->format('j F'), '5 Dey');
+        $this->show(JalaliDate::of(1405, 10, 11)->isWeekend(), 'false');
+    }
+
     public function test_converting(): void
     {
 ${code("to-jalali", "php")}
@@ -376,7 +401,7 @@ const wants = (language) => asked.length === 0 || asked.includes(language);
 const rustDirectory = path.join(root, "rust");
 const statuses = [
   wants("go") &&
-    run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|Converting|Holidays|NewYear", "."], root),
+    run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|Converting|Holidays|NewYear|PanelSettings", "."], root),
   wants("rust") &&
     run(
       path.join(rustDirectory, "tests/zz_docs.rs"),

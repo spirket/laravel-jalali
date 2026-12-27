@@ -107,9 +107,11 @@ final class Period
     public function holidays(?string $locale = null): array
     {
         $holidays = [];
+        $changes = Holidays::changes();
+        $locale ??= Settings::get()->locale;
         for ($day = $this->from->toDays(), $last = $this->to->toDays(); $day <= $last; $day++) {
             $date = JalaliDate::fromDays($day);
-            if (($name = $date->holiday($locale)) !== null) {
+            if (($name = Holidays::name($date, $locale, $changes)) !== null) {
                 $holidays[$date->format('Y-m-d')] = $name;
             }
         }
@@ -122,9 +124,10 @@ final class Period
     {
         $days = 0;
         $weekend = Settings::get()->weekend;
+        $changes = Holidays::changes();
         $weekday = $this->from->weekday()->value;
         for ($day = $this->from->toDays(), $last = $this->to->toDays(); $day <= $last; $day++, $weekday = ($weekday + 1) % 7) {
-            if (! isset($weekend[$weekday]) && ! Holidays::has(JalaliDate::fromDays($day))) {
+            if (! isset($weekend[$weekday]) && ! Holidays::has(JalaliDate::fromDays($day), $changes)) {
                 $days++;
             }
         }

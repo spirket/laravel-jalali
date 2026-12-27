@@ -16,6 +16,7 @@ final class JalaliServiceProvider extends ServiceProvider
 
         $app = $this->app;
         Settings::use(static fn (): array => (array) $app->make('config')->get('jalali'));
+        Settings::resolveUsing(null);
     }
 
     public function boot(): void

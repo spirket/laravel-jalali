@@ -104,5 +104,5 @@ Jalali::setHolidays([
 ]);
 ```
 
-Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs only when a date asks for a holiday.
+Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs for each operation that needs the holidays, so a change applies without a restart. Cache a list that is in the database. In Go and Rust, [a function for the settings](../install/#settings-using) can return the holidays in the same way.
 

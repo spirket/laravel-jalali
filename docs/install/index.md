@@ -110,3 +110,47 @@ return [
 ];
 ```
 
+## Settings from a panel
+
+When an admin changes the settings in a panel, give the package a function that returns them. It is optional, and the settings above are the fallback:
+
+```rust
+use std::sync::RwLock;
+use laravel_jalali::{Weekday, settings_using};
+
+/// What the panel saved. The application fills it when it starts, and after each change.
+static SAVED: RwLock<Option<(String, Vec<Weekday>)>> = RwLock::new(None);
+
+settings_using(|config| {
+    if let Some((locale, weekend)) = &*SAVED.read().unwrap() {
+        config.locale = locale.clone();
+        config.weekend = weekend.clone();
+    }
+});
+```
+
+```go
+// What the panel saved. The application fills it when it starts, and after each change.
+var saved atomic.Pointer[jalali.Config]
+
+jalali.SettingsUsing(func(cfg *jalali.Config) {
+	if panel := saved.Load(); panel != nil {
+		cfg.Locale = panel.Locale
+		cfg.Weekend = panel.Weekend
+	}
+})
+```
+
+```php
+// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
+// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
+use Illuminate\Support\Facades\Cache;
+use Negahi\Jalali\Jalali;
+
+Jalali::settingsUsing(fn () => Cache::get('jalali'));
+```
+
+The function runs for each operation, such as formatting a date, and the package never keeps its answer. A change applies at once, without a restart of the server, Octane, or a queue worker. So it must be fast: read from memory or a cache, not from the database. In Go and Rust, it can't use the package's dates itself.
+
+A setting that is missing, `null`, or an empty text comes from the fallback. An empty list is used as it is, such as a weekend without days. When a setting can't be used, such as an unknown time zone, the error goes to the log and the whole answer is replaced by the fallback. Holidays that you [set in code](../holidays/#change) win over the ones from this function.
+

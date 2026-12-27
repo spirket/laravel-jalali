@@ -476,13 +476,14 @@ final class JalaliDate implements Castable, Expression, Htmlable, JsonSerializab
 
         $step = $days < 0 ? -1 : 1;
         $weekend = Settings::get()->weekend;
+        $changes = Holidays::changes();
         $weekday = $this->weekday()->value;
         $day = $this->toDays();
         // The search ends when the whole week is the weekend.
         for ($left = abs($days), $idle = 0; $left > 0 && $idle < 366; $idle++) {
             $day += $step;
             $weekday = ($weekday + $step + 7) % 7;
-            if (! isset($weekend[$weekday]) && ! Holidays::has(self::fromDays($day))) {
+            if (! isset($weekend[$weekday]) && ! Holidays::has(self::fromDays($day), $changes)) {
                 $left--;
                 $idle = -1;
             }

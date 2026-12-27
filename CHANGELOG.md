@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `jalali.SettingsUsing` in Go, `settings_using` in Rust, and `Jalali::settingsUsing` in PHP ask the application for the settings in each operation, so a change in an admin panel applies without a restart. The configuration is the fallback.
+
+### Changed in PHP
+
+- The closure of `Jalali::setHolidays` runs for each operation that needs the holidays. Before, its first answer stayed for the life of the process, so Octane and queue workers didn't see a change. If your closure reads the database, cache the list.
+
 ## 0.2.0
 
 The package moved to `spirket/laravel-jalali`. Rust has no change: its crate is still `laravel-jalali`.

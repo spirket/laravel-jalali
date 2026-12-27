@@ -547,7 +547,9 @@ func (t DateTime) DiffForHumansIn(locale Locale, other DateTime) string {
 // String returns the date and time in the default format, such as
 // "1405-10-05 14:30:00".
 func (t DateTime) String() string {
-	return t.Format(settings().DateTimeFormat)
+	cfg := settings()
+
+	return t.FormatIn(cfg.Locale, cfg.DateTimeFormat)
 }
 
 // MarshalText encodes t in the default time zone and format, so JSON shows the

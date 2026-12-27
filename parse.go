@@ -430,7 +430,7 @@ func (r *reader) name(names []name) (int, bool) {
 			continue
 		}
 		r.rest = r.rest[len(found.text):]
-		position, ours := found.position, 0
+		position, ours, locale := found.position, 0, settings().Locale
 		for _, same := range names[i:] {
 			if same.text != found.text {
 				break
@@ -438,7 +438,7 @@ func (r *reader) name(names []name) (int, bool) {
 			if same.position != found.position {
 				position = 0
 			}
-			if same.locale == settings().Locale {
+			if same.locale == locale {
 				if ours != 0 && ours != same.position {
 					return 0, true
 				}
