@@ -8,7 +8,7 @@ Jalali (Shamsi, Persian) dates in a Rust application made with Laravel Rust: ins
 cargo add laravel-jalali
 ```
 
-It needs Rust 1.99 or newer and Laravel Rust 0.5. List it in `src/app.rs`, and it is ready:
+It needs Rust 1.99 or newer and Laravel Rust 0.5 to 0.7. List it in `src/app.rs`, and it is ready:
 
 ```rust
 // src/app.rs

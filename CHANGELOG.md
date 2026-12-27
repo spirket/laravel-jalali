@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+### Changed in Rust
+
+- The crate accepts Laravel Rust 0.5, 0.6, and 0.7. It accepted only 0.5, so an application on a newer one, or with `laravel-payamak`, couldn't use it.
+
 ## 0.3.0
 
 ### Added
