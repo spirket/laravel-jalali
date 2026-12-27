@@ -15,6 +15,7 @@ It needs PHP 8.1 or newer, and Laravel 10, 11, 12, or 13. It adds no other packa
 Name the type in the model's casts. It is the accessor and the mutator, and the database keeps ordinary Gregorian columns. [More about models](../models/)
 
 ```php
+// app/Models/User.php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;
@@ -48,6 +49,7 @@ $user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-0
 [All the rules](../validation/#rules) read Persian and Latin digits.
 
 ```php
+// app/Http/Requests/StoreBooking.php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
 

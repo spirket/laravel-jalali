@@ -27,10 +27,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Test Jalali dates in Laravel","description":"Fix the time in a test, and check the dates that your application shows.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/testing/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Test Jalali dates in Laravel","item":"https://spirket.github.io/laravel-jalali/testing/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=5f5a679f">
+  <link rel="stylesheet" href="../style.css?v=58ee03fa">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../site.js?v=5f5a679f" defer></script>
+  <script src="../site.js?v=58ee03fa" defer></script>
 </head>
 <body class="docs" data-home="../">
   <a class="skip" href="#content">Skip to the content</a>
@@ -66,7 +66,7 @@
       <h1>Test Jalali dates in Laravel</h1>
       <p class="lead">Fix the time in a test, and check the dates that your application shows.</p>
       <div class="text">
-<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<figure class="code" dir="ltr"><pre class="rust" tabindex="0" data-file="tests/new_year.rs"><code><span class="hljs-keyword">use</span> laravel::Application;
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, jalali};
 
 <span class="hljs-meta">#[laravel::test]</span>
@@ -76,14 +76,14 @@
     <span class="hljs-built_in">assert_eq!</span>(JalaliDate::<span class="hljs-title function_ invoke__">today</span>().<span class="hljs-title function_ invoke__">to_string</span>(), <span class="hljs-string">&quot;1405-01-01&quot;</span>);
 
     <span class="hljs-title function_ invoke__">Ok</span>(())
-}</code></pre><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">TestNewYear</span><span class="hljs-params">(t *testing.T)</span></span> {
+}</code></pre><pre class="go" tabindex="0" data-file="tests/feature/new_year_test.go"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">TestNewYear</span><span class="hljs-params">(t *testing.T)</span></span> {
 	client := laraveltest.New(t, Options())
 	client.TravelTo(jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).At(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>).Time())
 
 	<span class="hljs-keyword">if</span> today := jalali.Today(client.Context()); today != jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) {
 		t.Errorf(<span class="hljs-string">&quot;today is %v&quot;</span>, today)
 	}
-}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
+}</code></pre><pre class="php" tabindex="0" data-file="tests/Feature/NewYearTest.php"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Tests</span>\<span class="hljs-title">TestCase</span>;
 
 <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">NewYearTest</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">TestCase</span>

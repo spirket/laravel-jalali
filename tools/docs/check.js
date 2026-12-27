@@ -72,7 +72,9 @@ ${code("model-use", "go")}
 ${code("form", "go")}
 ${code("testing", "go")}
 
-var _ = ${code("weekend", "go")}
+${code("weekend", "go").replace("func Options()", "func weekendOptions()")}
+
+var _ = weekendOptions
 
 func answer(orders []Order) *web.Response {
 ${code("json", "go")}
@@ -154,8 +156,10 @@ use laravel_jalali::{JalaliDate as Date, JalaliDateTime as DateTime};
 
 mod register { ${code("register", "rust")}
 }
-mod weekend { #[tokio::test] async fn weekend() {
-${code("weekend", "rust").replace("Application::configure()", 'Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| { providers.add(laravel_jalali::JalaliServiceProvider); })').replace("});", "}).create().boot().await.unwrap();\nassert!(!laravel_jalali::jalali!(1405/10/10).is_weekend());")}
+mod weekend { ${code("weekend", "rust")}
+#[tokio::test] async fn weekend() {
+configure().for_testing(env!("CARGO_MANIFEST_DIR")).create().boot().await.unwrap();
+assert!(!laravel_jalali::jalali!(1405/10/10).is_weekend());
 } }
 mod model_ { ${code("model", "rust")}
 ${code("model-use", "rust").replace("use laravel_jalali::{JalaliDate, JalaliDateTime};", "")}

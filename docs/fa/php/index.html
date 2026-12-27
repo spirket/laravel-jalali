@@ -27,10 +27,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"تاریخ شمسی در لاراول PHP","description":"تاریخ شمسی (جلالی) در برنامهٔ لاراول PHP: نصب پکیج و استفاده از آن در مدل، فرم، کوئری و Blade.","inLanguage":"fa","url":"https://spirket.github.io/laravel-jalali/fa/php/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"تاریخ شمسی در لاراول PHP","item":"https://spirket.github.io/laravel-jalali/fa/php/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../style.css?v=5f5a679f">
+  <link rel="stylesheet" href="../../style.css?v=58ee03fa">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../../site.js?v=5f5a679f" defer></script>
+  <script src="../../site.js?v=58ee03fa" defer></script>
 </head>
 <body class="docs" data-home="../">
   <a class="skip" href="#content">رفتن به محتوا</a>
@@ -71,7 +71,7 @@
 <p>به PHP 8.1 یا جدیدتر و لاراول 10، 11، 12 یا 13 نیاز دارد. پکیج دیگری به برنامه اضافه نمی‌کند و لاراول خودش آن را پیدا می‌کند. درخواستی که تاریخی نشان نمی‌دهد، تقویم، زبان‌ها و تعطیلات پکیج را بار نمی‌کند.</p>
 <h2 id="model"><a href="#model">تاریخ شمسی در مدل</a></h2>
 <p>نوع را در castهای مدل بنویسید. همان نوع، accessor و mutator است و ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. <a href="../models/">بیشتر دربارهٔ مدل‌ها</a></p>
-<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+<figure class="code" dir="ltr"><pre class="php" tabindex="0" data-file="app/Models/User.php"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDateTime</span>;
 
@@ -96,7 +96,7 @@
 <span class="hljs-variable">$user</span>-&gt;<span class="hljs-title function_ invoke__">update</span>([<span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">addYears</span>(<span class="hljs-number">1</span>)]); <span class="hljs-comment">// stores 1992-08-03</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="form"><a href="#form">بررسی تاریخ در فرم</a></h2>
 <p><a href="../validation/#rules">همهٔ قانون‌ها</a> رقم‌های فارسی و لاتین را می‌خوانند.</p>
-<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Foundation</span>\<span class="hljs-title">Http</span>\<span class="hljs-title">FormRequest</span>;
+<figure class="code" dir="ltr"><pre class="php" tabindex="0" data-file="app/Http/Requests/StoreBooking.php"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Foundation</span>\<span class="hljs-title">Http</span>\<span class="hljs-title">FormRequest</span>;
 <span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliRule</span>;
 
 <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">StoreBooking</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">FormRequest</span>

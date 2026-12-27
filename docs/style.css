@@ -359,3 +359,4 @@ td code { white-space: nowrap; }
   .table:has(th:nth-child(4):last-child:empty) td { display: block; padding: 0; border: 0; }
   .table:has(th:nth-child(4):last-child:empty) td:last-child { flex-basis: 100%; }
 }
+pre[data-file]::before { content: attr(data-file); display: block; position: sticky; left: 0; margin: -1.1rem -1.15rem 1rem; padding: .55rem 1.15rem; border-block-end: 1px solid var(--line); color: var(--quiet); font: 500 .8125rem/1.5 var(--code); }

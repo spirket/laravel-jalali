@@ -35,6 +35,7 @@ composer require spirket/laravel-jalali
 ```
 
 ```rust
+// src/app.rs
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 use laravel_jalali::JalaliServiceProvider;
@@ -47,6 +48,7 @@ pub fn configure() -> ApplicationBuilder {
 ```
 
 ```go
+// bootstrap/app.go
 import (
 	laravel "go.laravel.com"
 
@@ -68,6 +70,7 @@ func Options() laravel.Options {
 ## Models
 
 ```rust
+// src/models/user.rs
 use laravel::model::model;
 use laravel_jalali::{JalaliDate, JalaliDateTime};
 
@@ -83,6 +86,7 @@ pub struct User {
 ```
 
 ```go
+// models/user.go
 type User struct {
 	model.Model
 
@@ -96,6 +100,7 @@ type User struct {
 ```
 
 ```php
+// app/Models/User.php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;
@@ -234,6 +239,7 @@ func (f *StoreBooking) Rules() validation.Rules {
 ```
 
 ```php
+// app/Http/Requests/StoreBooking.php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
 
@@ -640,6 +646,7 @@ Jalali::setHolidays([
 ## Tests
 
 ```rust
+// tests/new_year.rs
 use laravel::Application;
 use laravel_jalali::{JalaliDate, jalali};
 
@@ -654,6 +661,7 @@ async fn new_year(app: Application) -> laravel::Result<()> {
 ```
 
 ```go
+// tests/feature/new_year_test.go
 func TestNewYear(t *testing.T) {
 	client := laraveltest.New(t, Options())
 	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
@@ -665,6 +673,7 @@ func TestNewYear(t *testing.T) {
 ```
 
 ```php
+// tests/Feature/NewYearTest.php
 use Negahi\Jalali\JalaliDate;
 use Tests\TestCase;
 

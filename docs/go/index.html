@@ -27,10 +27,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Jalali dates in Golang with Laravel Go","description":"Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/go/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Jalali dates in Golang with Laravel Go","item":"https://spirket.github.io/laravel-jalali/go/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=5f5a679f">
+  <link rel="stylesheet" href="../style.css?v=58ee03fa">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../site.js?v=5f5a679f" defer></script>
+  <script src="../site.js?v=58ee03fa" defer></script>
 </head>
 <body class="docs" data-home="../">
   <a class="skip" href="#content">Skip to the content</a>
@@ -68,8 +68,8 @@
       <div class="text">
 <h2 id="start"><a href="#start">Install it</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">go get github.com/spirket/laravel-jalali</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and it is ready:</p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">import</span> (
+<p>It needs Go 1.27 or newer and Laravel Go 0.5. List it in <code dir="ltr">bootstrap/app.go</code>, and it is ready:</p>
+<figure class="code" dir="ltr"><pre class="go" tabindex="0" data-file="bootstrap/app.go"><code><span class="hljs-keyword">import</span> (
 	laravel <span class="hljs-string">&quot;go.laravel.com&quot;</span>
 
 	jalali <span class="hljs-string">&quot;github.com/spirket/laravel-jalali&quot;</span>
@@ -82,7 +82,7 @@
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="model"><a href="#model">Give a model a Jalali date</a></h2>
 <p><code dir="ltr">jalali.Date</code> and <code dir="ltr">jalali.DateTime</code> are types for a model&#39;s fields. The database keeps ordinary Gregorian columns. <a href="../models/">More about models</a></p>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+<figure class="code" dir="ltr"><pre class="go" tabindex="0" data-file="models/user.go"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
 	model.Model
 
 	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>

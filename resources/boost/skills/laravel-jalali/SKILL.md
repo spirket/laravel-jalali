@@ -33,6 +33,7 @@ composer require spirket/laravel-jalali
 ## Models
 
 ```php
+// app/Models/User.php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;
@@ -72,6 +73,7 @@ $paid->date->toGregorian();         // 2026-12-26
 ## Validation
 
 ```php
+// app/Http/Requests/StoreBooking.php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
 
@@ -230,6 +232,7 @@ Jalali::setHolidays([
 ## Tests
 
 ```php
+// tests/Feature/NewYearTest.php
 use Negahi\Jalali\JalaliDate;
 use Tests\TestCase;
 

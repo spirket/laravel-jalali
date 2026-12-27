@@ -15,6 +15,7 @@ composer require spirket/laravel-jalali
 نوع را در castهای مدل بنویسید. همان نوع، accessor و mutator است و ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. [بیشتر دربارهٔ مدل‌ها](../models/)
 
 ```php
+// app/Models/User.php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;
@@ -48,6 +49,7 @@ $user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-0
 [همهٔ قانون‌ها](../validation/#rules) رقم‌های فارسی و لاتین را می‌خوانند.
 
 ```php
+// app/Http/Requests/StoreBooking.php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
 

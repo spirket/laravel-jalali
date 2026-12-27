@@ -8,9 +8,10 @@
 cargo add laravel-jalali
 ```
 
-به Rust 1.99 یا جدیدتر و Laravel Rust 0.5 نیاز دارد. آن را به برنامه معرفی کنید تا آمادهٔ کار شود:
+به Rust 1.99 یا جدیدتر و Laravel Rust 0.5 نیاز دارد. آن را در `src/app.rs` به برنامه معرفی کنید تا آمادهٔ کار شود:
 
 ```rust
+// src/app.rs
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 use laravel_jalali::JalaliServiceProvider;
@@ -27,6 +28,7 @@ pub fn configure() -> ApplicationBuilder {
 `JalaliDate` و `JalaliDateTime` نوع فیلدهای مدل هستند. ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. [بیشتر دربارهٔ مدل‌ها](../models/)
 
 ```rust
+// src/models/user.rs
 use laravel::model::model;
 use laravel_jalali::{JalaliDate, JalaliDateTime};
 

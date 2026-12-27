@@ -8,9 +8,10 @@ Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: ins
 go get github.com/spirket/laravel-jalali
 ```
 
-It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and it is ready:
+It needs Go 1.27 or newer and Laravel Go 0.5. List it in `bootstrap/app.go`, and it is ready:
 
 ```go
+// bootstrap/app.go
 import (
 	laravel "go.laravel.com"
 
@@ -29,6 +30,7 @@ func Options() laravel.Options {
 `jalali.Date` and `jalali.DateTime` are types for a model's fields. The database keeps ordinary Gregorian columns. [More about models](../models/)
 
 ```go
+// models/user.go
 type User struct {
 	model.Model
 

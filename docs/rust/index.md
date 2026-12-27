@@ -8,9 +8,10 @@ Jalali (Shamsi, Persian) dates in a Rust application made with Laravel Rust: ins
 cargo add laravel-jalali
 ```
 
-It needs Rust 1.99 or newer and Laravel Rust 0.5. List it in your application, and it is ready:
+It needs Rust 1.99 or newer and Laravel Rust 0.5. List it in `src/app.rs`, and it is ready:
 
 ```rust
+// src/app.rs
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 use laravel_jalali::JalaliServiceProvider;
@@ -27,6 +28,7 @@ pub fn configure() -> ApplicationBuilder {
 `JalaliDate` and `JalaliDateTime` are types for a model's fields. The database keeps ordinary Gregorian columns. [More about models](../models/)
 
 ```rust
+// src/models/user.rs
 use laravel::model::model;
 use laravel_jalali::{JalaliDate, JalaliDateTime};
 

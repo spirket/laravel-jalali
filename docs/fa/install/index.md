@@ -18,9 +18,10 @@ composer require spirket/laravel-jalali
 
 ## معرفی به برنامه
 
-پکیج را به برنامه اضافه کنید. در PHP، لاراول خودش آن را پیدا می‌کند:
+هر برنامه پکیج‌هایش را در یک فایل فهرست می‌کند: `bootstrap/app.go` در Laravel Go و `src/app.rs` در Laravel Rust. پکیج را همان‌جا اضافه کنید. در PHP، لاراول خودش آن را پیدا می‌کند:
 
 ```rust
+// src/app.rs
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 use laravel_jalali::JalaliServiceProvider;
@@ -33,6 +34,7 @@ pub fn configure() -> ApplicationBuilder {
 ```
 
 ```go
+// bootstrap/app.go
 import (
 	laravel "go.laravel.com"
 
@@ -69,21 +71,36 @@ In PHP:
 
 ## آخر هفته
 
-آخر هفته پنجشنبه و جمعه است. برای تغییر آن:
+آخر هفته پنجشنبه و جمعه است. برای تغییر آن، روزها را در همان فایلی بنویسید که پکیج را فهرست می‌کند، یا در PHP در `config/jalali.php`:
 
 ```rust
+// src/app.rs
 use laravel::Application;
-use laravel_jalali::{JalaliConfig, Weekday};
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::{JalaliConfig, JalaliServiceProvider, Weekday};
 
-Application::configure().with_config(|config, _env| {
-    config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
-});
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(JalaliServiceProvider);
+        })
+        .with_config(|config, _env| {
+            config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
+        })
+}
 ```
 
 ```go
-jalali.New(func(cfg *jalali.Config) {
-	cfg.Weekend = []jalali.Weekday{jalali.Friday}
-})
+// bootstrap/app.go
+func Options() laravel.Options {
+	return laravel.Options{
+		Packages: []laravel.Package{
+			jalali.New(func(cfg *jalali.Config) {
+				cfg.Weekend = []jalali.Weekday{jalali.Friday}
+			}),
+		},
+	}
+}
 ```
 
 ```php

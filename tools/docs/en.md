@@ -8,7 +8,7 @@
 
 ### Register it {#register}
 
-List the package in your application. Laravel for PHP does it by itself:
+An application lists its packages in one file: `bootstrap/app.go` in Laravel Go, and `src/app.rs` in Laravel Rust. Add the package there. Laravel for PHP finds it by itself:
 
 {{register}}
 
@@ -32,7 +32,7 @@ In PHP, the time zone is the one of your application unless you set it, or `Asia
 
 ### The weekend {#weekend}
 
-The weekend is Thursday and Friday. Set other days in code:
+The weekend is Thursday and Friday. Set other days in the same file that lists the package, or in `config/jalali.php` in PHP:
 
 {{weekend}}
 
@@ -44,7 +44,7 @@ The weekend is Thursday and Friday. Set other days in code:
 
 {{install go}}
 
-It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and it is ready:
+It needs Go 1.27 or newer and Laravel Go 0.5. List it in `bootstrap/app.go`, and it is ready:
 
 {{register go}}
 
@@ -84,7 +84,7 @@ Do you write Rust? See [Jalali dates in Rust](../rust/).
 
 {{install rust}}
 
-It needs Rust 1.99 or newer and Laravel Rust 0.5. List it in your application, and it is ready:
+It needs Rust 1.99 or newer and Laravel Rust 0.5. List it in `src/app.rs`, and it is ready:
 
 {{register rust}}
 

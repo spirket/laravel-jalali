@@ -17,6 +17,7 @@ composer require spirket/laravel-jalali
 ## register
 
 ```go
+// bootstrap/app.go
 import (
 	laravel "go.laravel.com"
 
@@ -31,6 +32,7 @@ func Options() laravel.Options {
 ```
 
 ```rust
+// src/app.rs
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 use laravel_jalali::JalaliServiceProvider;
@@ -50,18 +52,33 @@ pub fn configure() -> ApplicationBuilder {
 ## weekend
 
 ```go
-jalali.New(func(cfg *jalali.Config) {
-	cfg.Weekend = []jalali.Weekday{jalali.Friday}
-})
+// bootstrap/app.go
+func Options() laravel.Options {
+	return laravel.Options{
+		Packages: []laravel.Package{
+			jalali.New(func(cfg *jalali.Config) {
+				cfg.Weekend = []jalali.Weekday{jalali.Friday}
+			}),
+		},
+	}
+}
 ```
 
 ```rust
+// src/app.rs
 use laravel::Application;
-use laravel_jalali::{JalaliConfig, Weekday};
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::{JalaliConfig, JalaliServiceProvider, Weekday};
 
-Application::configure().with_config(|config, _env| {
-    config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
-});
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(JalaliServiceProvider);
+        })
+        .with_config(|config, _env| {
+            config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
+        })
+}
 ```
 
 ```php
@@ -74,6 +91,7 @@ return [
 ## model
 
 ```go
+// models/user.go
 type User struct {
 	model.Model
 
@@ -87,6 +105,7 @@ type User struct {
 ```
 
 ```rust
+// src/models/user.rs
 use laravel::model::model;
 use laravel_jalali::{JalaliDate, JalaliDateTime};
 
@@ -102,6 +121,7 @@ pub struct User {
 ```
 
 ```php
+// app/Models/User.php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;
@@ -272,6 +292,7 @@ pub struct StoreBooking {
 ```
 
 ```php
+// app/Http/Requests/StoreBooking.php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
 
@@ -823,6 +844,7 @@ TextColumn::make('birthday')->formatStateUsing(fn ($state) => $state?->format('j
 ## testing
 
 ```go
+// tests/feature/new_year_test.go
 func TestNewYear(t *testing.T) {
 	client := laraveltest.New(t, Options())
 	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
@@ -834,6 +856,7 @@ func TestNewYear(t *testing.T) {
 ```
 
 ```rust
+// tests/new_year.rs
 use laravel::Application;
 use laravel_jalali::{JalaliDate, jalali};
 
@@ -848,6 +871,7 @@ async fn new_year(app: Application) -> laravel::Result<()> {
 ```
 
 ```php
+// tests/Feature/NewYearTest.php
 use Negahi\Jalali\JalaliDate;
 use Tests\TestCase;
 

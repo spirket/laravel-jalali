@@ -208,12 +208,20 @@ const firstCode = Object.keys(codes)[0];
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+// A snippet that starts with the name of its file, as a comment, shows the name above the code.
+const fileLine = /^\/\/ ((?:[\w.-]+\/)*[\w.-]*\.(?:go|rs|php))\n/;
+
+const fileOf = (name, language) => {
+  const [, file] = snippets[name][language].match(fileLine) ?? [];
+  return file ? ` data-file="${file}"` : "";
+};
+
 function highlight(name, language) {
   const kind = name === "view" ? "xml" : name === "install" ? "bash" : language;
 
   return (
     hljs
-      .highlight(snippets[name][language], { language: kind })
+      .highlight(snippets[name][language].replace(fileLine, ""), { language: kind })
       // A Persian result reads from right to left inside code that doesn't.
       .value.replace(/(\/\/ (?:=&gt; )?|&lt;!-- )([^<\n]*[\u0600-\u06ff][^<\n]*?)(?= --&gt;|<|\n|$)/g, '$1<bdi dir="rtl">$2</bdi>')
       .replace(/(\/\/ )=&gt; /g, "$1")
@@ -225,7 +233,7 @@ const copyButton = (text) => `<button type="button" class="copy" aria-label="${t
 // figure shows a snippet in the chosen language, or in the only one that the page is about.
 function figure(name, text, only) {
   const panels = (only ? [only] : Object.keys(codes)).map(
-    (id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`,
+    (id) => `<pre class="${id}" tabindex="0"${fileOf(name, id)}><code>${highlight(name, id)}</code></pre>`,
   );
 
   return `<figure class="code" dir="ltr">${panels.join("")}${copyButton(text)}</figure>`;

@@ -7,6 +7,7 @@ Give a field a Jalali type. It is Shamsi in your code and Gregorian in the datab
 There is no accessor or mutator to write. The field's type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.
 
 ```rust
+// src/models/user.rs
 use laravel::model::model;
 use laravel_jalali::{JalaliDate, JalaliDateTime};
 
@@ -22,6 +23,7 @@ pub struct User {
 ```
 
 ```go
+// models/user.go
 type User struct {
 	model.Model
 
@@ -35,6 +37,7 @@ type User struct {
 ```
 
 ```php
+// app/Models/User.php
 use Illuminate\Database\Eloquent\Model;
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;

@@ -3,6 +3,7 @@
 زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.
 
 ```rust
+// tests/new_year.rs
 use laravel::Application;
 use laravel_jalali::{JalaliDate, jalali};
 
@@ -17,6 +18,7 @@ async fn new_year(app: Application) -> laravel::Result<()> {
 ```
 
 ```go
+// tests/feature/new_year_test.go
 func TestNewYear(t *testing.T) {
 	client := laraveltest.New(t, Options())
 	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
@@ -28,6 +30,7 @@ func TestNewYear(t *testing.T) {
 ```
 
 ```php
+// tests/Feature/NewYearTest.php
 use Negahi\Jalali\JalaliDate;
 use Tests\TestCase;
 

@@ -8,9 +8,10 @@
 go get github.com/spirket/laravel-jalali
 ```
 
-به Go 1.27 یا جدیدتر و Laravel Go 0.5 نیاز دارد. آن را به برنامه معرفی کنید تا آمادهٔ کار شود:
+به Go 1.27 یا جدیدتر و Laravel Go 0.5 نیاز دارد. آن را در `bootstrap/app.go` به برنامه معرفی کنید تا آمادهٔ کار شود:
 
 ```go
+// bootstrap/app.go
 import (
 	laravel "go.laravel.com"
 
@@ -29,6 +30,7 @@ func Options() laravel.Options {
 `jalali.Date` و `jalali.DateTime` نوع فیلدهای مدل هستند. ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. [بیشتر دربارهٔ مدل‌ها](../models/)
 
 ```go
+// models/user.go
 type User struct {
 	model.Model
 

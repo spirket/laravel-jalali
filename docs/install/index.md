@@ -18,9 +18,10 @@ composer require spirket/laravel-jalali
 
 ## Register it
 
-List the package in your application. Laravel for PHP does it by itself:
+An application lists its packages in one file: `bootstrap/app.go` in Laravel Go, and `src/app.rs` in Laravel Rust. Add the package there. Laravel for PHP finds it by itself:
 
 ```rust
+// src/app.rs
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 use laravel_jalali::JalaliServiceProvider;
@@ -33,6 +34,7 @@ pub fn configure() -> ApplicationBuilder {
 ```
 
 ```go
+// bootstrap/app.go
 import (
 	laravel "go.laravel.com"
 
@@ -69,21 +71,36 @@ In PHP, the time zone is the one of your application unless you set it, or `Asia
 
 ## The weekend
 
-The weekend is Thursday and Friday. Set other days in code:
+The weekend is Thursday and Friday. Set other days in the same file that lists the package, or in `config/jalali.php` in PHP:
 
 ```rust
+// src/app.rs
 use laravel::Application;
-use laravel_jalali::{JalaliConfig, Weekday};
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::{JalaliConfig, JalaliServiceProvider, Weekday};
 
-Application::configure().with_config(|config, _env| {
-    config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
-});
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(JalaliServiceProvider);
+        })
+        .with_config(|config, _env| {
+            config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
+        })
+}
 ```
 
 ```go
-jalali.New(func(cfg *jalali.Config) {
-	cfg.Weekend = []jalali.Weekday{jalali.Friday}
-})
+// bootstrap/app.go
+func Options() laravel.Options {
+	return laravel.Options{
+		Packages: []laravel.Package{
+			jalali.New(func(cfg *jalali.Config) {
+				cfg.Weekend = []jalali.Weekday{jalali.Friday}
+			}),
+		},
+	}
+}
 ```
 
 ```php

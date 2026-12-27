@@ -51,6 +51,7 @@ func (f *StoreBooking) Rules() validation.Rules {
 ```
 
 ```php
+// app/Http/Requests/StoreBooking.php
 use Illuminate\Foundation\Http\FormRequest;
 use Negahi\Jalali\JalaliRule;
 
