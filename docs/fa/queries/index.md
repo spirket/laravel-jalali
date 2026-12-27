@@ -2,9 +2,11 @@
 
 رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.
 
-بازه می‌تواند یک روز، هفته، ماه، فصل یا سال شمسی باشد. در کوئری به بازه‌ای از تاریخ‌های میلادی تبدیل می‌شود، پس ایندکس ستون به کار می‌آید.
+بازه یک روز، هفته، ماه، فصل یا سال شمسی است. در کوئری به بازه‌ای از تاریخ‌های میلادی تبدیل می‌شود، بنابراین دیتابیس می‌تواند از ایندکس ستون استفاده کند.
 
-## رکوردهای یک بازه
+## فیلتر بر اساس بازه
+
+یک بازه بسازید و آن را به عنوان شرط کوئری استفاده کنید:
 
 ```rust
 use laravel_jalali::Period;
@@ -16,7 +18,7 @@ let orders = Order::query()
     .get()
     .await?;
 
-// A DATE column works the same way
+// ستون DATE هم به همین شکل است
 let shipped = Order::query()
     .filter(mehr.within(Order::shipped_on))
     .get()
@@ -30,7 +32,7 @@ orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("created_at", mehr)).
 	Get(ctx)
 
-// A DATE column works the same way
+// ستون DATE هم به همین شکل است
 shipped, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("shipped_on", mehr)).
 	Get(ctx)
@@ -43,30 +45,30 @@ $mehr = Period::month(1405, 7);
 
 $orders = Order::query()->tap($mehr->within('created_at'))->get();
 
-// A column with a date cast works the same way
+// ستونی که cast آن date است هم به همین شکل است
 $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```
 
-نوع فیلد در مدل مشخص می‌کند ستون `DATE` است یا `TIMESTAMP`. در PHP، cast آن می‌گوید: `JalaliDate::class` یا `date` برای ستون `DATE`. برای کوئری بدون مدل خودتان بگویید: `within('shipped_on', date: true)`.
+نوع فیلد در مدل مشخص می‌کند ستون `DATE` است یا `TIMESTAMP`. در PHP، این کار با cast است: `JalaliDate::class` یا `date` برای ستون `DATE`. در کوئری بدون مدل، خودتان آن را مشخص کنید: `within('shipped_on', date: true)`.
 
-## گزارش ماهانه
+## ساختن گزارش ماهانه
 
-شمارش رکوردهای یک سال در هر ماه شمسی، با یک کوئری:
+رکوردهای یک سال را بر اساس ماه شمسی، با یک کوئری بشمارید:
 
 ```rust
 use laravel_jalali::count_by_month;
 
 let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
 
-sales[0];  // the orders of Farvardin
-sales[11]; // the orders of Esfand
+sales[0];  // سفارش‌های فروردین
+sales[11]; // سفارش‌های اسفند
 ```
 
 ```go
 sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
 
-sales[0]  // the orders of Farvardin
-sales[11] // the orders of Esfand
+sales[0]  // سفارش‌های فروردین
+sales[11] // سفارش‌های اسفند
 ```
 
 ```php
@@ -74,11 +76,11 @@ use Negahi\Jalali\Period;
 
 $sales = Period::countByMonth(Order::query(), 'created_at', 1405);
 
-$sales[1];  // the orders of Farvardin
-$sales[12]; // the orders of Esfand
+$sales[1];  // سفارش‌های فروردین
+$sales[12]; // سفارش‌های اسفند
 ```
 
-برای جمع مبلغ یا گزارش‌های دیگر، ماه‌ها را یکی‌یکی بگیرید:
+برای جمع مبلغ یا گزارش‌های دیگر، ماه‌ها را یکی‌یکی پیمایش کنید:
 
 ```rust
 use laravel_jalali::Period;

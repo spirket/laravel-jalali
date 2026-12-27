@@ -2,9 +2,11 @@
 
 Create, read, change, and compare dates, down to the last day of a leap year.
 
-There are two types: a date, and a date with a time. Neither changes in place, so every method returns a new value.
+The package has two types: a date, and a date with a time. Neither changes in place, so every method returns a new value.
 
-## Create
+## Creating dates
+
+Create a date from its year, month, and day. A day that isn't in the calendar is an error:
 
 ```rust
 use laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
@@ -43,7 +45,9 @@ $date->at(14, 30);
 $date->startOfDay();
 ```
 
-## Read text
+## Parsing text
+
+Parse text that a person typed, in the common layouts or in a layout that you name:
 
 ```rust
 JalaliDateTime::parse("1405/10/05 14:30")?;
@@ -75,9 +79,11 @@ JalaliDateTime::tryParse('1404/12/30'); // null: Esfand 1404 has 29 days
 JalaliDateTime::tryParse('2026-12-26'); // null: a Gregorian date
 ```
 
-A weekday may be one word or two, as in پنجشنبه and پنج شنبه, and it isn't checked against the date. Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.
+A weekday may be one word or two, as in پنجشنبه and پنج شنبه, and the package doesn't check it against the date. Text with a year of 1700 or later is an error, because it is a Gregorian date in the wrong field.
 
-## Read the parts
+## Reading the parts of a date
+
+Read the year, the month, the weekday, and other facts of a date:
 
 ```rust
 date.year();         // => 1405
@@ -121,7 +127,9 @@ $date->isWorkingDay();  // => true
 $date->toGregorian();   // => 2026-12-26
 ```
 
-## Change
+## Changing dates
+
+Add or subtract time, or go to the start or the end of a period:
 
 ```rust
 date.add_days(30);        // => 1405-11-05
@@ -168,9 +176,9 @@ JalaliDate::of(1405, 6, 31)->addMonths(1);  // => 1405-07-30
 JalaliDate::of(1403, 12, 30)->addYears(1);  // => 1404-12-29
 ```
 
-## Compare
+## Comparing dates
 
-A difference counts whole units, and is negative when the other date is earlier.
+Compare two dates, or get the difference between them. A difference counts whole units, and is negative if the other date is earlier:
 
 ```rust
 let nowruz = jalali!(1406/1/1);
@@ -208,9 +216,9 @@ $nowruz->diffInDays($date);                  // => -85
 $date->startOfDay()->forHumans(other: $nowruz->startOfDay()); // => 2 ماه قبل
 ```
 
-## Now and today
+## Getting the current date
 
-These follow the application's clock, so time travel in tests works.
+These methods follow the clock of your application, so you can fix the time in [a test](../testing/):
 
 ```rust
 order.paid_at.for_humans();   // 3 دقیقه قبل

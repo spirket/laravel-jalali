@@ -1,8 +1,10 @@
 # اعتبارسنجی تاریخ شمسی در لاراول
 
-روزی را که وجود ندارد رد کنید، تاریخ را با فیلدی دیگر بسنجید، یا روز کاری و سن بخواهید.
+تاریخ شمسی فرم را اعتبارسنجی کنید، آن را با فیلدهای دیگر مقایسه کنید و روز کاری یا سن را بررسی کنید.
 
-## یک فرم
+## اعتبارسنجی فرم
+
+قانون‌های پکیج را به فیلدهای فرم اضافه کنید:
 
 ```rust
 use laravel_jalali::{JalaliDate, jrule};
@@ -64,22 +66,26 @@ class StoreBooking extends FormRequest
             'ends_on' => ['nullable', JalaliRule::date(), JalaliRule::afterOrEqual('starts_on')],
             'birthday' => ['required', JalaliRule::format('d/m/Y'), JalaliRule::minAge(18)->layout('d/m/Y')],
 
-            // Each rule has a name too.
+            // هر قانون یک نام متنی هم دارد.
             'paid_at' => 'nullable|jalali_datetime|jalali_past',
         ];
     }
 }
 ```
 
-لاراول نوع فیلد را پیش از قانون‌ها بررسی می‌کند و اگر متن تاریخ نباشد، فقط می‌گوید فیلد نامعتبر است. در Go، `jrule.Field` می‌گوید فیلد باید یک تاریخ شمسی معتبر باشد. در Rust پیام `invalid` همین کار را می‌کند. در PHP، `JalaliRule::date()` این کار را می‌کند. آنجا قانون‌های مقایسه تاریخ همراه با ساعت را هم می‌پذیرند، پس برای روز تنها `date()` را هم بنویسید. همهٔ پیام‌ها ترجمهٔ فارسی و عربی دارند.
+همه‌ی پیام‌ها ترجمه‌ی فارسی و عربی دارند. برای اینکه پیام خطا به کاربر بگوید متن یک تاریخ معتبر نیست:
 
-## قانون‌ها
+- **Go:** لاراول نوع فیلد را پیش از قانون‌ها بررسی می‌کند و پیام آن فقط می‌گوید فیلد نامعتبر است. با `jrule.Field` پیام می‌گوید فیلد باید یک تاریخ شمسی معتبر باشد.
+- **Rust:** پیام `invalid` را برای همین منظور تنظیم کنید.
+- **PHP:** از `JalaliRule::date()` استفاده کنید. قانون‌های مقایسه تاریخ همراه با ساعت را هم می‌پذیرند، بنابراین برای پذیرفتن روز تنها، `date()` را هم اضافه کنید.
 
-| قانون | چه می‌خواهد |
+## قانون‌های موجود
+
+| قانون | مقدار فیلد باید باشد |
 | --- | --- |
 | `date()` (Rust), `Date` (Go), `date()` (PHP) | یک تاریخ شمسی واقعی |
 | `datetime()` (Rust), `DateTime` (Go), `dateTime()` (PHP) | یک تاریخ شمسی واقعی همراه با ساعت |
-| `format(["d/m/Y"])` (Rust), `Format("d/m/Y")` (Go), `format('d/m/Y')` (PHP) | متنی به یکی از این شکل‌ها |
+| `format(["d/m/Y"])` (Rust), `Format("d/m/Y")` (Go), `format('d/m/Y')` (PHP) | متنی با یکی از این قالب‌ها |
 | `after(x)` (Rust), `After(x)` (Go), `after(x)` (PHP) `after_or_equal(x)` (Rust), `AfterOrEqual(x)` (Go), `afterOrEqual(x)` (PHP) | تاریخی بعد از `x`، یا از خود `x` به بعد |
 | `before(x)` (Rust), `Before(x)` (Go), `before(x)` (PHP) `before_or_equal(x)` (Rust), `BeforeOrEqual(x)` (Go), `beforeOrEqual(x)` (PHP) | تاریخی پیش از `x`، یا تا خود `x` |
 | `equal(x)` (Rust), `Equal(x)` (Go), `equal(x)` (PHP) `not_equal(x)` (Rust), `NotEqual(x)` (Go), `notEqual(x)` (PHP) | همان تاریخ `x`، یا تاریخی دیگر |
@@ -90,11 +96,11 @@ class StoreBooking extends FormRequest
 | `working_day()` (Rust), `WorkingDay` (Go), `workingDay()` (PHP) | روزی که آخر هفته یا [تعطیل رسمی](../holidays/) نباشد |
 | `min_age(18)` (Rust), `MinAge(18)` (Go), `minAge(18)` (PHP) `max_age(60)` (Rust), `MaxAge(60)` (Go), `maxAge(60)` (PHP) | تاریخ تولد کسی با این سن |
 
-در PHP، هر قانون یک متد `JalaliRule` است و برای قانون‌هایی که به‌صورت متن می‌نویسید نام هم دارد: `jalali_after_or_equal:starts_on` به‌جای `JalaliRule::afterOrEqual('starts_on')`.
+در PHP، هر قانون یک متد `JalaliRule` است و برای قانون‌هایی که به صورت متن می‌نویسید نام هم دارد: `jalali_after_or_equal:starts_on` به جای `JalaliRule::afterOrEqual('starts_on')`.
 
-## مقدار مقایسه
+## مقدارهای مقایسه
 
-`x` می‌تواند فیلدی دیگر (`"starts_on"` (Rust), `&f.StartsOn` (Go), `'starts_on'` (PHP))، متن یک تاریخ (`"1405/01/01"`) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل `2026-12-26` را نمی‌پذیرند.
+در قانون‌های بالا، `x` می‌تواند فیلدی دیگر (`"starts_on"` (Rust), `&f.StartsOn` (Go), `'starts_on'` (PHP))، متن یک تاریخ (`"1405/01/01"`) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل `2026-12-26` را نمی‌پذیرند.
 
-تاریخ با لحظه از روی روزش مقایسه می‌شود. اگر برای فیلد تاریخ و ساعت فقط تاریخ فرستاده شود، نیمه‌شب همان روز است و با همان مقایسه می‌شود. در Go قانون `DateTime` را روی فیلد `string` بگذارید، چون `jalali.DateTime` همیشه ساعت دارد.
+تاریخ و زمان از روی روز با هم مقایسه می‌شوند. اگر برای فیلد تاریخ و ساعت فقط تاریخ ارسال شود، ساعت آن نیمه‌شب است. در Go، قانون `DateTime` را روی فیلد `string` بگذارید، چون `jalali.DateTime` همیشه ساعت دارد.
 

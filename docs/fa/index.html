@@ -28,10 +28,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://spirket.github.io/laravel-jalali/fa/#site","name":"laravel-jalali","alternateName":"پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali","url":"https://spirket.github.io/laravel-jalali/fa/","inLanguage":"fa"},{"@type":"SoftwareSourceCode","@id":"https://spirket.github.io/laravel-jalali/#package","name":"laravel-jalali","alternateName":["Laravel Jalali","Laravel Shamsi","تاریخ شمسی لاراول"],"description":"Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.","url":"https://spirket.github.io/laravel-jalali/","codeRepository":"https://github.com/spirket/laravel-jalali","programmingLanguage":["Rust","Go","PHP"],"license":"https://opensource.org/license/mit","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"}}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=59bbfcf4">
+  <link rel="stylesheet" href="../style.css?v=e1685f8e">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../site.js?v=59bbfcf4" defer></script>
+  <script src="../site.js?v=e1685f8e" defer></script>
 </head>
 <body class="home" data-home="./">
   <a class="skip" href="#content">رفتن به محتوا</a>
@@ -57,11 +57,11 @@
     <section class="hero">
       <div class="promise">
         <h1>تاریخ شمسی برای لاراول راست، گو و PHP</h1>
-        <p>مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.</p>
+        <p>مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و دیتابیس میلادی می‌ماند.</p>
         <a class="button rust" href="rust/">شروع با Laravel Rust<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button go" href="go/">شروع با Laravel Go<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button php" href="php/">شروع با Laravel PHP<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
       </div>
       <div class="try">
-        <p>زبان خود را انتخاب کنید. همهٔ مثال‌ها با همان زبان نشان داده می‌شوند.</p>
+        <p>زبان خود را انتخاب کنید. همه‌ی مثال‌ها با همان زبان نشان داده می‌شوند.</p>
         <div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="rust">Laravel Rust</button><button type="button" data-code="go">Laravel Go</button><button type="button" data-code="php">Laravel PHP</button></div>
         <div class="command" dir="ltr"><code class="rust">cargo add laravel-jalali</code><code class="go">go get github.com/spirket/laravel-jalali</code><code class="php">composer require spirket/laravel-jalali</code><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></div>
         <figure class="code" dir="ltr"><div class="head" role="group" aria-label="زبان کد"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div><pre class="rust" tabindex="0" data-file="src/models/user.rs"><code><span class="hljs-keyword">use</span> laravel::model::model;
@@ -71,17 +71,17 @@
 <span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">User</span> {
     <span class="hljs-keyword">pub</span> id: <span class="hljs-type">i64</span>,
     <span class="hljs-keyword">pub</span> name: <span class="hljs-type">String</span>,
-    <span class="hljs-keyword">pub</span> birthday: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;, <span class="hljs-comment">// DATE, may be NULL</span>
-    <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
-    <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
+    <span class="hljs-keyword">pub</span> birthday: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;, <span class="hljs-comment">// <bdi dir="rtl">ستون DATE که می‌تواند NULL باشد</bdi></span>
+    <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// <bdi dir="rtl">ستون TIMESTAMP</bdi></span>
+    <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// <bdi dir="rtl">لاراول همچنان این‌ها را پر می‌کند</bdi></span>
     <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
 }</code></pre><pre class="go" tabindex="0" data-file="models/user.go"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
 	model.Model
 
 	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
 	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
-	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
-	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// <bdi dir="rtl">ستون DATE که می‌تواند NULL باشد</bdi></span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// <bdi dir="rtl">ستون TIMESTAMP</bdi></span>
 	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
 	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
 }</code></pre><pre class="php" tabindex="0" data-file="app/Models/User.php"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
@@ -93,15 +93,15 @@
     <span class="hljs-keyword">protected</span> <span class="hljs-variable">$fillable</span> = [<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;birthday&#x27;</span>, <span class="hljs-string">&#x27;paid_at&#x27;</span>];
 
     <span class="hljs-keyword">protected</span> <span class="hljs-variable">$casts</span> = [
-        <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDate</span>::<span class="hljs-variable language_">class</span>,    <span class="hljs-comment">// DATE, may be NULL</span>
-        <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDateTime</span>::<span class="hljs-variable language_">class</span>, <span class="hljs-comment">// TIMESTAMP</span>
+        <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDate</span>::<span class="hljs-variable language_">class</span>,    <span class="hljs-comment">// <bdi dir="rtl">ستون DATE که می‌تواند NULL باشد</bdi></span>
+        <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDateTime</span>::<span class="hljs-variable language_">class</span>, <span class="hljs-comment">// <bdi dir="rtl">ستون TIMESTAMP</bdi></span>
     ];
 }</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
       </div>
     </section>
     <section class="day">
       <h2>یک روز را انتخاب کنید</h2>
-      <p>آن را در هر دو تقویم ببینید و کدش را کپی کنید.</p>
+      <p>آن را در هر دو تقویم ببینید و کد آن را کپی کنید.</p>
       <div class="board" data-holiday="تعطیل رسمی" data-holidays="{&quot;01-01&quot;:&quot;آغاز نوروز&quot;,&quot;01-02&quot;:&quot;عید نوروز&quot;,&quot;01-03&quot;:&quot;عید نوروز&quot;,&quot;01-04&quot;:&quot;عید نوروز&quot;,&quot;01-12&quot;:&quot;روز جمهوری اسلامی ایران&quot;,&quot;01-13&quot;:&quot;روز طبیعت&quot;,&quot;03-14&quot;:&quot;رحلت امام خمینی&quot;,&quot;03-15&quot;:&quot;قیام ۱۵ خرداد&quot;,&quot;11-22&quot;:&quot;پیروزی انقلاب اسلامی ایران&quot;,&quot;12-29&quot;:&quot;روز ملی شدن صنعت نفت ایران&quot;,&quot;12-30&quot;:&quot;آخرین روز سال کبیسه&quot;,&quot;1403-01-13&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-01-02&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-12-20&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1405-12-09&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1406-11-28&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1403-01-22&quot;:&quot;عید فطر&quot;,&quot;1404-01-11&quot;:&quot;عید فطر&quot;,&quot;1405-01-01&quot;:&quot;عید فطر&quot;,&quot;1405-12-19&quot;:&quot;عید فطر&quot;,&quot;1406-12-08&quot;:&quot;عید فطر&quot;,&quot;1403-01-23&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1404-01-12&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-01-02&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-12-20&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1406-12-09&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1403-02-15&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1404-02-04&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1405-01-25&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1406-01-14&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1403-03-28&quot;:&quot;عید قربان&quot;,&quot;1404-03-16&quot;:&quot;عید قربان&quot;,&quot;1405-03-06&quot;:&quot;عید قربان&quot;,&quot;1406-02-27&quot;:&quot;عید قربان&quot;,&quot;1403-04-05&quot;:&quot;عید غدیر خم&quot;,&quot;1404-03-24&quot;:&quot;عید غدیر خم&quot;,&quot;1405-03-14&quot;:&quot;عید غدیر خم&quot;,&quot;1406-03-04&quot;:&quot;عید غدیر خم&quot;,&quot;1403-04-25&quot;:&quot;تاسوعای حسینی&quot;,&quot;1404-04-14&quot;:&quot;تاسوعای حسینی&quot;,&quot;1405-04-03&quot;:&quot;تاسوعای حسینی&quot;,&quot;1406-03-24&quot;:&quot;تاسوعای حسینی&quot;,&quot;1403-04-26&quot;:&quot;عاشورای حسینی&quot;,&quot;1404-04-15&quot;:&quot;عاشورای حسینی&quot;,&quot;1405-04-04&quot;:&quot;عاشورای حسینی&quot;,&quot;1406-03-25&quot;:&quot;عاشورای حسینی&quot;,&quot;1403-06-04&quot;:&quot;اربعین حسینی&quot;,&quot;1404-05-23&quot;:&quot;اربعین حسینی&quot;,&quot;1405-05-13&quot;:&quot;اربعین حسینی&quot;,&quot;1406-05-03&quot;:&quot;اربعین حسینی&quot;,&quot;1403-06-12&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1404-05-31&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1405-05-21&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1406-05-11&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1403-06-14&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1404-06-02&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1405-05-22&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1406-05-12&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1403-06-22&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1404-06-10&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1405-05-30&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1406-05-20&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1403-06-31&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1404-06-19&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1405-06-08&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1406-05-29&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1403-09-15&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1404-09-03&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1405-08-22&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1406-08-11&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1403-10-25&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1404-10-13&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1405-10-02&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1406-09-21&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1403-11-09&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1404-10-27&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1405-10-16&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1406-10-05&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1403-11-26&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1404-11-15&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1405-11-04&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1406-10-23&quot;:&quot;ولادت حضرت قائم (عج)&quot;}" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
       <div class="where">
         <div class="month">
@@ -124,7 +124,7 @@
           <div class="outputs">
             <button type="button" class="output" data-output="code"><span>کد</span><b class="rust"></b><b class="go"></b><b class="php"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
             <button type="button" class="output" data-output="long"><span>متن</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="stored"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored"><span>دیتابیس</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@
     <section class="does">
       <h2>امکانات</h2>
       <ul>
-        <li><a href="models/"><strong>فیلد شمسی بدون accessor</strong><span>در کد شمسی، در پایگاه داده همان ستون میلادی معمولی.</span></a></li>
+        <li><a href="models/"><strong>فیلد شمسی بدون accessor</strong><span>در کد شمسی، در دیتابیس همان ستون میلادی معمولی.</span></a></li>
         <li><a href="validation/"><strong>۱۹ قانون اعتبارسنجی</strong><span>تاریخ واقعی، بازه، روز کاری و سن، با پیام فارسی.</span></a></li>
         <li><a href="queries/"><strong>کوئری ماه شمسی</strong><span>یا روز، هفته، فصل و سال، با استفاده از ایندکس ستون.</span></a></li>
         <li><a href="holidays/"><strong>تعطیلات رسمی ایران</strong><span>روزهای کاری را بشمارید و فهرست هر سال را خودتان تغییر دهید.</span></a></li>
@@ -145,12 +145,12 @@
       <h2>راهنما</h2>
       <div>
         <div><h3>شروع</h3><ul><li><a href="rust/">لاراول راست</a></li><li><a href="go/">لاراول گو</a></li><li><a href="php/">لاراول PHP</a></li><li><a href="install/">نصب</a></li></ul></div>
-        <div><h3>در برنامهٔ شما</h3><ul><li><a href="models/">مدل‌ها</a></li><li><a href="validation/">اعتبارسنجی</a></li><li><a href="queries/">کوئری‌ها</a></li><li><a href="views/">نماها</a></li></ul></div>
+        <div><h3>در برنامه‌ی شما</h3><ul><li><a href="models/">مدل‌ها</a></li><li><a href="validation/">اعتبارسنجی</a></li><li><a href="queries/">کوئری‌ها</a></li><li><a href="views/">نمایش در صفحه</a></li></ul></div>
         <div><h3>تاریخ</h3><ul><li><a href="dates/">تاریخ‌ها</a></li><li><a href="formatting/">قالب‌بندی</a></li><li><a href="holidays/">تعطیلات رسمی</a></li><li><a href="convert/">تبدیل تاریخ</a></li><li><a href="calendar/">تقویم</a></li></ul></div>
-        <div><h3>مرجع</h3><ul><li><a href="methods/">همه‌ی متدها</a></li><li><a href="testing/">تست</a></li><li><a href="reliability/">اطمینان‌پذیری</a></li><li><a href="migrate/">مهاجرت از morilog/jalali یا Verta</a></li><li><a href="ai/">هوش مصنوعی</a></li><li><a href="questions/">پرسش‌های رایج</a></li></ul></div>
+        <div><h3>مرجع</h3><ul><li><a href="methods/">همه‌ی متدها</a></li><li><a href="testing/">تست</a></li><li><a href="reliability/">اطمینان‌پذیری</a></li><li><a href="upgrade/">به‌روزرسانی</a></li><li><a href="migrate/">مهاجرت از morilog/jalali یا Verta</a></li><li><a href="ai/">هوش مصنوعی</a></li><li><a href="questions/">پرسش‌های رایج</a></li></ul></div>
       </div>
     </section>
-    <footer><a class="family" href="https://spirket.github.io/fa/">از پکیج‌های اسپرکت</a><span>ساختهٔ <a href="https://github.com/m-negahi" rel="author">مرتضی نگهی</a></span><a href="https://spirket.github.io/fa/packages/">همهٔ پکیج‌ها</a><a href="https://github.com/spirket/laravel-jalali">گیت‌هاب</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.fa.md">مشارکت</a><a href="https://github.com/spirket/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
+    <footer><a class="family" href="https://spirket.github.io/fa/">از پکیج‌های اسپرکت</a><span>ساخته‌ی <a href="https://github.com/m-negahi" rel="author">مرتضی نگهی</a></span><a href="https://spirket.github.io/fa/packages/">همه‌ی پکیج‌ها</a><a href="https://github.com/spirket/laravel-jalali">گیت‌هاب</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.fa.md">مشارکت</a><a href="https://github.com/spirket/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
   </main>
   <p class="unseen" role="status" data-copied="کپی شد"></p>
   <dialog class="finder" aria-label="جست‌وجو در راهنما" data-nothing="چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.">

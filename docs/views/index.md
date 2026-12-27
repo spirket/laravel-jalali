@@ -1,6 +1,8 @@
 # Show Jalali dates in Laravel views
 
-Print a Jalali date in a template, from any kind of value.
+Show a Jalali date in a template, from any type of date.
+
+Use the filters or the functions of the package in your templates:
 
 ```rust
 {{ order.created_at|jdate }}                  <!-- 5 دی 1405 -->
@@ -26,9 +28,9 @@ Print a Jalali date in a template, from any kind of value.
 {{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
 ```
 
-An empty date shows nothing.
+An empty date has no output.
 
 In Rust:
 
-A view gets a `JalaliDateTime` as its text, so a `JALALI_DATETIME_FORMAT` without seconds or a year hides them from the filters too.
+A view receives a `JalaliDateTime` as text. If your `JALALI_DATETIME_FORMAT` has no seconds or no year, the filters can't show them either.
 

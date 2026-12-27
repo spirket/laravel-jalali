@@ -2,13 +2,13 @@
 
 Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
 
-## Install it
+## Installation
 
 ```sh
 go get github.com/spirket/laravel-jalali
 ```
 
-It needs Go 1.27 or newer and Laravel Go 0.5. List it in `bootstrap/app.go`, and it is ready:
+The package requires Go 1.27 or newer and Laravel Go 0.5. Register it in `bootstrap/app.go`:
 
 ```go
 // bootstrap/app.go
@@ -25,7 +25,7 @@ func Options() laravel.Options {
 }
 ```
 
-## Give a model a Jalali date
+## Adding a Jalali date to a model
 
 `jalali.Date` and `jalali.DateTime` are types for a model's fields. The database keeps ordinary Gregorian columns. [More about models](../models/)
 
@@ -43,9 +43,9 @@ type User struct {
 }
 ```
 
-## Check a date in a form
+## Validating a date
 
-[All the rules](../validation/#rules) read Persian and Latin digits.
+The validation rules read Persian and Latin digits. See [all the rules](../validation/#rules).
 
 ```go
 type StoreBooking struct {
@@ -64,9 +64,9 @@ func (f *StoreBooking) Rules() validation.Rules {
 }
 ```
 
-## Query a Jalali month
+## Querying a Jalali month
 
-A month becomes a range of Gregorian dates, so the column's index is used. [More about queries](../queries/)
+A Jalali month becomes a range of Gregorian dates in the query, so the database can use the index of the column. [More about queries](../queries/)
 
 ```go
 mehr := jalali.MonthPeriod(1405, 7)
@@ -81,7 +81,9 @@ shipped, err := model.Query[Order]().
 	Get(ctx)
 ```
 
-## Convert and format
+## Converting and formatting
+
+Convert a value of Go to a Jalali date:
 
 ```go
 year, month, day, err := jalali.ToJalali(2026, 12, 26)   // 1405, 10, 5
@@ -89,6 +91,8 @@ year, month, day, err := jalali.ToJalali(2026, 12, 26)   // 1405, 10, 5
 jalali.DateOf(time.Now())                  // the Jalali date of any time.Time
 jalali.From(time.Now()).Format("Y/m/d")    // or its text
 ```
+
+Then format the date for your readers:
 
 ```go
 moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30

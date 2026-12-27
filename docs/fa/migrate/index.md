@@ -1,21 +1,21 @@
 # مهاجرت از morilog/jalali و Verta به Laravel Jalali
 
-پکیج morilog/jalali یا hekmatinasser/verta را در برنامهٔ لاراول PHP مدل به مدل جایگزین کنید. جدول‌ها معادل هر دستور قدیمی را نشان می‌دهند.
+پکیج morilog/jalali یا hekmatinasser/verta را در برنامه‌ی لاراول PHP مدل به مدل جایگزین کنید. جدول‌ها معادل هر فراخوانی قدیمی را نشان می‌دهند.
 
 ## پیش از شروع
 
-ستون‌های پایگاه داده تغییری نمی‌کنند، چون هر سه پکیج تاریخ را میلادی ذخیره می‌کنند. پکیج قبلی می‌تواند تا پایان کار نصب بماند، پس لازم نیست همه‌چیز را یک‌باره عوض کنید. نسخهٔ 0.1.2 یا جدیدتر را نصب کنید. پیش از آن، تابع `jdate()` این پکیج ممکن بود جای تابع morilog را بگیرد.
+ستون‌های دیتابیس تغییری نمی‌کنند، چون هر سه پکیج تاریخ را میلادی ذخیره می‌کنند. پکیج قبلی می‌تواند تا پایان کار نصب بماند، بنابراین لازم نیست همه‌چیز را یک‌باره تغییر دهید. نسخه‌ی 0.1.2 یا جدیدتر را نصب کنید. در نسخه‌های قدیمی‌تر، تابع `jdate()` این پکیج ممکن بود جایگزین تابع morilog شود.
 
 ```sh
 composer require spirket/laravel-jalali
 ```
 
-## مدل به مدل
+## مهاجرت مدل به مدل
 
 1. یک مدل را انتخاب کنید و [نوع‌های شمسی](../models/) را در casts آن بنویسید.
-2. این فیلد دیگر Carbon نیست. پیش از متدهای خود Carbon، مثل `diffForHumans()`، تابع `toCarbon()` را صدا بزنید. `verta($order->paid_at)` و `Jalalian::forge($order->paid_at)` همان تاریخ را می‌دهند، پس صفحه‌ها می‌توانند بعداً تغییر کنند. به جای `Jalalian::fromCarbon()` از `Jalalian::forge()` استفاده کنید.
-3. [قانون‌های اعتبارسنجی](#rules) فرم‌های آن مدل را عوض کنید.
-4. بعد از آخرین مدل، پکیج قبلی را با Composer حذف کنید.
+2. این فیلد دیگر Carbon نیست. پیش از متدهای خود Carbon، مثل `diffForHumans()`، متد `toCarbon()` را فراخوانی کنید. `verta($order->paid_at)` و `Jalalian::forge($order->paid_at)` همچنان همان تاریخ را برمی‌گردانند، بنابراین می‌توانید صفحه‌ها را بعداً تغییر دهید. به جای `Jalalian::fromCarbon()` از `Jalalian::forge()` استفاده کنید.
+3. [قانون‌های اعتبارسنجی](#rules) فرم‌های آن مدل را جایگزین کنید.
+4. پس از آخرین مدل، پکیج قبلی را با Composer حذف کنید.
 
 تا وقتی هر دو نصب هستند، `jdate()` تابع morilog و `jalali()` تابع Verta است. این‌ها همیشه برای همین پکیج‌اند:
 
@@ -26,9 +26,9 @@ composer require spirket/laravel-jalali
 {{ Negahi\Jalali\Jalali::format($order->created_at, 'j F Y') }}     <!-- 5 دی 1405 -->
 ```
 
-## از morilog/jalali
+## جایگزینی فراخوانی‌های morilog/jalali
 
-`$c` یک Carbon است. دستوری که نام کلاس ندارد، روی شیء ردیف اول صدا زده می‌شود.
+در این جدول، `$c` یک Carbon است. فراخوانی بدون نام کلاس، متدی از شیء ردیف اول است.
 
 | morilog/jalali 3 | laravel-jalali |
 | --- | --- |
@@ -50,7 +50,9 @@ composer require spirket/laravel-jalali
 | `CalendarUtils::convertNumbers($text)` | `Jalali::toPersianDigits($text)` |
 | `CalendarUtils::convertNumbers($text, true)` | `Jalali::toLatinDigits($text)` |
 
-## از Verta
+## جایگزینی فراخوانی‌های Verta
+
+این جدول فراخوانی‌های Verta 8 و 9 را با همان نام‌ها دارد:
 
 | Verta 8 و 9 | laravel-jalali |
 | --- | --- |
@@ -72,7 +74,9 @@ composer require spirket/laravel-jalali
 | `Verta::isValidDate(1405, 12, 30)` | `Jalali::isValidDate(1405, 12, 30)` |
 | `Verta::enToFaNumbers($text)`, `Verta::faToEnNumbers($text)` | `Jalali::toPersianDigits($text)`, `Jalali::toLatinDigits($text)` |
 
-## قانون‌های اعتبارسنجی Verta
+## جایگزینی قانون‌های Verta
+
+نام قانون‌ها را هر جا که به صورت متن نوشته شده‌اند جایگزین کنید:
 
 | Verta | laravel-jalali |
 | --- | --- |
@@ -82,15 +86,17 @@ composer require spirket/laravel-jalali
 | `jdate_after`, `jdate_after_equal` | `jalali_after`, `jalali_after_or_equal` |
 | `jdate_before`, `jdate_before_equal` | `jalali_before`, `jalali_before_or_equal` |
 
-قانون‌های مقایسه، ساعت و نام یک فیلد دیگر را هم می‌پذیرند. اگر فقط تاریخ می‌خواهید، `jalali_date` را کنارشان بگذارید.
+قانون‌های مقایسه، ساعت و نام یک فیلد دیگر را هم می‌پذیرند. برای پذیرفتن تاریخ تنها، `jalali_date` را هم اضافه کنید.
 
-## چه چیزی جواب دیگری می‌دهد
+## نتیجه‌های متفاوت
 
-|  | قبلاً | حالا |
+این فراخوانی‌ها در هر دو پکیج هستند، اما نتیجه‌ی آن‌ها اینجا متفاوت است:
+
+| حالت | پیش از این | اکنون |
 | --- | --- | --- |
-| منطقهٔ زمانی | منطقهٔ خود Carbon | `Asia/Tehran` یا [منطقه‌ای که تنظیم کنید](../install/#settings) |
+| منطقه‌ی زمانی | منطقه‌ی خود Carbon | `Asia/Tehran` یا [منطقه‌ای که تنظیم کنید](../install/#settings) |
 | `addDays(1)` | Verta خود شیء را تغییر می‌دهد | شیء جدید برمی‌گرداند: `$date = $date->addDays(1)` |
-| `(string) $date` | متن شمسی | متن میلادی برای پایگاه داده. `{{ $date }}` و `toJalali()` شمسی هستند |
+| `(string) $date` | متن شمسی | متن میلادی برای دیتابیس. `{{ $date }}` و `toJalali()` شمسی هستند |
 | یک سال بعد از 30 اسفند 1403 | Verta: اول فروردین 1405 | 29 اسفند 1404 |
 | شروع و پایان ماه | morilog ساعت را نگه می‌دارد | 00:00:00 و 23:59:59 |
 | تاریخ قبلی در `diffInDays()` | Verta: عدد مثبت | عدد منفی |

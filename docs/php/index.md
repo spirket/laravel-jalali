@@ -2,17 +2,17 @@
 
 Jalali (Shamsi, Persian) dates in a Laravel application in PHP: install the package, then use it in a model, a form, a query, and a view.
 
-## Install it
+## Installation
 
 ```sh
 composer require spirket/laravel-jalali
 ```
 
-It needs PHP 8.1 or newer, and Laravel 10, 11, 12, or 13. It adds no other package to your application, and Laravel finds it by itself. A request that shows no date doesn't load its calendar, languages, or holidays.
+The package requires PHP 8.1 or newer and Laravel 10, 11, 12, or 13. It has no other dependency, and Laravel discovers it. A request that shows no date doesn't load the calendar, the languages, or the holidays.
 
-## Give a model a Jalali date
+## Adding a Jalali date to a model
 
-Name the type in the model's casts. It is the accessor and the mutator, and the database keeps ordinary Gregorian columns. [More about models](../models/)
+Add the type to the casts of the model. You don't need an accessor or a mutator, and the database keeps ordinary Gregorian columns. [More about models](../models/)
 
 ```php
 // app/Models/User.php
@@ -31,6 +31,8 @@ class User extends Model
 }
 ```
 
+The attribute is then a Jalali date when you read it and when you set it:
+
 ```php
 $user = User::create([
     'name' => 'Sara',
@@ -44,9 +46,9 @@ $user->birthday->age();
 $user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-03
 ```
 
-## Check a date in a form
+## Validating a date
 
-[All the rules](../validation/#rules) read Persian and Latin digits.
+The validation rules read Persian and Latin digits. See [all the rules](../validation/#rules).
 
 ```php
 // app/Http/Requests/StoreBooking.php
@@ -69,9 +71,9 @@ class StoreBooking extends FormRequest
 }
 ```
 
-## Query a Jalali month
+## Querying a Jalali month
 
-A month becomes a range of Gregorian dates, so the column's index is used. [More about queries](../queries/)
+A Jalali month becomes a range of Gregorian dates in the query, so the database can use the index of the column. [More about queries](../queries/)
 
 ```php
 use Negahi\Jalali\Period;
@@ -84,7 +86,9 @@ $orders = Order::query()->tap($mehr->within('created_at'))->get();
 $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```
 
-## Show it in Blade
+## Showing a date in Blade
+
+Use the package's directives and functions in your views:
 
 ```php
 {{ jdate($order->created_at) }}                  <!-- 5 دی 1405 -->
@@ -94,11 +98,11 @@ $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 {{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
 ```
 
-`@jdate`, `@jwords`, `@jago`, and `@jdigits` write the same as the functions of those names, and stay this package's when another one has a function named `jdate()`.
+The directives `@jdate`, `@jwords`, `@jago`, and `@jdigits` have the same output as the functions of those names. If another package also has a function named `jdate()`, the directives still belong to this package.
 
-## Use it in Filament
+## Using Filament
 
-Filament's pickers work with Gregorian text, so tell each field how to read and write the model's Jalali date:
+Filament's date pickers work with Gregorian text. Tell each field how to read and write the Jalali date of the model:
 
 ```php
 use Filament\Forms\Components\DatePicker;
@@ -121,7 +125,9 @@ Filament's own picker shows a Gregorian calendar. For a Jalali one, install [ari
 TextColumn::make('birthday')->formatStateUsing(fn ($state) => $state?->format('j F Y')),
 ```
 
-## Convert and format
+## Converting and formatting
+
+Convert a Carbon to a Jalali date:
 
 ```php
 use Negahi\Jalali\Jalali;
@@ -131,6 +137,8 @@ use Negahi\Jalali\Jalali;
 jalali(now())->date;              // the Jalali date of any Carbon
 jalali(now())->format('Y/m/d');   // or its text
 ```
+
+Then format the date for your readers:
 
 ```php
 use Negahi\Jalali\Jalali;

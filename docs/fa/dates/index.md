@@ -2,15 +2,17 @@
 
 تاریخ را بسازید، بخوانید، تغییر دهید و مقایسه کنید، تا آخرین روز سال کبیسه.
 
-دو نوع وجود دارد: تاریخ، و تاریخ همراه با ساعت. هیچ‌کدام در جا عوض نمی‌شوند و هر متد مقدار تازه‌ای برمی‌گرداند.
+پکیج دو نوع دارد: تاریخ، و تاریخ همراه با ساعت. مقدار هیچ‌کدام در جا تغییر نمی‌کند و هر متد یک مقدار جدید برمی‌گرداند.
 
-## ساختن
+## ساختن تاریخ
+
+تاریخ را از سال، ماه و روز بسازید. روزی که در تقویم نیست خطا می‌دهد:
 
 ```rust
 use laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
 
-let date = jalali!(1405/10/5);                               // a date you know is real
-let date = JalaliDate::new(1405, 10, 5)?;                    // or an error
+let date = jalali!(1405/10/5);                               // تاریخی که از درستی آن مطمئن هستید
+let date = JalaliDate::new(1405, 10, 5)?;                    // یا یک خطا
 let moment = JalaliDateTime::new(1405, 10, 5, 14, 30, 0)?;
 
 JalaliDateTime::now();
@@ -20,8 +22,8 @@ date.start_of_day();
 ```
 
 ```go
-date := jalali.D(1405, 10, 5)                                // a date you know is real
-date, err := jalali.NewDate(1405, 10, 5)                     // or an error
+date := jalali.D(1405, 10, 5)                                // تاریخی که از درستی آن مطمئن هستید
+date, err := jalali.NewDate(1405, 10, 5)                     // یا یک خطا
 moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
 
 jalali.Now(ctx)
@@ -34,7 +36,7 @@ date.StartOfDay()
 use Negahi\Jalali\JalaliDate;
 use Negahi\Jalali\JalaliDateTime;
 
-$date = JalaliDate::of(1405, 10, 5);                 // or an InvalidDateException
+$date = JalaliDate::of(1405, 10, 5);                 // یا خطای InvalidDateException
 $moment = JalaliDateTime::of(1405, 10, 5, 14, 30);
 
 JalaliDateTime::now();
@@ -45,14 +47,16 @@ $date->startOfDay();
 
 ## خواندن از متن
 
+متنی را که کاربر نوشته است بخوانید، در قالب‌های رایج یا با قالبی که مشخص می‌کنید:
+
 ```rust
 JalaliDateTime::parse("1405/10/05 14:30")?;
 JalaliDateTime::parse("۵ دی ۱۴۰۵")?;
 JalaliDateTime::parse("1405-10-05T14:30:00+03:30")?;
 JalaliDateTime::parse_format("d/m/Y", "05/10/1405")?;
 
-assert!(JalaliDateTime::parse("1404/12/30").is_err()); // Esfand 1404 has 29 days
-assert!(JalaliDateTime::parse("2026-12-26").is_err()); // a Gregorian date
+assert!(JalaliDateTime::parse("1404/12/30").is_err()); // اسفند 1404 بیست‌ونه روز دارد
+assert!(JalaliDateTime::parse("2026-12-26").is_err()); // یک تاریخ میلادی
 ```
 
 ```go
@@ -61,8 +65,8 @@ jalali.Parse("۵ دی ۱۴۰۵")
 jalali.Parse("1405-10-05T14:30:00+03:30")
 jalali.ParseFormat("d/m/Y", "05/10/1405")
 
-jalali.Parse("1404/12/30") // error: Esfand 1404 has 29 days
-jalali.Parse("2026-12-26") // error: a Gregorian date
+jalali.Parse("1404/12/30") // خطا: اسفند 1404 بیست‌ونه روز دارد
+jalali.Parse("2026-12-26") // خطا: یک تاریخ میلادی
 ```
 
 ```php
@@ -71,13 +75,15 @@ JalaliDateTime::parse('۵ دی ۱۴۰۵');
 JalaliDateTime::parse('1405-10-05T14:30:00+03:30');
 JalaliDateTime::parseFormat('d/m/Y', '05/10/1405');
 
-JalaliDateTime::tryParse('1404/12/30'); // null: Esfand 1404 has 29 days
-JalaliDateTime::tryParse('2026-12-26'); // null: a Gregorian date
+JalaliDateTime::tryParse('1404/12/30'); // مقدار null: اسفند 1404 بیست‌ونه روز دارد
+JalaliDateTime::tryParse('2026-12-26'); // مقدار null: یک تاریخ میلادی
 ```
 
-نام روز هفته را می‌توان یک کلمه یا دو کلمه نوشت، مثل پنجشنبه و پنج شنبه، و درست بودن آن بررسی نمی‌شود. متنی که سال آن ۱۷۰۰ یا بیشتر باشد رد می‌شود، چون تاریخ میلادی است که در فیلد اشتباه آمده.
+نام روز هفته می‌تواند یک کلمه یا دو کلمه باشد، مانند پنجشنبه و پنج شنبه، و پکیج درستی آن را بررسی نمی‌کند. متنی که سال آن ۱۷۰۰ یا بیشتر باشد خطا می‌دهد، چون یک تاریخ میلادی در فیلد اشتباه است.
 
-## اجزای تاریخ
+## خواندن اجزای تاریخ
+
+سال، ماه، روز هفته و اطلاعات دیگر تاریخ را بخوانید:
 
 ```rust
 date.year();         // => 1405
@@ -121,7 +127,9 @@ $date->isWorkingDay();  // => true
 $date->toGregorian();   // => 2026-12-26
 ```
 
-## تغییر
+## تغییر تاریخ
+
+به تاریخ زمان اضافه کنید یا از آن کم کنید، یا به شروع و پایان یک بازه بروید:
 
 ```rust
 date.add_days(30);        // => 1405-11-05
@@ -133,7 +141,7 @@ date.end_of_month();      // => 1405-10-30
 date.start_of_quarter();  // => 1405-10-01
 date.end_of_year();       // => 1405-12-29
 
-// A month or a year later stops at the end of a shorter month.
+// اگر ماه مقصد کوتاه‌تر باشد، نتیجه آخرین روز آن ماه است.
 jalali!(1405/6/31).add_months(1);  // => 1405-07-30
 jalali!(1403/12/30).add_years(1);  // => 1404-12-29
 ```
@@ -148,7 +156,7 @@ date.EndOfMonth()         // => 1405-10-30
 date.StartOfQuarter()     // => 1405-10-01
 date.EndOfYear()          // => 1405-12-29
 
-// A month or a year later stops at the end of a shorter month.
+// اگر ماه مقصد کوتاه‌تر باشد، نتیجه آخرین روز آن ماه است.
 jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
 jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
 ```
@@ -163,14 +171,14 @@ $date->endOfMonth();       // => 1405-10-30
 $date->startOfQuarter();   // => 1405-10-01
 $date->endOfYear();        // => 1405-12-29
 
-// A month or a year later stops at the end of a shorter month.
+// اگر ماه مقصد کوتاه‌تر باشد، نتیجه آخرین روز آن ماه است.
 JalaliDate::of(1405, 6, 31)->addMonths(1);  // => 1405-07-30
 JalaliDate::of(1403, 12, 30)->addYears(1);  // => 1404-12-29
 ```
 
-## مقایسه
+## مقایسه‌ی تاریخ‌ها
 
-اختلاف بر پایهٔ واحدهای کامل است و اگر تاریخ دیگر زودتر باشد منفی می‌شود.
+دو تاریخ را مقایسه کنید یا اختلاف آن‌ها را بگیرید. اختلاف بر اساس واحدهای کامل است و اگر تاریخ دیگر زودتر باشد، منفی می‌شود:
 
 ```rust
 let nowruz = jalali!(1406/1/1);
@@ -208,9 +216,9 @@ $nowruz->diffInDays($date);                  // => -85
 $date->startOfDay()->forHumans(other: $nowruz->startOfDay()); // => 2 ماه قبل
 ```
 
-## اکنون و امروز
+## گرفتن تاریخ امروز
 
-این متدها از ساعت برنامه پیروی می‌کنند، پس سفر در زمان در تست‌ها کار می‌کند.
+این متدها از ساعت برنامه پیروی می‌کنند، بنابراین می‌توانید زمان را در [تست](../testing/) ثابت کنید:
 
 ```rust
 order.paid_at.for_humans();   // 3 دقیقه قبل

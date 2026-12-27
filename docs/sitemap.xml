@@ -103,6 +103,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spirket.github.io/laravel-jalali/reliability/"/>
   </url>
   <url>
+    <loc>https://spirket.github.io/laravel-jalali/upgrade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://spirket.github.io/laravel-jalali/fa/upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://spirket.github.io/laravel-jalali/upgrade/"/>
+  </url>
+  <url>
     <loc>https://spirket.github.io/laravel-jalali/migrate/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/migrate/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://spirket.github.io/laravel-jalali/fa/migrate/"/>
@@ -221,6 +227,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/reliability/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://spirket.github.io/laravel-jalali/fa/reliability/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spirket.github.io/laravel-jalali/reliability/"/>
+  </url>
+  <url>
+    <loc>https://spirket.github.io/laravel-jalali/fa/upgrade/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://spirket.github.io/laravel-jalali/fa/upgrade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://spirket.github.io/laravel-jalali/upgrade/"/>
   </url>
   <url>
     <loc>https://spirket.github.io/laravel-jalali/fa/migrate/</loc>
