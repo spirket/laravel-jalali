@@ -1,10 +1,10 @@
 # تاریخ شمسی در مدل لاراول
 
-به فیلد نوع شمسی بدهید. در کد شمسی است و در پایگاه داده میلادی.
+در مدل‌ها از تاریخ شمسی استفاده کنید و در دیتابیس تاریخ میلادی نگه دارید.
 
-## فیلدها
+## تعریف فیلدها
 
-لازم نیست accessor یا mutator بنویسید. نوع فیلد هر دو کار را انجام می‌دهد: هنگام خواندن مدل، ستون را به تاریخ شمسی تبدیل می‌کند و هنگام ذخیره آن را برمی‌گرداند.
+به فیلد مدل یک نوع شمسی بدهید. این نوع هنگام خواندن مدل ستون را به تاریخ شمسی و هنگام ذخیره آن را به تاریخ میلادی تبدیل می‌کند، بنابراین به accessor یا mutator نیازی نیست:
 
 ```rust
 // src/models/user.rs
@@ -15,9 +15,9 @@ use laravel_jalali::{JalaliDate, JalaliDateTime};
 pub struct User {
     pub id: i64,
     pub name: String,
-    pub birthday: Option<JalaliDate>, // DATE, may be NULL
-    pub paid_at: JalaliDateTime,      // TIMESTAMP
-    pub created_at: JalaliDateTime,   // Laravel still fills these in
+    pub birthday: Option<JalaliDate>, // ستون DATE که می‌تواند NULL باشد
+    pub paid_at: JalaliDateTime,      // ستون TIMESTAMP
+    pub created_at: JalaliDateTime,   // لاراول همچنان این‌ها را پر می‌کند
     pub updated_at: JalaliDateTime,
 }
 ```
@@ -29,8 +29,8 @@ type User struct {
 
 	ID        int64           `json:"id"`
 	Name      string          `json:"name"`
-	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
-	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
+	Birthday  *jalali.Date    `json:"birthday"` // ستون DATE که می‌تواند NULL باشد
+	PaidAt    jalali.DateTime `json:"paid_at"`  // ستون TIMESTAMP
 	CreatedAt time.Time       `json:"-"`
 	UpdatedAt time.Time       `json:"-"`
 }
@@ -47,15 +47,15 @@ class User extends Model
     protected $fillable = ['name', 'birthday', 'paid_at'];
 
     protected $casts = [
-        'birthday' => JalaliDate::class,    // DATE, may be NULL
-        'paid_at' => JalaliDateTime::class, // TIMESTAMP
+        'birthday' => JalaliDate::class,    // ستون DATE که می‌تواند NULL باشد
+        'paid_at' => JalaliDateTime::class, // ستون TIMESTAMP
     ];
 }
 ```
 
-## ذخیره و تغییر
+## ذخیره و تغییر تاریخ
 
-در پایگاه داده همان ستون‌های میلادی `DATE` و `TIMESTAMP` می‌ماند. پس ایندکس، مرتب‌سازی و توابع تاریخ پایگاه داده درست کار می‌کنند.
+تاریخ شمسی را در فیلد بگذارید و مدل را ذخیره کنید. دیتابیس همان ستون‌های میلادی `DATE` و `TIMESTAMP` را نگه می‌دارد، بنابراین ایندکس، مرتب‌سازی و تابع‌های تاریخ دیتابیس مانند قبل کار می‌کنند:
 
 ```rust
 use laravel::model::{create, update};
@@ -65,12 +65,12 @@ async fn register() -> laravel::Result<()> {
     let birthday = JalaliDate::parse("۱۳۷۰/۰۵/۱۲")?;
     let mut user = create!(User {
         name: "Sara",
-        birthday: birthday, // stores 1991-08-03
+        birthday: birthday, // در دیتابیس 1991-08-03 ذخیره می‌شود
         paid_at: JalaliDateTime::now(),
     })
     .await?;
 
-    update!(user { birthday: birthday.add_years(1) }).await?; // stores 1992-08-03
+    update!(user { birthday: birthday.add_years(1) }).await?; // در دیتابیس 1992-08-03 ذخیره می‌شود
 
     Ok(())
 }
@@ -83,71 +83,71 @@ func Register(ctx context.Context) error {
 		return err
 	}
 	user := User{Name: "Sara", Birthday: &birthday, PaidAt: jalali.Now(ctx)}
-	if err := model.Create(ctx, &user); err != nil { // stores 1991-08-03
+	if err := model.Create(ctx, &user); err != nil { // در دیتابیس 1991-08-03 ذخیره می‌شود
 		return err
 	}
 
 	birthday = birthday.AddYears(1)
-	return model.Save(ctx, &user) // stores 1992-08-03
+	return model.Save(ctx, &user) // در دیتابیس 1992-08-03 ذخیره می‌شود
 }
 ```
 
 ```php
 $user = User::create([
     'name' => 'Sara',
-    'birthday' => '۱۳۷۰/۰۵/۱۲', // stores 1991-08-03
-    'paid_at' => jalali(),      // now
+    'birthday' => '۱۳۷۰/۰۵/۱۲', // در دیتابیس 1991-08-03 ذخیره می‌شود
+    'paid_at' => jalali(),      // اکنون
 ]);
 
 $user->birthday->format('j F Y'); // 12 مرداد 1370
 $user->birthday->age();
 
-$user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-03
+$user->update(['birthday' => $user->birthday->addYears(1)]); // در دیتابیس 1992-08-03 ذخیره می‌شود
 ```
 
-In Go:
+در Go:
 
-نوع `CreatedAt` و `UpdatedAt` را `time.Time` نگه دارید. لاراول گو فقط همین نوع را خودش پر می‌کند.
+نوع `CreatedAt` و `UpdatedAt` را `time.Time` نگه دارید، چون لاراول گو فقط همین نوع را خودش پر می‌کند.
 
-اتصال پایگاه داده را در UTC نگه دارید، همان‌طور که لاراول تنظیم می‌کند. در PostgreSQL، گذاشتن `timezone` در `DATABASE_URL` لحظهٔ اشتباهی در ستون `timestamptz` ذخیره می‌کند.
+اتصال دیتابیس را در UTC نگه دارید، همان‌طور که لاراول تنظیم می‌کند. در PostgreSQL، گذاشتن `timezone` در `DATABASE_URL` لحظه‌ی اشتباهی در ستون `timestamptz` ذخیره می‌کند.
 
-In PHP:
+در PHP:
 
 ستون را با یک تاریخ مقایسه کنید، نه با متن شمسی: `where('birthday', '>', JalaliDate::parse($text))`. لاراول مقدارهایی را که ذخیره می‌کنید cast می‌کند، ولی مقدارهای `where`، `firstOrCreate`، `upsert` و قانون `unique` را نه، و متن شمسی آنجا یک سال میلادی خوانده می‌شود. به همین دلیل `(string) $date` هم میلادی است. برای متنی که مردم می‌خوانند از `format()` یا `toJalali()` استفاده کنید.
 
-## تاریخ‌هایی که نوع خود لاراول را دارند
+## تبدیل فیلدهایی با نوع دیگر
 
-مقدار را همان‌جا که نمایش می‌دهید تبدیل کنید:
+اگر فیلد نوع تاریخ خود لاراول را دارد، مقدار آن را هنگام نمایش تبدیل کنید:
 
 ```rust
 use laravel_jalali::ToJalali;
 
-let paid = order.created_at.to_jalali();  // from Timestamp
-let day = order.shipped_on.to_jalali();   // from civil::Date
+let paid = order.created_at.to_jalali();  // از Timestamp
+let day = order.shipped_on.to_jalali();   // از civil::Date
 
-paid.timestamp(); // back to Timestamp
-day.gregorian();  // back to civil::Date
+paid.timestamp(); // تبدیل به Timestamp
+day.gregorian();  // تبدیل به civil::Date
 ```
 
 ```go
-paid := jalali.From(order.CreatedAt)       // from time.Time
-day := jalali.FromDate(order.ShippedOn)    // from date.Date
+paid := jalali.From(order.CreatedAt)       // از time.Time
+day := jalali.FromDate(order.ShippedOn)    // از date.Date
 
-paid.Time()     // back to time.Time
-day.Gregorian() // back to date.Date
+paid.Time()     // تبدیل به time.Time
+day.Gregorian() // تبدیل به date.Date
 ```
 
 ```php
-$paid = jalali($order->created_at); // from Carbon
+$paid = jalali($order->created_at); // از Carbon
 
 $paid->format('Y/m/d H:i');
-$paid->toCarbon();                  // back to Carbon
+$paid->toCarbon();                  // تبدیل به Carbon
 $paid->date->toGregorian();         // 2026-12-26
 ```
 
 ## JSON
 
-فیلد شمسی به شکل `"1405-10-05"` یا `"1405-10-05 14:30:00"` نوشته می‌شود و هر شکلی را که پکیج می‌شناسد می‌خواند. برای فیلدهایی که نوع خود لاراول را دارند:
+فیلد شمسی در JSON به شکل `"1405-10-05"` یا `"1405-10-05 14:30:00"` است. پکیج همه‌ی شکل‌هایی را که [خواندن از متن](../dates/#parse) می‌پذیرد می‌خواند. برای گرفتن تاریخ شمسی از فیلدهایی که نوع خود لاراول را دارند، کل مقدار را تبدیل کنید:
 
 ```rust
 use laravel::time::Timestamp;
@@ -160,7 +160,7 @@ struct OrderResource {
 ```
 
 ```go
-// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.
+// همه‌ی مقدارهای time.Time و date.Date، در هر عمقی، شمسی می‌شوند.
 return web.JSON(jalali.JSON(orders))
 ```
 
@@ -170,7 +170,7 @@ use Negahi\Jalali\SerializesJalaliDates;
 
 class Invoice extends Model
 {
-    // created_at and every date cast are Jalali in JSON.
+    // در JSON، مقدار created_at و همه‌ی castهای تاریخ شمسی است.
     use SerializesJalaliDates;
 }
 ```

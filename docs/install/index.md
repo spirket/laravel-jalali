@@ -1,8 +1,10 @@
 # Install Laravel Jalali in PHP, Go, or Rust
 
-Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.
+Add the package to an application in Laravel for PHP, Laravel Go, or Laravel Rust, and choose its time zone and language.
 
-## Get the package
+## Installing the package
+
+Install the package in your application:
 
 ```sh
 cargo add laravel-jalali
@@ -16,9 +18,9 @@ go get github.com/spirket/laravel-jalali
 composer require spirket/laravel-jalali
 ```
 
-## Register it
+## Registering the package
 
-An application lists its packages in one file: `bootstrap/app.go` in Laravel Go, and `src/app.rs` in Laravel Rust. Add the package there. Laravel for PHP finds it by itself:
+In Go and Rust, add the package to the list of your application, in `bootstrap/app.go` or `src/app.rs`. In PHP, Laravel discovers the package, and nothing else is needed:
 
 ```rust
 // src/app.rs
@@ -53,11 +55,11 @@ func Options() laravel.Options {
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
-## Settings
+## Configuration
 
-These environment variables change its settings. None of them is required.
+The package works without any configuration. To change a default, set its variable in `.env`:
 
-| Variable | Default | Sets |
+| Variable | Default | Description |
 | --- | --- | --- |
 | `JALALI_TIMEZONE` | `Asia/Tehran` | The time zone that dates are shown and read in |
 | `JALALI_LOCALE` | `fa` | The language of month names and phrases |
@@ -67,11 +69,11 @@ These environment variables change its settings. None of them is required.
 
 In PHP:
 
-In PHP, the time zone is the one of your application unless you set it, or `Asia/Tehran` when that is UTC. The settings are also in `config/jalali.php`, which `php artisan vendor:publish --tag=jalali-config` makes. The package reads them once, when a date first needs them.
+In PHP, the default time zone is the time zone of your application, or `Asia/Tehran` if that is UTC. To publish the configuration file `config/jalali.php`, run `php artisan vendor:publish --tag=jalali-config`. The package reads the settings once, when a date first needs them.
 
 ## The weekend
 
-The weekend is Thursday and Friday. Set other days in the same file that lists the package, or in `config/jalali.php` in PHP:
+The default weekend is Thursday and Friday. To change it, set the days where you register the package, or in `config/jalali.php` in PHP:
 
 ```rust
 // src/app.rs
@@ -110,9 +112,9 @@ return [
 ];
 ```
 
-## Settings from a panel
+## Settings from your database
 
-When an admin changes the settings in a panel, give the package a function that returns them. It is optional, and the settings above are the fallback:
+To let an admin change the settings in a panel, give the package a function that returns them. The settings above are then the fallback:
 
 ```rust
 use std::sync::RwLock;
@@ -150,10 +152,12 @@ use Negahi\Jalali\Jalali;
 Jalali::settingsUsing(fn () => Setting::firstWhere('name', 'jalali')?->value);
 ```
 
-The package asks the function again and again, so a change applies without a restart of the server, Octane, or a queue worker:
+A change applies without a restart of the server, Octane, or a queue worker:
 
-- **PHP:** once in each request and each queue job, when a date first needs the settings. The function can read the database, which costs one query. A change applies to the next request or job. A command of yours that never ends calls `app()->forgetScopedInstances()` in its loop.
-- **Go and Rust:** for each operation, such as formatting a date, so a change applies at once. The function reads what the application keeps in memory, as above, and can't use the package's dates itself.
+- **PHP:** the package calls the function once in each request and each queue job, when a date first needs the settings. The function may read the database, which costs one query. A change applies to the next request or job. In a command that never ends, call `app()->forgetScopedInstances()` in the loop.
+- **Go and Rust:** the package calls the function for each operation, such as formatting a date, so a change applies at once. The function must read the settings from memory, as in the example, and must not use the package's dates.
 
-A setting that is missing, `null`, or an empty text comes from the fallback. An empty list is used as it is, such as a weekend without days. When a setting can't be used, such as an unknown time zone, the error goes to the log and the whole answer is replaced by the fallback. Holidays that you [set in code](../holidays/#change) win over the ones from this function.
+- A setting that is missing, `null`, or an empty string comes from the fallback. An empty list is a value, such as a weekend without days.
+- If a setting is invalid, such as an unknown time zone, the error goes to the log and the package uses the fallback for all the settings.
+- Holidays that you [set in code](../holidays/#change) take priority over the holidays from this function.
 

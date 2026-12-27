@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jalali date fields in Laravel models | Laravel Jalali</title>
-  <meta name="description" content="Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.">
+  <meta name="description" content="Use Jalali dates in your models, and keep Gregorian dates in the database.">
   <meta name="author" content="Morteza Negahi">
   <link rel="canonical" href="https://spirket.github.io/laravel-jalali/models/">
   <link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/models/">
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
   <meta property="og:title" content="Jalali date fields in Laravel models | Laravel Jalali">
-  <meta property="og:description" content="Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.">
+  <meta property="og:description" content="Use Jalali dates in your models, and keep Gregorian dates in the database.">
   <meta property="og:url" content="https://spirket.github.io/laravel-jalali/models/">
   <meta property="og:image" content="https://spirket.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
@@ -24,13 +24,13 @@
   <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://spirket.github.io/laravel-jalali/models/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Jalali date fields in Laravel models","description":"Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/models/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Jalali date fields in Laravel models","item":"https://spirket.github.io/laravel-jalali/models/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Jalali date fields in Laravel models","description":"Use Jalali dates in your models, and keep Gregorian dates in the database.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/models/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Jalali date fields in Laravel models","item":"https://spirket.github.io/laravel-jalali/models/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=43b21885">
+  <link rel="stylesheet" href="../style.css?v=e6fc0940">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../site.js?v=43b21885" defer></script>
+  <script src="../site.js?v=e6fc0940" defer></script>
 </head>
 <body class="docs" data-home="../">
   <a class="skip" href="#content">Skip to the content</a>
@@ -44,7 +44,7 @@
         <spirket-packages lang="en" current="laravel-jalali"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages>
       </nav>
       <div class="tools">
-        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
         <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/models/" lang="fa" hreflang="fa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>فارسی</a>
@@ -56,21 +56,21 @@
     <aside id="menu">
       <p class="ways"><a class="all" href="https://spirket.github.io/packages/"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>All packages</a><a class="other" href="../fa/models/" lang="fa" hreflang="fa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>فارسی</a></p>
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Installation</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/" aria-current="page">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
-        <strong>Reference</strong><ul><li><a href="../methods/">Every method</a></li><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../migrate/">Move from morilog/jalali or Verta</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
+        <strong>Reference</strong><ul><li><a href="../methods/">Every method</a></li><li><a href="../testing/">Testing</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../upgrade/">Upgrading</a></li><li><a href="../migrate/">Migrating from morilog/jalali or Verta</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
       <p class="crumb"><a href="../" dir="ltr">laravel-jalali</a><i aria-hidden="true">/</i><span>In your application</span></p>
       <h1>Jalali date fields in Laravel models</h1>
-      <p class="lead">Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.</p>
-      <details class="jump"><summary>On this page</summary><ul><li><a href="#fields">Fields</a></li><li><a href="#save">Save and change</a></li><li><a href="#convert">Dates that keep Laravel&#39;s type</a></li><li><a href="#json">JSON</a></li></ul></details>
+      <p class="lead">Use Jalali dates in your models, and keep Gregorian dates in the database.</p>
+      <details class="jump"><summary>On this page</summary><ul><li><a href="#fields">Defining fields</a></li><li><a href="#save">Saving and changing dates</a></li><li><a href="#convert">Converting fields of other types</a></li><li><a href="#json">JSON</a></li></ul></details>
       <div class="text">
-<h2 id="fields"><a href="#fields">Fields</a></h2>
-<p>There is no accessor or mutator to write. The field&#39;s type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.</p>
-<figure class="code" dir="ltr"><pre class="rust" tabindex="0" data-file="src/models/user.rs"><code><span class="hljs-keyword">use</span> laravel::model::model;
+<h2 id="fields"><a href="#fields">Defining fields</a></h2>
+<p>Give a field a Jalali type. The type converts the column to a Jalali date when the model is read, and back to a Gregorian date when it is saved, so you don&#39;t need an accessor or a mutator:</p>
+<figure class="code" dir="ltr"><div class="head" role="group" aria-label="Code in"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div><pre class="rust" tabindex="0" data-file="src/models/user.rs"><code><span class="hljs-keyword">use</span> laravel::model::model;
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
 
 <span class="hljs-meta">#[model]</span>
@@ -103,9 +103,9 @@
         <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDateTime</span>::<span class="hljs-variable language_">class</span>, <span class="hljs-comment">// TIMESTAMP</span>
     ];
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<h2 id="save"><a href="#save">Save and change</a></h2>
-<p>The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the database&#39;s own date functions keep working.</p>
-<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::{create, update};
+<h2 id="save"><a href="#save">Saving and changing dates</a></h2>
+<p>Set the field to a Jalali date and save the model. The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the date functions of the database keep working:</p>
+<figure class="code" dir="ltr"><div class="head" role="group" aria-label="Code in"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::{create, update};
 <span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
 
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">register</span>() <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
@@ -144,7 +144,7 @@
 <span class="hljs-variable">$user</span>-&gt;<span class="hljs-title function_ invoke__">update</span>([<span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">addYears</span>(<span class="hljs-number">1</span>)]); <span class="hljs-comment">// stores 1992-08-03</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <div class="note go">
 
-<p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>. Laravel Go fills in only that type.</p>
+<p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>, because Laravel Go fills in only that type.</p>
 <p>Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a <code dir="ltr">timezone</code> in <code dir="ltr">DATABASE_URL</code> stores the wrong moment in a <code dir="ltr">timestamptz</code> column.</p>
 </div>
 
@@ -153,9 +153,9 @@
 <p>Compare a column with a date, not with Jalali text: <code dir="ltr">where(&#39;birthday&#39;, &#39;&gt;&#39;, JalaliDate::parse($text))</code>. Laravel casts the values that you save, but not those of <code dir="ltr">where</code>, <code dir="ltr">firstOrCreate</code>, <code dir="ltr">upsert</code>, or the <code dir="ltr">unique</code> rule, and Jalali text there would be read as a Gregorian year. As a string, <code dir="ltr">(string) $date</code> is Gregorian for the same reason. For text that people read, use <code dir="ltr">format()</code> or <code dir="ltr">toJalali()</code>.</p>
 </div>
 
-<h2 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h2>
-<p>Convert a value where you show it:</p>
-<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::ToJalali;
+<h2 id="convert"><a href="#convert">Converting fields of other types</a></h2>
+<p>If a field keeps Laravel&#39;s own date type, convert the value where you show it:</p>
+<figure class="code" dir="ltr"><div class="head" role="group" aria-label="Code in"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::ToJalali;
 
 <span class="hljs-keyword">let</span> <span class="hljs-variable">paid</span> = order.created_at.<span class="hljs-title function_ invoke__">to_jalali</span>();  <span class="hljs-comment">// from Timestamp</span>
 <span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
@@ -171,8 +171,8 @@ day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></p
 <span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">toCarbon</span>();                  <span class="hljs-comment">// back to Carbon</span>
 <span class="hljs-variable">$paid</span>-&gt;date-&gt;<span class="hljs-title function_ invoke__">toGregorian</span>();         <span class="hljs-comment">// 2026-12-26</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="json"><a href="#json">JSON</a></h2>
-<p>A Jalali field is written as <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>, and read back from any form that parsing accepts. For fields with Laravel&#39;s own types:</p>
-<figure class="code" dir="ltr"><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
+<p>In JSON, a Jalali field is <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>. The package reads every form that <a href="../dates/#parse">parsing</a> accepts. To get Jalali dates from fields that keep Laravel&#39;s own types, convert the whole value:</p>
+<figure class="code" dir="ltr"><div class="head" role="group" aria-label="Code in"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
 
 <span class="hljs-meta">#[derive(serde::Serialize)]</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
@@ -189,12 +189,13 @@ day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></p
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../install/"><span>Previous</span><strong>Install</strong></a><a class="next" href="../validation/"><span>Next</span><strong>Validation</strong></a></nav>
+      <p class="help"><a href="https://github.com/spirket/laravel-jalali/edit/main/tools/docs/en.md">Edit this page</a><a href="https://github.com/spirket/laravel-jalali/issues/new?title=Docs%3A%20models">Report a problem</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CHANGELOG.md">Changelog</a></p>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../install/"><span>Previous</span><strong>Installation</strong></a><a class="next" href="../validation/"><span>Next</span><strong>Validation</strong></a></nav>
       <footer><a class="family" href="https://spirket.github.io/">A Spirket package</a><span>Made by <a href="https://github.com/m-negahi" rel="author">Morteza Negahi</a></span><a href="https://spirket.github.io/packages/">All packages</a><a href="https://github.com/spirket/laravel-jalali">GitHub</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/spirket/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
     </main>
     <div class="side">
       <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
-      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#fields">Fields</a></li><li><a href="#save">Save and change</a></li><li><a href="#convert">Dates that keep Laravel&#39;s type</a></li><li><a href="#json">JSON</a></li></ul></nav>
+      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#fields">Defining fields</a></li><li><a href="#save">Saving and changing dates</a></li><li><a href="#convert">Converting fields of other types</a></li><li><a href="#json">JSON</a></li></ul></nav>
     </div>
   </div>
   <p class="unseen" role="status" data-copied="Copied"></p>

@@ -8,7 +8,7 @@
 cargo add laravel-jalali
 ```
 
-به Rust 1.99 یا جدیدتر و Laravel Rust 0.5 تا 0.7 نیاز دارد. آن را در `src/app.rs` به برنامه معرفی کنید تا آمادهٔ کار شود:
+این پکیج به Rust 1.99 یا جدیدتر و Laravel Rust 0.5 تا 0.7 نیاز دارد. آن را در `src/app.rs` ثبت کنید:
 
 ```rust
 // src/app.rs
@@ -23,9 +23,9 @@ pub fn configure() -> ApplicationBuilder {
 }
 ```
 
-## تاریخ شمسی در مدل
+## افزودن تاریخ شمسی به مدل
 
-`JalaliDate` و `JalaliDateTime` نوع فیلدهای مدل هستند. ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. [بیشتر دربارهٔ مدل‌ها](../models/)
+`JalaliDate` و `JalaliDateTime` نوع فیلدهای مدل هستند. دیتابیس همان ستون‌های میلادی معمولی را نگه می‌دارد. [اطلاعات بیشتر درباره‌ی مدل‌ها](../models/)
 
 ```rust
 // src/models/user.rs
@@ -36,16 +36,16 @@ use laravel_jalali::{JalaliDate, JalaliDateTime};
 pub struct User {
     pub id: i64,
     pub name: String,
-    pub birthday: Option<JalaliDate>, // DATE, may be NULL
-    pub paid_at: JalaliDateTime,      // TIMESTAMP
-    pub created_at: JalaliDateTime,   // Laravel still fills these in
+    pub birthday: Option<JalaliDate>, // ستون DATE که می‌تواند NULL باشد
+    pub paid_at: JalaliDateTime,      // ستون TIMESTAMP
+    pub created_at: JalaliDateTime,   // لاراول همچنان این‌ها را پر می‌کند
     pub updated_at: JalaliDateTime,
 }
 ```
 
-## بررسی تاریخ در فرم
+## اعتبارسنجی تاریخ
 
-[همهٔ قانون‌ها](../validation/#rules) رقم‌های فارسی و لاتین را می‌خوانند.
+قانون‌های اعتبارسنجی رقم‌های فارسی و لاتین را می‌خوانند. [همه‌ی قانون‌ها](../validation/#rules) را ببینید.
 
 ```rust
 use laravel_jalali::{JalaliDate, jrule};
@@ -78,7 +78,7 @@ pub struct StoreBooking {
 
 ## کوئری یک ماه شمسی
 
-ماه به یک بازهٔ میلادی تبدیل می‌شود، پس ایندکس ستون استفاده می‌شود. [بیشتر دربارهٔ کوئری‌ها](../queries/)
+ماه شمسی در کوئری به یک بازه‌ی میلادی تبدیل می‌شود، بنابراین دیتابیس می‌تواند از ایندکس ستون استفاده کند. [اطلاعات بیشتر درباره‌ی کوئری‌ها](../queries/)
 
 ```rust
 use laravel_jalali::Period;
@@ -90,7 +90,7 @@ let orders = Order::query()
     .get()
     .await?;
 
-// A DATE column works the same way
+// ستون DATE هم به همین شکل است
 let shipped = Order::query()
     .filter(mehr.within(Order::shipped_on))
     .get()
@@ -99,14 +99,18 @@ let shipped = Order::query()
 
 ## تبدیل و قالب‌بندی
 
+یک مقدار Rust را به تاریخ شمسی تبدیل کنید:
+
 ```rust
 use laravel_jalali::{ToJalali, to_jalali};
 
 let (year, month, day) = to_jalali(2026, 12, 26)?;       // 1405, 10, 5
 
-let moment = Timestamp::now().to_jalali();  // the Jalali date of any Timestamp
-moment.format("Y/m/d");                     // or its text
+let moment = Timestamp::now().to_jalali();  // تاریخ شمسی هر Timestamp
+moment.format("Y/m/d");                     // یا متن آن
 ```
+
+سپس تاریخ را برای نمایش قالب‌بندی کنید:
 
 ```rust
 use laravel_jalali::{Locale, number_to_words, to_persian_digits};
@@ -120,7 +124,7 @@ to_persian_digits(&moment.format("Y/m/d"));   // => ۱۴۰۵/۱۰/۰۵
 number_to_words(1_250_000, &Locale::PERSIAN); // => یک میلیون و دویست و پنجاه هزار
 ```
 
-تاریخ‌ها، تبدیل و قالب‌بندی در یک برنامهٔ Rust بدون لاراول هم کار می‌کنند. آنجا پکیج را با یک قابلیت پایگاه داده اضافه کنید که لاراول برای کامپایل لازم دارد: `cargo add laravel-jalali --features database-sqlite`. [بیشتر دربارهٔ تبدیل تاریخ](../convert/)
+تاریخ‌ها، تبدیل و قالب‌بندی در یک برنامه‌ی Rust بدون لاراول هم کار می‌کنند. در این حالت پکیج را با یک feature دیتابیس اضافه کنید که لاراول برای کامپایل لازم دارد: `cargo add laravel-jalali --features database-sqlite`. [اطلاعات بیشتر درباره‌ی تبدیل تاریخ](../convert/)
 
 با Go کار می‌کنید؟ [تاریخ شمسی در لاراول گو](../go/) را ببینید.
 

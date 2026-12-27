@@ -2,6 +2,8 @@
 
 Fix the time in a test, and check the dates that your application shows.
 
+The package follows the clock of your application, so Laravel's own time helpers also change the Jalali date:
+
 ```rust
 // tests/new_year.rs
 use laravel::Application;

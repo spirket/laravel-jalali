@@ -1,6 +1,6 @@
 # Common questions about Jalali dates in Laravel
 
-Short answers about names, databases, time zones, and Laravel for PHP.
+Short answers about the calendar, databases, time zones, and Laravel for PHP.
 
 ## Is Jalali the same as Shamsi?
 
@@ -10,13 +10,13 @@ Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names 
 
 Yes, with Laravel 10 to 13 on PHP 8.1 or newer: see [Jalali dates in Laravel for PHP](../php/). The three packages give the same answers, so an application can move from one language to another and keep its layouts and its database.
 
-## I already use morilog/jalali or Verta
+## Can I use it with morilog/jalali or Verta?
 
-Both can stay installed while you [move one model at a time](../migrate/). The columns don't change.
+Yes. Both can stay installed while you [migrate one model at a time](../migrate/). The columns don't change.
 
 ## What does the database store?
 
-An ordinary Gregorian `DATE` or `TIMESTAMP`. An application that already has such columns needs no migration: change the field's type in the model.
+An ordinary Gregorian `DATE` or `TIMESTAMP`. If your application already has such columns, you don't need a migration. Change only the type of the field in the model.
 
 ## Which databases are supported?
 
@@ -32,4 +32,4 @@ A moment has a different date in another time zone: 22:00 UTC is already the nex
 
 ## Does it know Iran's public holidays?
 
-Yes, those of 1403 to 1406, and you can [add or remove a day](../holidays/#change) without a new version of the package.
+Yes, the holidays of 1403 to 1406. You can also [add or remove a day](../holidays/#change) without a new version of the package.

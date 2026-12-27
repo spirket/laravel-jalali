@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Move from morilog/jalali or Verta to Laravel Jalali | Laravel Jalali</title>
-  <meta name="description" content="Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its new one.">
+  <title>Migrate from morilog/jalali or Verta to Laravel Jalali | Laravel Jalali</title>
+  <meta name="description" content="Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its replacement.">
   <meta name="author" content="Morteza Negahi">
   <link rel="canonical" href="https://spirket.github.io/laravel-jalali/migrate/">
   <link rel="alternate" hreflang="en" href="https://spirket.github.io/laravel-jalali/migrate/">
@@ -15,8 +15,8 @@
   <meta property="og:site_name" content="laravel-jalali">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
-  <meta property="og:title" content="Move from morilog/jalali or Verta to Laravel Jalali | Laravel Jalali">
-  <meta property="og:description" content="Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its new one.">
+  <meta property="og:title" content="Migrate from morilog/jalali or Verta to Laravel Jalali | Laravel Jalali">
+  <meta property="og:description" content="Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its replacement.">
   <meta property="og:url" content="https://spirket.github.io/laravel-jalali/migrate/">
   <meta property="og:image" content="https://spirket.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
@@ -24,13 +24,13 @@
   <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://spirket.github.io/laravel-jalali/migrate/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Move from morilog/jalali or Verta to Laravel Jalali","description":"Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its new one.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/migrate/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Move from morilog/jalali or Verta to Laravel Jalali","item":"https://spirket.github.io/laravel-jalali/migrate/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Migrate from morilog/jalali or Verta to Laravel Jalali","description":"Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its replacement.","inLanguage":"en","url":"https://spirket.github.io/laravel-jalali/migrate/","image":"https://spirket.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://spirket.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://spirket.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://spirket.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Migrate from morilog/jalali or Verta to Laravel Jalali","item":"https://spirket.github.io/laravel-jalali/migrate/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=43b21885">
+  <link rel="stylesheet" href="../style.css?v=e6fc0940">
   <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['rust','go','php'].includes(code) ? code : "rust"; } catch {}</script>
-  <script src="../site.js?v=43b21885" defer></script>
+  <script src="../site.js?v=e6fc0940" defer></script>
 </head>
 <body class="docs" data-home="../">
   <a class="skip" href="#content">Skip to the content</a>
@@ -44,7 +44,7 @@
         <spirket-packages lang="en" current="laravel-jalali"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages>
       </nav>
       <div class="tools">
-        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
         <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="rust">Rust</button><button type="button" data-code="go">Go</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/migrate/" lang="fa" hreflang="fa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>فارسی</a>
@@ -56,35 +56,35 @@
     <aside id="menu">
       <p class="ways"><a class="all" href="https://spirket.github.io/packages/"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>All packages</a><a class="other" href="../fa/migrate/" lang="fa" hreflang="fa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>فارسی</a></p>
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../rust/">Laravel Rust</a></li><li><a href="../go/">Laravel Go</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Installation</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
-        <strong>Reference</strong><ul><li><a href="../methods/">Every method</a></li><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../migrate/" aria-current="page">Move from morilog/jalali or Verta</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
+        <strong>Reference</strong><ul><li><a href="../methods/">Every method</a></li><li><a href="../testing/">Testing</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../upgrade/">Upgrading</a></li><li><a href="../migrate/" aria-current="page">Migrating from morilog/jalali or Verta</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
       <p class="crumb"><a href="../" dir="ltr">laravel-jalali</a><i aria-hidden="true">/</i><span>Reference</span></p>
-      <h1>Move from morilog/jalali or Verta to Laravel Jalali</h1>
-      <p class="lead">Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its new one.</p>
-      <details class="jump"><summary>On this page</summary><ul><li><a href="#start">Before you start</a></li><li><a href="#steps">Move one model at a time</a></li><li><a href="#morilog">From morilog/jalali</a></li><li><a href="#verta">From Verta</a></li><li><a href="#rules">Verta&#39;s validation rules</a></li><li><a href="#differences">What answers differently</a></li></ul></details>
+      <h1>Migrate from morilog/jalali or Verta to Laravel Jalali</h1>
+      <p class="lead">Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its replacement.</p>
+      <details class="jump"><summary>On this page</summary><ul><li><a href="#start">Before you start</a></li><li><a href="#steps">Migrating one model at a time</a></li><li><a href="#morilog">Replacing morilog/jalali calls</a></li><li><a href="#verta">Replacing Verta calls</a></li><li><a href="#rules">Replacing Verta rules</a></li><li><a href="#differences">Different results</a></li></ul></details>
       <div class="text">
 <h2 id="start"><a href="#start">Before you start</a></h2>
-<p>Your columns stay as they are, because all three packages keep Gregorian dates in the database. The old package can stay installed while you move, so there is no need to change everything at once. Use version 0.1.2 or newer: before it, the <code dir="ltr">jdate()</code> function of this package could take the place of morilog&#39;s.</p>
+<p>Your columns don&#39;t change, because all three packages keep Gregorian dates in the database. The old package can stay installed while you migrate, so you don&#39;t need to change everything at once. Use version 0.1.2 or newer. In older versions, the <code dir="ltr">jdate()</code> function of this package could replace the one of morilog.</p>
 <figure class="code" dir="ltr"><pre class="php" tabindex="0"><code dir="ltr">composer require spirket/laravel-jalali</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<h2 id="steps"><a href="#steps">Move one model at a time</a></h2>
+<h2 id="steps"><a href="#steps">Migrating one model at a time</a></h2>
 <ol>
-<li>Choose a model, and <a href="../models/">name its Jalali types</a> in its casts.</li>
-<li>Its attribute isn&#39;t a Carbon any more. Call <code dir="ltr">toCarbon()</code> before Carbon&#39;s own methods, such as <code dir="ltr">diffForHumans()</code>. <code dir="ltr">verta($order-&gt;paid_at)</code> and <code dir="ltr">Jalalian::forge($order-&gt;paid_at)</code> still give the same date, so the views can wait. Replace <code dir="ltr">Jalalian::fromCarbon()</code> with <code dir="ltr">Jalalian::forge()</code>.</li>
-<li>Change <a href="#rules">the validation rules</a> of the model&#39;s forms.</li>
+<li>Choose a model, and add <a href="../models/">the Jalali types</a> to its casts.</li>
+<li>The attribute is no longer a Carbon. Call <code dir="ltr">toCarbon()</code> before Carbon&#39;s own methods, such as <code dir="ltr">diffForHumans()</code>. <code dir="ltr">verta($order-&gt;paid_at)</code> and <code dir="ltr">Jalalian::forge($order-&gt;paid_at)</code> still give the same date, so you can change the views later. Replace <code dir="ltr">Jalalian::fromCarbon()</code> with <code dir="ltr">Jalalian::forge()</code>.</li>
+<li>Replace <a href="#rules">the validation rules</a> in the forms of the model.</li>
 <li>After the last model, remove the old package with Composer.</li>
 </ol>
-<p>While both are installed, <code dir="ltr">jdate()</code> is morilog&#39;s and <code dir="ltr">jalali()</code> is Verta&#39;s. These are always this package&#39;s:</p>
+<p>While both packages are installed, <code dir="ltr">jdate()</code> belongs to morilog and <code dir="ltr">jalali()</code> belongs to Verta. These always belong to this package:</p>
 <figure class="code" dir="ltr"><pre class="php" tabindex="0"><code>@<span class="hljs-title function_ invoke__">jdate</span>(<span class="hljs-variable">$order</span>-&gt;created_at, <span class="hljs-string">&#x27;Y/m/d&#x27;</span>)     &lt;!-- <span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">05</span> --&gt;
 @<span class="hljs-title function_ invoke__">jago</span>(<span class="hljs-variable">$order</span>-&gt;created_at)               &lt;!-- <span class="hljs-number">3</span> دقیقه قبل --&gt;
 
 {{ <span class="hljs-title class_">Negahi\Jalali\Jalali</span>::<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-variable">$order</span>-&gt;created_at, <span class="hljs-string">&#x27;j F Y&#x27;</span>) }}     &lt;!-- <span class="hljs-number">5</span> دی <span class="hljs-number">1405</span> --&gt;</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<h2 id="morilog"><a href="#morilog">From morilog/jalali</a></h2>
-<p><code dir="ltr">$c</code> is a Carbon. A call without a class belongs to the object in the first row.</p>
+<h2 id="morilog"><a href="#morilog">Replacing morilog/jalali calls</a></h2>
+<p>In this table, <code dir="ltr">$c</code> is a Carbon. A call without a class is a method of the object in the first row.</p>
 <div class="table pairs" tabindex="0"><table>
 <thead>
 <tr>
@@ -161,7 +161,8 @@
 <td><code dir="ltr">Jalali::toLatinDigits($text)</code></td>
 </tr>
 </tbody></table></div>
-<h2 id="verta"><a href="#verta">From Verta</a></h2>
+<h2 id="verta"><a href="#verta">Replacing Verta calls</a></h2>
+<p>This table has the calls of Verta 8 and 9, with the same names for the values:</p>
 <div class="table pairs" tabindex="0"><table>
 <thead>
 <tr>
@@ -238,7 +239,8 @@
 <td><code dir="ltr">Jalali::toPersianDigits($text)</code>, <code dir="ltr">Jalali::toLatinDigits($text)</code></td>
 </tr>
 </tbody></table></div>
-<h2 id="rules"><a href="#rules">Verta&#39;s validation rules</a></h2>
+<h2 id="rules"><a href="#rules">Replacing Verta rules</a></h2>
+<p>Replace the names of the rules where they are written as text:</p>
 <div class="table pairs" tabindex="0"><table>
 <thead>
 <tr>
@@ -267,12 +269,13 @@
 <td><code dir="ltr">jalali_before</code>, <code dir="ltr">jalali_before_or_equal</code></td>
 </tr>
 </tbody></table></div>
-<p>The comparing rules also accept a time and the name of another field. Put <code dir="ltr">jalali_date</code> beside them to accept only a date.</p>
-<h2 id="differences"><a href="#differences">What answers differently</a></h2>
+<p>The rules that compare also accept a time and the name of another field. To accept only a date, add <code dir="ltr">jalali_date</code>.</p>
+<h2 id="differences"><a href="#differences">Different results</a></h2>
+<p>These calls exist in both packages, but have another result here:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th></th>
+<th>Case</th>
 <th>Before</th>
 <th>Now</th>
 </tr>
@@ -293,7 +296,7 @@
 <td>Gregorian text for the database. <code dir="ltr">{{ $date }}</code> and <code dir="ltr">toJalali()</code> are Jalali</td>
 </tr>
 <tr>
-<td>30 Esfand 1403 and a year</td>
+<td>One year after 30 Esfand 1403</td>
 <td>Verta: 1 Farvardin 1405</td>
 <td>29 Esfand 1404</td>
 </tr>
@@ -320,12 +323,13 @@
 </tbody></table></div>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../reliability/"><span>Previous</span><strong>Reliability</strong></a><a class="next" href="../ai/"><span>Next</span><strong>AI agents</strong></a></nav>
+      <p class="help"><a href="https://github.com/spirket/laravel-jalali/edit/main/tools/docs/en.md">Edit this page</a><a href="https://github.com/spirket/laravel-jalali/issues/new?title=Docs%3A%20migrate">Report a problem</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CHANGELOG.md">Changelog</a></p>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../upgrade/"><span>Previous</span><strong>Upgrading</strong></a><a class="next" href="../ai/"><span>Next</span><strong>AI agents</strong></a></nav>
       <footer><a class="family" href="https://spirket.github.io/">A Spirket package</a><span>Made by <a href="https://github.com/m-negahi" rel="author">Morteza Negahi</a></span><a href="https://spirket.github.io/packages/">All packages</a><a href="https://github.com/spirket/laravel-jalali">GitHub</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/spirket/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
     </main>
     <div class="side">
       <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
-      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#start">Before you start</a></li><li><a href="#steps">Move one model at a time</a></li><li><a href="#morilog">From morilog/jalali</a></li><li><a href="#verta">From Verta</a></li><li><a href="#rules">Verta&#39;s validation rules</a></li><li><a href="#differences">What answers differently</a></li></ul></nav>
+      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#start">Before you start</a></li><li><a href="#steps">Migrating one model at a time</a></li><li><a href="#morilog">Replacing morilog/jalali calls</a></li><li><a href="#verta">Replacing Verta calls</a></li><li><a href="#rules">Replacing Verta rules</a></li><li><a href="#differences">Different results</a></li></ul></nav>
     </div>
   </div>
   <p class="unseen" role="status" data-copied="Copied"></p>

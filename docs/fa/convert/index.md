@@ -4,20 +4,22 @@
 
 ## تبدیل میلادی به شمسی
 
+یک مقدار از نوع تاریخ زبان خود یا عددهای یک تاریخ میلادی را تبدیل کنید:
+
 ```rust
 use laravel_jalali::{ToJalali, to_jalali};
 
 let (year, month, day) = to_jalali(2026, 12, 26)?;       // 1405, 10, 5
 
-let moment = Timestamp::now().to_jalali();  // the Jalali date of any Timestamp
-moment.format("Y/m/d");                     // or its text
+let moment = Timestamp::now().to_jalali();  // تاریخ شمسی هر Timestamp
+moment.format("Y/m/d");                     // یا متن آن
 ```
 
 ```go
 year, month, day, err := jalali.ToJalali(2026, 12, 26)   // 1405, 10, 5
 
-jalali.DateOf(time.Now())                  // the Jalali date of any time.Time
-jalali.From(time.Now()).Format("Y/m/d")    // or its text
+jalali.DateOf(time.Now())                  // تاریخ شمسی هر time.Time
+jalali.From(time.Now()).Format("Y/m/d")    // یا متن آن
 ```
 
 ```php
@@ -25,11 +27,13 @@ use Negahi\Jalali\Jalali;
 
 [$year, $month, $day] = Jalali::toJalali(2026, 12, 26);  // 1405, 10, 5
 
-jalali(now())->date;              // the Jalali date of any Carbon
-jalali(now())->format('Y/m/d');   // or its text
+jalali(now())->date;              // تاریخ شمسی هر Carbon
+jalali(now())->format('Y/m/d');   // یا متن آن
 ```
 
 ## تبدیل شمسی به میلادی
+
+تاریخ شمسی را به نوع تاریخ زبان خود یا به عدد تبدیل کنید:
 
 ```rust
 use laravel_jalali::{JalaliDate, to_gregorian};
@@ -38,8 +42,8 @@ let (year, month, day) = to_gregorian(1405, 10, 5)?;     // 2026, 12, 26
 
 let date = JalaliDate::parse("۱۴۰۵/۱۰/۰۵")?;
 date.gregorian();                   // civil::Date
-date.start_of_day().timestamp();    // Timestamp, at midnight in Tehran
-date.format_gregorian("%Y-%m-%d");  // or its text
+date.start_of_day().timestamp();    // نوع Timestamp، نیمه‌شب به وقت تهران
+date.format_gregorian("%Y-%m-%d");  // یا متن آن
 ```
 
 ```go
@@ -47,8 +51,8 @@ year, month, day, err := jalali.ToGregorian(1405, 10, 5) // 2026, 12, 26
 
 date, err := jalali.ParseDate("۱۴۰۵/۱۰/۰۵")
 date.Gregorian()                    // date.Date
-date.StartOfDay().Time()            // time.Time, at midnight in Tehran
-date.FormatGregorian("2006-01-02")  // or its text
+date.StartOfDay().Time()            // نوع time.Time، نیمه‌شب به وقت تهران
+date.FormatGregorian("2006-01-02")  // یا متن آن
 ```
 
 ```php
@@ -59,13 +63,15 @@ use Negahi\Jalali\JalaliDate;
 
 $date = JalaliDate::parse('۱۴۰۵/۱۰/۰۵');
 $date->toGregorian();             // => 2026-12-26
-$date->startOfDay()->toCarbon();  // Carbon, at midnight in Tehran
+$date->startOfDay()->toCarbon();  // نوع Carbon، نیمه‌شب به وقت تهران
 $date->formatGregorian('d M Y');  // => 26 Dec 2026
 ```
 
 روزی که در تقویم نیست، مثل 1404/12/30، خطا می‌دهد.
 
 ## تبدیل اعداد فارسی و انگلیسی
+
+رقم‌های یک متن را بین لاتین، فارسی و عربی تبدیل کنید:
 
 ```rust
 use laravel_jalali::{to_latin_digits, to_persian_digits};
@@ -86,9 +92,11 @@ Jalali::toPersianDigits('1405/10/05'); // => ۱۴۰۵/۱۰/۰۵
 Jalali::toLatinDigits('۱۴۰۵/۱۰/۰۵');   // => 1405/10/05
 ```
 
-خواندن تاریخ هر سه نوع رقم را می‌شناسد، پس متن فرم پیش از آن تغییری لازم ندارد.
+پکیج هنگام خواندن تاریخ هر سه نوع رقم را می‌شناسد، بنابراین لازم نیست متن فرم را پیش از آن تبدیل کنید.
 
-## سال کبیسه و طول ماه
+## بررسی سال کبیسه و طول ماه
+
+بررسی کنید یک سال کبیسه است، یک تاریخ وجود دارد و یک ماه چند روز دارد:
 
 ```rust
 use laravel_jalali::{days_in_month, is_leap_year, is_valid_date};
@@ -112,5 +120,5 @@ Jalali::isValidDate(1404, 12, 30);   // => false
 Jalali::daysInMonth(1403, 12);       // => 30
 ```
 
-برای تبدیل دستی یک روز از [تقویم](../calendar/) استفاده کنید.
+برای تبدیل یک روز بدون کدنویسی، از [تقویم](../calendar/) استفاده کنید.
 

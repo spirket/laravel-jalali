@@ -8,7 +8,7 @@
 go get github.com/spirket/laravel-jalali
 ```
 
-به Go 1.27 یا جدیدتر و Laravel Go 0.5 نیاز دارد. آن را در `bootstrap/app.go` به برنامه معرفی کنید تا آمادهٔ کار شود:
+این پکیج به Go 1.27 یا جدیدتر و Laravel Go 0.5 نیاز دارد. آن را در `bootstrap/app.go` ثبت کنید:
 
 ```go
 // bootstrap/app.go
@@ -25,9 +25,9 @@ func Options() laravel.Options {
 }
 ```
 
-## تاریخ شمسی در مدل
+## افزودن تاریخ شمسی به مدل
 
-`jalali.Date` و `jalali.DateTime` نوع فیلدهای مدل هستند. ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. [بیشتر دربارهٔ مدل‌ها](../models/)
+`jalali.Date` و `jalali.DateTime` نوع فیلدهای مدل هستند. دیتابیس همان ستون‌های میلادی معمولی را نگه می‌دارد. [اطلاعات بیشتر درباره‌ی مدل‌ها](../models/)
 
 ```go
 // models/user.go
@@ -36,16 +36,16 @@ type User struct {
 
 	ID        int64           `json:"id"`
 	Name      string          `json:"name"`
-	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
-	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
+	Birthday  *jalali.Date    `json:"birthday"` // ستون DATE که می‌تواند NULL باشد
+	PaidAt    jalali.DateTime `json:"paid_at"`  // ستون TIMESTAMP
 	CreatedAt time.Time       `json:"-"`
 	UpdatedAt time.Time       `json:"-"`
 }
 ```
 
-## بررسی تاریخ در فرم
+## اعتبارسنجی تاریخ
 
-[همهٔ قانون‌ها](../validation/#rules) رقم‌های فارسی و لاتین را می‌خوانند.
+قانون‌های اعتبارسنجی رقم‌های فارسی و لاتین را می‌خوانند. [همه‌ی قانون‌ها](../validation/#rules) را ببینید.
 
 ```go
 type StoreBooking struct {
@@ -66,7 +66,7 @@ func (f *StoreBooking) Rules() validation.Rules {
 
 ## کوئری یک ماه شمسی
 
-ماه به یک بازهٔ میلادی تبدیل می‌شود، پس ایندکس ستون استفاده می‌شود. [بیشتر دربارهٔ کوئری‌ها](../queries/)
+ماه شمسی در کوئری به یک بازه‌ی میلادی تبدیل می‌شود، بنابراین دیتابیس می‌تواند از ایندکس ستون استفاده کند. [اطلاعات بیشتر درباره‌ی کوئری‌ها](../queries/)
 
 ```go
 mehr := jalali.MonthPeriod(1405, 7)
@@ -75,7 +75,7 @@ orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("created_at", mehr)).
 	Get(ctx)
 
-// A DATE column works the same way
+// ستون DATE هم به همین شکل است
 shipped, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("shipped_on", mehr)).
 	Get(ctx)
@@ -83,12 +83,16 @@ shipped, err := model.Query[Order]().
 
 ## تبدیل و قالب‌بندی
 
+یک مقدار Go را به تاریخ شمسی تبدیل کنید:
+
 ```go
 year, month, day, err := jalali.ToJalali(2026, 12, 26)   // 1405, 10, 5
 
-jalali.DateOf(time.Now())                  // the Jalali date of any time.Time
-jalali.From(time.Now()).Format("Y/m/d")    // or its text
+jalali.DateOf(time.Now())                  // تاریخ شمسی هر time.Time
+jalali.From(time.Now()).Format("Y/m/d")    // یا متن آن
 ```
+
+سپس تاریخ را برای نمایش قالب‌بندی کنید:
 
 ```go
 moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30
@@ -100,7 +104,7 @@ jalali.ToPersianDigits(moment.Format("Y/m/d")) // => ۱۴۰۵/۱۰/۰۵
 jalali.NumberToWords(1250000, jalali.Persian) // => یک میلیون و دویست و پنجاه هزار
 ```
 
-تاریخ‌ها، تبدیل و قالب‌بندی در یک برنامهٔ Go بدون لاراول هم کار می‌کنند. [بیشتر دربارهٔ تبدیل تاریخ](../convert/)
+تاریخ‌ها، تبدیل و قالب‌بندی در یک برنامه‌ی Go بدون لاراول هم کار می‌کنند. [اطلاعات بیشتر درباره‌ی تبدیل تاریخ](../convert/)
 
 با Rust کار می‌کنید؟ [تاریخ شمسی در لاراول راست](../rust/) را ببینید.
 

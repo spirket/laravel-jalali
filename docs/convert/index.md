@@ -1,8 +1,10 @@
 # Convert Gregorian to Jalali dates in PHP, Golang, and Rust
 
-Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.
+Convert a Gregorian date to a Jalali date, or a Jalali date to a Gregorian one, in one line of code.
 
-## Gregorian to Jalali
+## Converting Gregorian to Jalali
+
+Convert a date type of the language, or the numbers of a Gregorian date:
 
 ```rust
 use laravel_jalali::{ToJalali, to_jalali};
@@ -29,7 +31,9 @@ jalali(now())->date;              // the Jalali date of any Carbon
 jalali(now())->format('Y/m/d');   // or its text
 ```
 
-## Jalali to Gregorian
+## Converting Jalali to Gregorian
+
+Convert a Jalali date back to a date type of the language, or to numbers:
 
 ```rust
 use laravel_jalali::{JalaliDate, to_gregorian};
@@ -63,9 +67,11 @@ $date->startOfDay()->toCarbon();  // Carbon, at midnight in Tehran
 $date->formatGregorian('d M Y');  // => 26 Dec 2026
 ```
 
-A day that isn't in the calendar, such as 1404/12/30, gives an error.
+A day that isn't in the calendar, such as 1404/12/30, is an error.
 
-## Digits
+## Converting digits
+
+Convert the digits of a text between Latin, Persian, and Arabic:
 
 ```rust
 use laravel_jalali::{to_latin_digits, to_persian_digits};
@@ -86,9 +92,11 @@ Jalali::toPersianDigits('1405/10/05'); // => ۱۴۰۵/۱۰/۰۵
 Jalali::toLatinDigits('۱۴۰۵/۱۰/۰۵');   // => 1405/10/05
 ```
 
-Parsing reads all three kinds of digits, so text from a form needs no change before it.
+Parsing reads all three kinds of digits, so you don't need to convert text from a form first.
 
-## Leap years and month lengths
+## Checking leap years and month lengths
+
+Check whether a year is a leap year, whether a date exists, and how many days a month has:
 
 ```rust
 use laravel_jalali::{days_in_month, is_leap_year, is_valid_date};
@@ -112,5 +120,5 @@ Jalali::isValidDate(1404, 12, 30);   // => false
 Jalali::daysInMonth(1403, 12);       // => 30
 ```
 
-To convert a day by hand, use [the calendar](../calendar/).
+To convert one day without code, use [the calendar](../calendar/).
 

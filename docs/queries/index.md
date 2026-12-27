@@ -1,10 +1,12 @@
 # Query by Jalali month, week, or year
 
-Read one Jalali day, week, month, season, or year, and keep the use of the column's index.
+Read the records of one Jalali day, week, month, quarter, or year, and use the index of the column.
 
-A period is a Jalali day, week, month, quarter, or year. It becomes a range of Gregorian dates in the query, so the column's index is used.
+A period is a Jalali day, week, month, quarter, or year. In the query, it becomes a range of Gregorian dates, so the database can use the index of the column.
 
-## Records of a period
+## Filtering by a period
+
+Create a period and use it as a condition of the query:
 
 ```rust
 use laravel_jalali::Period;
@@ -47,11 +49,11 @@ $orders = Order::query()->tap($mehr->within('created_at'))->get();
 $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```
 
-The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`. In PHP, its cast does: `JalaliDate::class` or `date` for a `DATE` column. For a query without a model, say it yourself: `within('shipped_on', date: true)`.
+The type of the field in the model tells the package whether the column is a `DATE` or a `TIMESTAMP`. In PHP, the cast does this: `JalaliDate::class` or `date` for a `DATE` column. In a query without a model, tell the package yourself: `within('shipped_on', date: true)`.
 
-## A monthly report
+## Building a monthly report
 
-Count a year's records by Jalali month, in one query:
+Count the records of a year by Jalali month, in one query:
 
 ```rust
 use laravel_jalali::count_by_month;
@@ -78,7 +80,7 @@ $sales[1];  // the orders of Farvardin
 $sales[12]; // the orders of Esfand
 ```
 
-For a sum or another report, take the months one by one:
+For a sum or another report, go through the months one by one:
 
 ```rust
 use laravel_jalali::Period;

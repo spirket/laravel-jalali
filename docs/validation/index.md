@@ -1,8 +1,10 @@
 # Validate Jalali dates in Laravel
 
-Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.
+Validate Jalali dates from a form, compare them with other fields, and check for a working day or an age.
 
-## A form
+## Validating a form
+
+Add the rules of the package to the fields of your form:
 
 ```rust
 use laravel_jalali::{JalaliDate, jrule};
@@ -71,11 +73,15 @@ class StoreBooking extends FormRequest
 }
 ```
 
-Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. In Go, `jrule.Field` says that it must be a valid Jalali date. In Rust, the `invalid` message does. In PHP, `JalaliRule::date()` does, and a rule that compares also accepts a date with a time, so add `date()` for a day alone. All messages come with Persian and Arabic translations.
+Every message has a Persian and an Arabic translation. If the text isn't a date, the message must say so:
 
-## Rules
+- **Go:** Laravel checks the type of a field before its rules, and its message says only that the field is invalid. Use `jrule.Field` to say that it must be a valid Jalali date.
+- **Rust:** set the `invalid` message for the same purpose.
+- **PHP:** use `JalaliRule::date()`. A rule that compares also accepts a date with a time, so add `date()` to accept only a day.
 
-| Rule | Requires |
+## Available rules
+
+| Rule | The value must be |
 | --- | --- |
 | `date()` (Rust), `Date` (Go), `date()` (PHP) | A real Jalali date |
 | `datetime()` (Rust), `DateTime` (Go), `dateTime()` (PHP) | A real Jalali date with a time |
@@ -92,9 +98,9 @@ Laravel checks a field's type before its rules, and says only that the field is 
 
 In PHP, each rule is a method of `JalaliRule`, and has a name for rules written as text: `jalali_after_or_equal:starts_on` for `JalaliRule::afterOrEqual('starts_on')`.
 
-## What a rule compares with
+## Values to compare with
 
-`x` is another field (`"starts_on"` (Rust), `&f.StartsOn` (Go), `'starts_on'` (PHP)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
+In the rules above, `x` may be another field (`"starts_on"` (Rust), `&f.StartsOn` (Go), `'starts_on'` (PHP)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
-A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
+A date is compared with a moment by its day. If a field for a date and time receives only a date, its time is midnight. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
 

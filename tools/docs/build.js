@@ -43,7 +43,8 @@ const languages = {
       methods: "Every method of Laravel Jalali in PHP, Golang, and Rust",
       testing: "Test Jalali dates in Laravel",
       reliability: "Reliability and edge cases of Jalali dates",
-      migrate: "Move from morilog/jalali or Verta to Laravel Jalali",
+      upgrade: "Upgrade Laravel Jalali",
+      migrate: "Migrate from morilog/jalali or Verta to Laravel Jalali",
       ai: "Use Laravel Jalali with AI agents",
       questions: "Common questions about Jalali dates in Laravel",
     },
@@ -54,12 +55,12 @@ const languages = {
       "Get started": ["rust", "go", "php", "install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
-      Reference: ["methods", "testing", "reliability", "migrate", "ai", "questions"],
+      Reference: ["methods", "testing", "reliability", "upgrade", "migrate", "ai", "questions"],
     },
     skip: "Skip to the content",
     guide: "Guide",
     calendar: "Calendar",
-    does: "What it does",
+    does: "Features",
     features: [
       ["models", "Fields that need no accessor", "Shamsi in your code, an ordinary Gregorian column in the database."],
       ["validation", "19 validation rules", "Real dates, ranges, working days, and ages, with Persian messages."],
@@ -77,6 +78,11 @@ const languages = {
     nothing: "Nothing found. Try the name of a method or a rule.",
     theme: "Switch between light and dark",
     onPage: "On this page",
+    edit: "Edit this page",
+    problem: "Report a problem",
+    changes: "Changelog",
+    note: "Note",
+    warning: "Warning",
     markdown: "Copy as Markdown",
     previousPage: "Previous",
     nextPage: "Next",
@@ -132,26 +138,27 @@ const languages = {
       calendar: "تقویم شمسی و مبدل تاریخ",
       methods: "همه‌ی متدهای Laravel Jalali در PHP، Go و Rust",
       testing: "تست تاریخ شمسی در لاراول",
-      reliability: "اطمینان‌پذیری و لبه‌های تقویم شمسی",
+      reliability: "اطمینان‌پذیری و حالت‌های مرزی تقویم شمسی",
+      upgrade: "به‌روزرسانی Laravel Jalali",
       migrate: "مهاجرت از morilog/jalali و Verta به Laravel Jalali",
-      ai: "استفاده از پکیج با هوش مصنوعی",
-      questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
+      ai: "استفاده از Laravel Jalali با هوش مصنوعی",
+      questions: "پرسش‌های رایج درباره‌ی تاریخ شمسی در لاراول",
     },
     headline: "تاریخ شمسی برای لاراول راست، گو و PHP",
     startWith: "شروع با",
-    lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.",
+    lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و دیتابیس میلادی می‌ماند.",
     groups: {
       شروع: ["rust", "go", "php", "install"],
-      "در برنامهٔ شما": ["models", "validation", "queries", "views"],
+      "در برنامه‌ی شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
-      مرجع: ["methods", "testing", "reliability", "migrate", "ai", "questions"],
+      مرجع: ["methods", "testing", "reliability", "upgrade", "migrate", "ai", "questions"],
     },
     skip: "رفتن به محتوا",
     guide: "راهنما",
     calendar: "تقویم",
     does: "امکانات",
     features: [
-      ["models", "فیلد شمسی بدون accessor", "در کد شمسی، در پایگاه داده همان ستون میلادی معمولی."],
+      ["models", "فیلد شمسی بدون accessor", "در کد شمسی، در دیتابیس همان ستون میلادی معمولی."],
       ["validation", "۱۹ قانون اعتبارسنجی", "تاریخ واقعی، بازه، روز کاری و سن، با پیام فارسی."],
       ["queries", "کوئری ماه شمسی", "یا روز، هفته، فصل و سال، با استفاده از ایندکس ستون."],
       ["holidays", "تعطیلات رسمی ایران", "روزهای کاری را بشمارید و فهرست هر سال را خودتان تغییر دهید."],
@@ -160,21 +167,26 @@ const languages = {
     ],
     index: "راهنما",
     day: "یک روز را انتخاب کنید",
-    dayLead: "آن را در هر دو تقویم ببینید و کدش را کپی کنید.",
+    dayLead: "آن را در هر دو تقویم ببینید و کد آن را کپی کنید.",
     menu: "فهرست",
     search: "جست‌وجو",
     searchFor: "جست‌وجو در راهنما",
     nothing: "چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.",
     theme: "تغییر حالت روشن و تیره",
     onPage: "در این صفحه",
-    markdown: "کپی به‌صورت Markdown",
+    edit: "ویرایش این صفحه",
+    problem: "گزارش مشکل",
+    changes: "تغییرات نسخه‌ها",
+    note: "نکته",
+    warning: "هشدار",
+    markdown: "کپی به صورت Markdown",
     previousPage: "قبلی",
     nextPage: "بعدی",
     copy: "کپی",
     copied: "کپی شد",
     source: "گیت‌هاب",
     language: "زبان کد",
-    choose: "زبان خود را انتخاب کنید. همهٔ مثال‌ها با همان زبان نشان داده می‌شوند.",
+    choose: "زبان خود را انتخاب کنید. همه‌ی مثال‌ها با همان زبان نشان داده می‌شوند.",
     board: "یک روز را انتخاب کنید",
     year: "سال",
     month: "ماه",
@@ -185,15 +197,15 @@ const languages = {
     example: "1405/10/05 یا \u200e2026-12-26",
     show: "نمایش",
     code: "کد",
-    stored: "پایگاه داده",
+    stored: "دیتابیس",
     long: "متن",
     holiday: "تعطیل رسمی",
     missing: "این روز در تقویم وجود ندارد.",
     unread: "تاریخ را مثل \u20661405/10/05\u2069 یا \u20662026-12-26\u2069 بنویسید.",
     author: "مرتضی نگهی",
-    made: "ساختهٔ",
+    made: "ساخته‌ی",
     family: "از پکیج‌های اسپرکت",
-    packages: "همهٔ پکیج‌ها",
+    packages: "همه‌ی پکیج‌ها",
     menuOfPackages: "پکیج‌ها",
     brand: "اسپرکت",
     spirket: "https://spirket.github.io/fa/",
@@ -216,27 +228,38 @@ const fileOf = (name, language) => {
   return file ? ` data-file="${file}"` : "";
 };
 
-function highlight(name, language) {
+// The comments of the snippets in Persian. The code is the same in both languages, and only this file translates it.
+const comments = JSON.parse(fs.readFileSync(path.join(__dirname, "comments.fa.json"), "utf8"));
+const sourceOf = (name, language, text) =>
+  text?.dir === "rtl"
+    ? snippets[name][language].replace(/((?:^|\s)\/\/ )([^\n]+)/g, (all, before, comment) => (comments[comment] ? before + comments[comment] : all))
+    : snippets[name][language];
+
+function highlight(name, language, text) {
   const kind = name === "view" ? "xml" : name === "install" ? "bash" : language;
 
   return (
     hljs
-      .highlight(snippets[name][language].replace(fileLine, ""), { language: kind })
-      // A Persian result reads from right to left inside code that doesn't.
-      .value.replace(/(\/\/ (?:=&gt; )?|&lt;!-- )([^<\n]*[\u0600-\u06ff][^<\n]*?)(?= --&gt;|<|\n|$)/g, '$1<bdi dir="rtl">$2</bdi>')
+      .highlight(sourceOf(name, language, text).replace(fileLine, ""), { language: kind })
+      // A Persian result reads from right to left inside code that doesn't, unless it starts as code, such as Some("…").
+      .value.replace(/(\/\/ (?:=&gt; )?|&lt;!-- )([^<\n]*[\u0600-\u06ff][^<\n]*?)(?= --&gt;|<|\n|$)/g, (_, before, note) => `${before}<bdi dir="${/^[A-Za-z]/.test(note) ? "ltr" : "rtl"}">${note}</bdi>`)
       .replace(/(\/\/ )=&gt; /g, "$1")
   );
 }
 
 const copyButton = (text) => `<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button>`;
 
+// head is the bar above a block of code, with a tab for each language that the block has.
+const head = (ids, text) =>
+  `<div class="head" role="group" aria-label="${text.language}">${ids.map((id) => `<button type="button" data-code="${id}">${codes[id]}</button>`).join("")}</div>`;
+
 // figure shows a snippet in the chosen language, or in the only one that the page is about.
 function figure(name, text, only) {
   const panels = (only ? [only] : Object.keys(codes)).map(
-    (id) => `<pre class="${id}" tabindex="0"${fileOf(name, id)}><code>${highlight(name, id)}</code></pre>`,
+    (id) => `<pre class="${id}" tabindex="0"${fileOf(name, id)}><code>${highlight(name, id, text)}</code></pre>`,
   );
 
-  return `<figure class="code" dir="ltr">${panels.join("")}${copyButton(text)}</figure>`;
+  return `<figure class="code" dir="ltr">${only ? "" : head(Object.keys(codes), text)}${panels.join("")}${copyButton(text)}</figure>`;
 }
 
 // languageSwitch chooses the language of all the code. It is the only one on a page.
@@ -331,6 +354,11 @@ function article(page, text) {
   const contents = [];
   const body = marked
     .parse(page.body)
+    // "> [!NOTE]" and "> [!WARNING]", as GitHub writes them.
+    .replace(/<blockquote>\s*<p>\[!(NOTE|WARNING|CAUTION)\]\s*([^]*?)<\/blockquote>/g, (_, mark, rest) => {
+      const kind = mark === "NOTE" ? "note" : "warning";
+      return `<div class="callout ${kind}" role="note"><strong>${text[kind]}</strong><p>${rest}</div>`;
+    })
     .replace(/<h3>(.*?) \{#([a-z-]+)\}<\/h3>/g, (_, title, anchor) => {
       contents.push({ title, anchor });
       return `<h2 id="${anchor}"><a href="#${anchor}">${title}</a></h2>`;
@@ -363,17 +391,17 @@ function article(page, text) {
 
 // markdown is the page for a reader that isn't a browser, with the code of every language.
 function markdown(page, text) {
-  return `# ${text.titles[page.id]}\n\n${page.summary}\n${written(page.body)}`;
+  return `# ${text.titles[page.id]}\n\n${page.summary}\n${written(page.body, undefined, text)}`;
 }
 
 // written has the code in the place of each mark, in every language or in one.
-function written(source, language) {
+function written(source, language, text) {
   return source
     .replace("{{board}}\n\n", "")
     .replace(/^### (.*?) \{#[a-z-]+\}$/gm, "## $1")
     .replace(/^\{\{([a-z-]+)(?: (go|rust|php))?\}\}$/gm, (_, name, only) =>
       (language ? [language] : only ? [only] : Object.keys(codes))
-        .map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${snippets[name][language]}\n\`\`\``)
+        .map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${sourceOf(name, language, text)}\n\`\`\``)
         .join("\n\n"),
     )
     .replace(/\[\[(.*?)\]\]/g, (_, names) =>
@@ -382,7 +410,7 @@ function written(source, language) {
         .map((name, i) => `\`${name}\` (${Object.values(codes)[i]})`)
         .join(", "),
     )
-    .replace(/^<div class="note (go|rust|php)">$/gm, (_, language) => `In ${codes[language]}:`)
+    .replace(/^<div class="note (go|rust|php)">$/gm, (_, language) => `${text?.dir === "rtl" ? "در" : "In"} ${codes[language]}:`)
     .replace(/^<\/div>\n\n/gm, "");
 }
 
@@ -529,7 +557,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
         <spirket-packages lang="${id}" current="laravel-jalali"><a href="${text.spirket}packages/">${text.menuOfPackages}</a></spirket-packages>
       </nav>
       <div class="tools">
-        <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span></button>
+        <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span><kbd aria-hidden="true">/</kbd></button>
         <div class="code-in"><span>${text.language}</span>${languageSwitch(text)}</div>
         <button type="button" class="theme" aria-label="${text.theme}">${icons.theme}</button>
         ${other}
@@ -644,6 +672,7 @@ function docsPage(id, pages, index) {
       <div class="text">
 ${body}
       </div>
+      <p class="help"><a href="${repository}/edit/main/${`tools/docs/${id}.md`}">${text.edit}</a><a href="${repository}/issues/new?title=${encodeURIComponent(`Docs: ${page.id}`)}">${text.problem}</a><a href="${repository}/blob/main/CHANGELOG.md">${text.changes}</a></p>
       <nav class="steps" aria-label="${text.previousPage} / ${text.nextPage}">${step(pages[index - 1], text.previousPage, "previous")}${step(pages[index + 1], text.nextPage, "next")}</nav>
       ${footer(id)}
     </main>
@@ -747,7 +776,7 @@ fs.writeFileSync(
   <main>
     <h1>This page isn’t in the calendar<span class="dot">.</span></h1>
     <p><a class="button" href="${site}">Go to the first page${icons.forward}</a></p>
-    <p lang="fa" dir="rtl"><a href="${languages.fa.url}">این صفحه وجود ندارد. رفتن به صفحهٔ اول</a></p>
+    <p lang="fa" dir="rtl"><a href="${languages.fa.url}">این صفحه وجود ندارد. رفتن به صفحه‌ی اول</a></p>
   </main>
 </body>
 </html>

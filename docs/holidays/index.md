@@ -1,8 +1,10 @@
 # Iran's public holidays and working days in Laravel
 
-Know Iran's official holidays, count working days, and change the list when a year's calendar does.
+Check Iran's official holidays, count working days, and change the list when you need to.
 
-## Ask about a day
+## Checking a day
+
+Check whether a day is an official holiday, and read the name of the occasion:
 
 ```rust
 jalali!(1405/10/16).is_holiday();     // => true
@@ -22,9 +24,11 @@ JalaliDate::of(1405, 10, 16)->holiday();      // => مبعث پیامبر اکر
 JalaliDate::of(1405, 10, 16)->isWorkingDay(); // => false
 ```
 
-A weekend isn't a holiday by itself. A working day is neither.
+A weekend isn't a holiday by itself. A working day is neither a weekend nor a holiday.
 
-## Working days
+## Counting working days
+
+Count the working days between two dates, or add working days to a date:
 
 ```rust
 // 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
@@ -53,7 +57,9 @@ Period::month(1405, 10)->workingDays(); // => 20
 Period::month(1405, 10)->holidays();    // the date and the name of each
 ```
 
-## Which years
+## Supported years
+
+The package has the complete list of these years:
 
 | Year | Holidays |
 | --- | --- |
@@ -62,13 +68,13 @@ Period::month(1405, 10)->holidays();    // the date and the name of each
 | 1405 | 26 |
 | 1406 | 27 |
 
-These are the days of each year's official calendar. Days off that the government announces during a year aren't in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. `holidays_known(1407)` (Rust), `HolidaysKnown(1407)` (Go), `Jalali::holidaysKnown(1407)` (PHP) tells whether a year is complete.
+The list follows the official calendar of each year. It doesn't have the days off that the government announces during a year. For any other year, the package knows only the holidays on a fixed Jalali day, such as Nowruz, because the others follow the lunar calendar. To check whether the list of a year is complete, call `holidays_known(1407)` (Rust), `HolidaysKnown(1407)` (Go), `Jalali::holidaysKnown(1407)` (PHP).
 
-## Change the list
+## Changing the list
 
-Add a day off, or remove a holiday, without a new version of the package. Other days stay as they are.
+You may add a day off or remove a holiday without a new version of the package. The other days don't change.
 
-Name a JSON file in `JALALI_HOLIDAYS`, such as `JALALI_HOLIDAYS=storage/holidays.json`. The application reads it when it starts:
+To use a JSON file, set its path in `JALALI_HOLIDAYS`, such as `JALALI_HOLIDAYS=storage/holidays.json`. The application reads the file when it starts:
 
 ```json
 {
@@ -77,7 +83,7 @@ Name a JSON file in `JALALI_HOLIDAYS`, such as `JALALI_HOLIDAYS=storage/holidays
 }
 ```
 
-Or keep the days in your database, and pass them when the application starts and whenever they change:
+To keep the days in your database, pass them to the package when the application starts and whenever they change:
 
 ```rust
 use laravel_jalali::{jalali, set_holidays};
@@ -104,5 +110,8 @@ Jalali::setHolidays([
 ]);
 ```
 
-Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs once in each request and queue job, when a date first asks for a holiday. It can read the database, and a change applies without a restart. In Go and Rust, [a function for the settings](../install/#settings-using) can return the holidays in the same way.
+- Each call replaces the earlier changes, and the changes of the file.
+- The list belongs to the process. If you have several servers, make the call on each of them.
+- **PHP:** make the call in the `boot` method of a service provider. You may also pass a closure, which runs once in each request and each queue job, when a date first needs the holidays. The closure may read the database, and a change applies without a restart.
+- **Go and Rust:** [the function for the settings](../install/#settings-using) may return the holidays too.
 

@@ -8,11 +8,11 @@
 
 # Laravel Jalali Date: Shamsi (Persian) calendar for PHP, Golang, and Rust
 
-A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github.com/laravel/go-framework) (Golang), [Laravel Rust](https://github.com/laravel/rust-framework), and [Laravel for PHP](https://github.com/laravel/framework), versions 10 to 13. The same features and the same names in every language, built for production systems.
+Laravel Jalali adds Jalali (Shamsi, Persian, Iranian) dates to the models, forms, queries, and views of your application, and keeps Gregorian dates in the database. It works with [Laravel Go](https://github.com/laravel/go-framework) (Golang), [Laravel Rust](https://github.com/laravel/rust-framework), and [Laravel for PHP](https://github.com/laravel/framework), versions 10 to 13, with the same features and names in every language.
 
 - **Models:** a Jalali field type replaces the accessor and the mutator.
 - **Validation:** 19 rules, with Persian and Arabic messages.
-- **Queries:** filter or count by a Jalali day, week, month, quarter, or year, and keep using the column's index.
+- **Queries:** filter or count by a Jalali day, week, month, quarter, or year, and use the index of the column.
 - **Holidays:** Iran's official holidays of 1403 to 1406, working days, and a list that you can change without a new version.
 - **Views and JSON:** <span dir="rtl">5 دی 1405</span>, <span dir="rtl">3 دقیقه قبل</span>, or any layout with PHP's date letters.
 - **Eight languages**, Persian and Arabic digits, and numbers in words.
@@ -21,7 +21,9 @@ A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github
 
 <img src="docs/images/flow-en.png" alt="A form sends ۱۴۰۵/۱۰/۰۵, the model holds 1405-10-05, the database stores 2026-12-26, and the page shows شنبه ۵ دی ۱۴۰۵." width="100%">
 
-## Install
+## Installation
+
+Install the package in your application:
 
 | | |
 | --- | --- |
@@ -29,7 +31,7 @@ A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github
 | **Rust** | `cargo add laravel-jalali` |
 | **PHP** | `composer require spirket/laravel-jalali` |
 
-Then list the package in your application. Laravel for PHP finds it by itself.
+In Go and Rust, register the package in your application. In PHP, Laravel discovers the package, and nothing else is needed.
 
 **Go**
 
@@ -68,11 +70,11 @@ pub fn configure() -> ApplicationBuilder {
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
-For settings that an admin changes in a panel, use `jalali.SettingsUsing` in Go, `settings_using` in Rust, or `Jalali::settingsUsing` in PHP. A change applies without a restart. [How it works](https://spirket.github.io/laravel-jalali/install/#settings-using)
+To keep the settings in your database, so that an admin can change them without a restart, use `jalali.SettingsUsing` in Go, `settings_using` in Rust, or `Jalali::settingsUsing` in PHP. [More about settings](https://spirket.github.io/laravel-jalali/install/#settings-using)
 
 ## Models
 
-The field's type is the accessor and the mutator. The database keeps an ordinary Gregorian column.
+Give a field a Jalali type. You don't need an accessor or a mutator, and the database keeps an ordinary Gregorian column.
 
 **Go**
 
@@ -124,9 +126,12 @@ class User extends Model
 }
 ```
 
-Laravel Go fills in `CreatedAt` and `UpdatedAt` only when they are `time.Time`, so keep that type there. In PHP, the `SerializesJalaliDates` trait makes `created_at` and every date cast Jalali in JSON. `jalali.From(user.CreatedAt)` converts one, and `jalali.JSON(user)` converts them all in a response.
+- **Go:** keep `CreatedAt` and `UpdatedAt` as `time.Time`, because Laravel Go fills in only that type. To convert one of them, call `jalali.From(user.CreatedAt)`. To convert all of them in a response, call `jalali.JSON(user)`.
+- **PHP:** with the `SerializesJalaliDates` trait, `created_at` and every date cast are Jalali in JSON.
 
 ## Validation
+
+Add the rules to the fields of your form. They read Persian and Latin digits, and have Persian and Arabic messages.
 
 **Go**
 
@@ -200,7 +205,7 @@ class StoreBooking extends FormRequest
 }
 ```
 
-| Go | Rust | PHP: `JalaliRule::` | Requires |
+| Go | Rust | PHP: `JalaliRule::` | The value must be |
 | --- | --- | --- | --- |
 | `Date`, `DateTime`, `Format("d/m/Y")` | `date()`, `datetime()`, `format(["d/m/Y"])` | `date()`, `dateTime()`, `format('d/m/Y')` | A real Jalali date, with a time, or in a layout |
 | `After(x)`, `AfterOrEqual(x)` | `after(x)`, `after_or_equal(x)` | `after(x)`, `afterOrEqual(x)` | A date after `x`, or from `x` |
@@ -211,9 +216,11 @@ class StoreBooking extends FormRequest
 | `WorkingDay` | `working_day()` | `workingDay()` | A day that is neither in the weekend nor a holiday |
 | `MinAge(18)`, `MaxAge(60)` | `min_age(18)`, `max_age(60)` | `minAge(18)`, `maxAge(60)` | A birthday |
 
-`x` is another field, a date as text, or a date.
+In these rules, `x` may be another field, a date as text, or a date.
 
 ## Dates
+
+Format a date with the letters of PHP's `date` function, in digits or in words.
 
 **Go**
 
@@ -254,6 +261,8 @@ $moment->format('l jS F Y', 'en');         // Saturday 5th Dey 1405
 jdigits($moment->format('Y/m/d'));         // ۱۴۰۵/۱۰/۰۵
 Jalali::numberToWords(1250000);            // یک میلیون و دویست و پنجاه هزار
 ```
+
+Every method returns a new date, and the original doesn't change.
 
 **Go**
 
@@ -308,6 +317,8 @@ JalaliDate::of(1403, 12, 30)->addYears(1);  // 1404-12-29
 
 ## Queries by Jalali month
 
+A Jalali month becomes a range of Gregorian dates in the query, so the database can use the index of the column.
+
 **Go**
 
 ```go
@@ -355,7 +366,7 @@ $orders = Order::query()->tap($mehr->within('created_at'))->get();
 $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```
 
-Count a year's records by month, in one query:
+Count the records of a year by Jalali month, in one query:
 
 **Go**
 
@@ -389,6 +400,8 @@ $sales[12]; // the orders of Esfand
 ```
 
 ## Official holidays and working days
+
+Check whether a day is an official holiday of Iran, and count working days.
 
 **Go**
 
@@ -447,7 +460,7 @@ Period::month(1405, 10)->workingDays(); // 20
 Period::month(1405, 10)->holidays();    // the date and the name of each
 ```
 
-A year's holidays can change. Add or remove a day in a JSON file that `JALALI_HOLIDAYS` names, or in code. [More about holidays](https://spirket.github.io/laravel-jalali/holidays/)
+If the holidays of a year change, add or remove a day in the JSON file of `JALALI_HOLIDAYS`, or in code. [More about holidays](https://spirket.github.io/laravel-jalali/holidays/)
 
 **Go**
 
@@ -481,6 +494,8 @@ Jalali::setHolidays([
 ```
 
 ## Views
+
+Show a date in a template with the functions or the filters of the package.
 
 **Go**
 
@@ -520,19 +535,17 @@ The [full guide](https://spirket.github.io/laravel-jalali/) covers parsing, comp
 
 ## Reliability
 
-What a production system can count on:
+- **No shared state:** dates never change in place, and the time zone and the language of a request are arguments. One request can't change the dates of another.
+- **No silent corrections:** creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
+- **Standard data:** columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
+- **Public tests:** the tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push.
 
-- **No hidden state.** Dates never change in place, and a request's time zone and language are arguments. One request can't change the dates of another.
-- **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
-- **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
-- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push.
+Each edge of the calendar has one result, and it is the same in every language:
 
-The edges of the calendar have one answer, the same in every language:
-
-| | Result |
+| Case | Result |
 | --- | --- |
-| A year after 1403/12/30 | 1404/12/29 |
-| A month after 1405/06/31 | 1405/07/30 |
+| One year after 1403/12/30 | 1404/12/29 |
+| One month after 1405/06/31 | 1405/07/30 |
 | Whole months from 30 Mehr to 1 Aban | 0 |
 | Whole years from 1403/12/30 to 1404/12/29 | 1 |
 | `1404/12/30` | An error: 1404 isn't a leap year |

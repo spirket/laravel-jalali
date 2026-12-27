@@ -8,7 +8,7 @@ The pages on [dates](../dates/), [formatting](../formatting/), [holidays](../hol
 
 The examples start from `1405-10-05 14:30:45`.
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `AddHours` | `add_hours` | `addHours` | Add 3 hours: `1405-10-05 17:30:45` |
 | `AddMinutes` | `add_minutes` | `addMinutes` | Add 45 minutes: `1405-10-05 15:15:45` |
@@ -30,7 +30,7 @@ The examples start from `1405-10-05 14:30:45`.
 
 The examples start from `1405-10-05 14:30:45`, which is a Saturday.
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `StartOfMinute` | `start_of_minute` | `startOfMinute` | `1405-10-05 14:30:00` |
 | `EndOfMinute` | `end_of_minute` | `endOfMinute` | `1405-10-05 14:30:59` |
@@ -49,7 +49,7 @@ The examples start from `1405-10-05 14:30:45`, which is a Saturday.
 
 The examples compare `1405-10-05 14:30:45` with `1405-10-20 08:00:00`.
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `DiffInHours` | `diff_in_hours` | `diffInHours` | Whole hours to the other time: `353` |
 | `DiffInMinutes` | `diff_in_minutes` | `diffInMinutes` | `21209` |
@@ -67,7 +67,7 @@ The examples compare `1405-10-05 14:30:45` with `1405-10-20 08:00:00`.
 
 These follow the application's clock, so they change with time travel in tests.
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `Tomorrow` | `tomorrow` | `tomorrow` | The date of tomorrow |
 | `Yesterday` | `yesterday` | `yesterday` | The date of yesterday |
@@ -89,7 +89,7 @@ These follow the application's clock, so they change with time travel in tests.
 
 A date with a time is in the time zone of the settings unless you name another.
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `FromUnix` | `from_unix` | `JalaliDateTime::from` | From a Unix timestamp: `1798329600` is `1405-10-06 03:30:00` in Tehran |
 | `AtIn` | `at_in` | — | A date at a time in a time zone that you name |
@@ -101,7 +101,7 @@ A date with a time is in the time zone of the settings unless you name another.
 
 A period runs from its start to just before its end, which is the form that a query needs.
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `DayPeriod` | `Period::day` | `Period::day` | One day: from `1405-10-05 00:00:00` until `1405-10-06 00:00:00` |
 | `WeekPeriod` | `Period::week` | `Period::week` | The week of a date, from Saturday: from `1405-10-05 00:00:00` until `1405-10-12 00:00:00` |
@@ -112,7 +112,7 @@ A period runs from its start to just before its end, which is the form that a qu
 
 ## Words and digits
 
-| Go | Rust | PHP | |
+| Go | Rust | PHP | Result |
 | --- | --- | --- | --- |
 | `ToArabicDigits` | `to_arabic_digits` | `Jalali::toArabicDigits` | `1405/10/05` becomes `١٤٠٥/١٠/٠٥` |
 | `FormatWordIn` | `format_word_in` | `formatWord` | A date in the words of another language: `five Dey one thousand four hundred five` in English. In PHP it is the second argument of `formatWord` |

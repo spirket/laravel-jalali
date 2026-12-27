@@ -10,24 +10,26 @@
 
 # پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust
 
-پکیج تاریخ شمسی (جلالی، هجری شمسی) برای [لاراول گو](https://github.com/laravel/go-framework)، [لاراول راست](https://github.com/laravel/rust-framework) و [لاراول PHP](https://github.com/laravel/framework) نسخهٔ 10 تا 13. امکانات و نام‌های یکسان در هر سه زبان، برای سیستم‌های عملیاتی.
+پکیج Laravel Jalali تاریخ شمسی (جلالی، هجری شمسی) را به مدل‌ها، فرم‌ها، کوئری‌ها و صفحه‌های برنامه‌ی شما اضافه می‌کند و در دیتابیس همان تاریخ میلادی را نگه می‌دارد. این پکیج با [لاراول گو](https://github.com/laravel/go-framework)، [لاراول راست](https://github.com/laravel/rust-framework) و [لاراول PHP](https://github.com/laravel/framework) نسخه‌های 10 تا 13 کار می‌کند و امکانات و نام‌های آن در هر سه زبان یکسان است.
 
-- **مدل:** نوع فیلد شمسی جای accessor و mutator را می‌گیرد.
+- **مدل:** با نوع شمسی، فیلد به accessor و mutator نیازی ندارد.
 - **اعتبارسنجی:** ۱۹ قانون با پیام فارسی و عربی.
-- **کوئری:** فیلتر و شمارش بر اساس روز، هفته، ماه، فصل یا سال شمسی، بدون از دست دادن ایندکس ستون.
-- **تعطیلات رسمی:** تعطیلات 1403 تا 1406، روزهای کاری، و فهرستی که بدون نسخهٔ تازهٔ پکیج عوض می‌شود.
-- **خروجی JSON و نما:** «5 دی 1405»، «3 دقیقه قبل» یا هر قالبی با حروف تابع `date` در PHP.
+- **کوئری:** فیلتر و شمارش بر اساس روز، هفته، ماه، فصل یا سال شمسی، با استفاده از ایندکس ستون.
+- **تعطیلات رسمی:** تعطیلات 1403 تا 1406، روزهای کاری، و فهرستی که بدون نسخه‌ی جدید پکیج تغییر می‌کند.
+- **خروجی JSON و صفحه:** «5 دی 1405»، «3 دقیقه قبل» یا هر قالبی با حروف تابع `date` در PHP.
 - **هشت زبان**، رقم فارسی و عربی، و عدد به حروف.
 
-## چطور کار می‌کند
+## روش کار
 
 </div>
 
-<img src="docs/images/flow-fa.png" alt="فرم ۱۴۰۵/۱۰/۰۵ را می‌فرستد، مدل 1405-10-05 را نگه می‌دارد، پایگاه داده 2026-12-26 را ذخیره می‌کند و صفحه شنبه ۵ دی ۱۴۰۵ را نشان می‌دهد." width="100%">
+<img src="docs/images/flow-fa.png" alt="فرم ۱۴۰۵/۱۰/۰۵ را می‌فرستد، مدل 1405-10-05 را نگه می‌دارد، دیتابیس 2026-12-26 را ذخیره می‌کند و صفحه شنبه ۵ دی ۱۴۰۵ را نشان می‌دهد." width="100%">
 
 <div dir="rtl">
 
 ## نصب
+
+پکیج را در برنامه‌ی خود نصب کنید:
 
 </div>
 
@@ -39,7 +41,7 @@
 
 <div dir="rtl">
 
-سپس پکیج را به برنامه اضافه کنید. لاراول PHP خودش آن را پیدا می‌کند.
+در Go و Rust، پکیج را در برنامه ثبت کنید. در PHP، لاراول خودش پکیج را پیدا می‌کند و کار دیگری لازم نیست.
 
 </div>
 
@@ -76,17 +78,17 @@ pub fn configure() -> ApplicationBuilder {
 **PHP**
 
 ```php
-// Nothing to do: Laravel finds the package by itself.
-// For a file with its settings: php artisan vendor:publish --tag=jalali-config
+// کاری لازم نیست: لاراول خودش پکیج را پیدا می‌کند.
+// برای انتشار فایل تنظیمات: php artisan vendor:publish --tag=jalali-config
 ```
 
 <div dir="rtl">
 
-برای تنظیماتی که مدیر در پنل عوض می‌کند، از `jalali.SettingsUsing` در Go، `settings_using` در Rust یا `Jalali::settingsUsing` در PHP استفاده کنید. تغییر بدون راه‌اندازی دوباره اثر می‌کند. [بیشتر](https://spirket.github.io/laravel-jalali/fa/install/#settings-using)
+برای نگه داشتن تنظیمات در دیتابیس، تا مدیر سایت بدون راه‌اندازی دوباره آن‌ها را تغییر دهد، از `jalali.SettingsUsing` در Go، `settings_using` در Rust یا `Jalali::settingsUsing` در PHP استفاده کنید. [اطلاعات بیشتر درباره‌ی تنظیمات](https://spirket.github.io/laravel-jalali/fa/install/#settings-using)
 
 ## مدل‌ها
 
-نوع فیلد همان accessor و mutator است. در پایگاه داده یک ستون معمولی میلادی می‌ماند.
+به فیلد مدل یک نوع شمسی بدهید. به accessor یا mutator نیازی نیست و دیتابیس همان ستون میلادی معمولی را نگه می‌دارد.
 
 </div>
 
@@ -98,8 +100,8 @@ type User struct {
 
 	ID        int64           `json:"id"`
 	Name      string          `json:"name"`
-	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
-	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
+	Birthday  *jalali.Date    `json:"birthday"` // ستون DATE که می‌تواند NULL باشد
+	PaidAt    jalali.DateTime `json:"paid_at"`  // ستون TIMESTAMP
 	CreatedAt time.Time       `json:"-"`
 	UpdatedAt time.Time       `json:"-"`
 }
@@ -115,9 +117,9 @@ use laravel_jalali::{JalaliDate, JalaliDateTime};
 pub struct User {
     pub id: i64,
     pub name: String,
-    pub birthday: Option<JalaliDate>, // DATE, may be NULL
-    pub paid_at: JalaliDateTime,      // TIMESTAMP
-    pub created_at: JalaliDateTime,   // Laravel still fills these in
+    pub birthday: Option<JalaliDate>, // ستون DATE که می‌تواند NULL باشد
+    pub paid_at: JalaliDateTime,      // ستون TIMESTAMP
+    pub created_at: JalaliDateTime,   // لاراول همچنان این‌ها را پر می‌کند
     pub updated_at: JalaliDateTime,
 }
 ```
@@ -134,17 +136,20 @@ class User extends Model
     protected $fillable = ['name', 'birthday', 'paid_at'];
 
     protected $casts = [
-        'birthday' => JalaliDate::class,    // DATE, may be NULL
-        'paid_at' => JalaliDateTime::class, // TIMESTAMP
+        'birthday' => JalaliDate::class,    // ستون DATE که می‌تواند NULL باشد
+        'paid_at' => JalaliDateTime::class, // ستون TIMESTAMP
     ];
 }
 ```
 
 <div dir="rtl">
 
-لاراول گو فیلدهای `CreatedAt` و `UpdatedAt` را فقط وقتی خودش پر می‌کند که از نوع `time.Time` باشند، پس همان نوع را نگه دارید. `jalali.From(user.CreatedAt)` یکی را تبدیل می‌کند و `jalali.JSON(user)` همه را در پاسخ.
+- **Go:** نوع `CreatedAt` و `UpdatedAt` را `time.Time` نگه دارید، چون لاراول گو فقط همین نوع را خودش پر می‌کند. برای تبدیل یکی از آن‌ها `jalali.From(user.CreatedAt)` و برای تبدیل همه در پاسخ `jalali.JSON(user)` را فراخوانی کنید.
+- **PHP:** با trait به نام `SerializesJalaliDates`، مقدار `created_at` و همه‌ی castهای تاریخ در JSON شمسی است.
 
 ## اعتبارسنجی
+
+قانون‌ها را به فیلدهای فرم اضافه کنید. قانون‌ها رقم فارسی و لاتین را می‌خوانند و پیام فارسی و عربی دارند.
 
 </div>
 
@@ -213,7 +218,7 @@ class StoreBooking extends FormRequest
             'ends_on' => ['nullable', JalaliRule::date(), JalaliRule::afterOrEqual('starts_on')],
             'birthday' => ['required', JalaliRule::format('d/m/Y'), JalaliRule::minAge(18)->layout('d/m/Y')],
 
-            // Each rule has a name too.
+            // هر قانون یک نام متنی هم دارد.
             'paid_at' => 'nullable|jalali_datetime|jalali_past',
         ];
     }
@@ -222,9 +227,9 @@ class StoreBooking extends FormRequest
 
 <div dir="rtl">
 
-| Go | Rust | PHP: `JalaliRule::` | چه می‌خواهد |
+| Go | Rust | PHP: `JalaliRule::` | مقدار فیلد باید باشد |
 | --- | --- | --- | --- |
-| `Date` `DateTime` `Format("d/m/Y")` | `date()` `datetime()` `format(["d/m/Y"])` | `date()` `dateTime()` `format('d/m/Y')` | تاریخ شمسی واقعی، همراه با ساعت، یا به شکلی مشخص |
+| `Date` `DateTime` `Format("d/m/Y")` | `date()` `datetime()` `format(["d/m/Y"])` | `date()` `dateTime()` `format('d/m/Y')` | تاریخ شمسی واقعی، همراه با ساعت، یا با قالبی مشخص |
 | `After(x)` `AfterOrEqual(x)` | `after(x)` `after_or_equal(x)` | `after(x)` `afterOrEqual(x)` | تاریخی بعد از `x`، یا از خود `x` به بعد |
 | `Before(x)` `BeforeOrEqual(x)` | `before(x)` `before_or_equal(x)` | `before(x)` `beforeOrEqual(x)` | تاریخی پیش از `x`، یا تا خود `x` |
 | `Equal(x)` `NotEqual(x)` `Between(x, y)` | `equal(x)` `not_equal(x)` `between(x, y)` | `equal(x)` `notEqual(x)` `between(x, y)` | مقایسه با تاریخی دیگر |
@@ -233,9 +238,11 @@ class StoreBooking extends FormRequest
 | `WorkingDay` | `working_day()` | `workingDay()` | روزی که آخر هفته یا تعطیل رسمی نباشد |
 | `MinAge(18)` `MaxAge(60)` | `min_age(18)` `max_age(60)` | `minAge(18)` `maxAge(60)` | تاریخ تولد |
 
-`x` می‌تواند فیلدی دیگر، متن یک تاریخ یا خود تاریخ باشد.
+در این قانون‌ها، `x` می‌تواند فیلدی دیگر، متن یک تاریخ یا خود تاریخ باشد.
 
 ## تاریخ‌ها
+
+تاریخ را با حروف تابع `date` در PHP، با رقم یا به حروف نمایش دهید.
 
 </div>
 
@@ -279,6 +286,12 @@ jdigits($moment->format('Y/m/d'));         // ۱۴۰۵/۱۰/۰۵
 Jalali::numberToWords(1250000);            // یک میلیون و دویست و پنجاه هزار
 ```
 
+<div dir="rtl">
+
+هر متد یک تاریخ جدید برمی‌گرداند و تاریخ اصلی تغییر نمی‌کند.
+
+</div>
+
 **Go**
 
 ```go
@@ -291,7 +304,7 @@ date.EndOfMonth()         // 1405-10-30
 date.StartOfQuarter()     // 1405-10-01
 date.EndOfYear()          // 1405-12-29
 
-// A month or a year later stops at the end of a shorter month.
+// اگر ماه مقصد کوتاه‌تر باشد، نتیجه آخرین روز آن ماه است.
 jalali.D(1405, 6, 31).AddMonths(1)  // 1405-07-30
 jalali.D(1403, 12, 30).AddYears(1)  // 1404-12-29
 ```
@@ -308,7 +321,7 @@ date.end_of_month();      // 1405-10-30
 date.start_of_quarter();  // 1405-10-01
 date.end_of_year();       // 1405-12-29
 
-// A month or a year later stops at the end of a shorter month.
+// اگر ماه مقصد کوتاه‌تر باشد، نتیجه آخرین روز آن ماه است.
 jalali!(1405/6/31).add_months(1);  // 1405-07-30
 jalali!(1403/12/30).add_years(1);  // 1404-12-29
 ```
@@ -325,7 +338,7 @@ $date->endOfMonth();       // 1405-10-30
 $date->startOfQuarter();   // 1405-10-01
 $date->endOfYear();        // 1405-12-29
 
-// A month or a year later stops at the end of a shorter month.
+// اگر ماه مقصد کوتاه‌تر باشد، نتیجه آخرین روز آن ماه است.
 JalaliDate::of(1405, 6, 31)->addMonths(1);  // 1405-07-30
 JalaliDate::of(1403, 12, 30)->addYears(1);  // 1404-12-29
 ```
@@ -333,6 +346,8 @@ JalaliDate::of(1403, 12, 30)->addYears(1);  // 1404-12-29
 <div dir="rtl">
 
 ## کوئری بر اساس ماه شمسی
+
+ماه شمسی در کوئری به یک بازه‌ی میلادی تبدیل می‌شود، بنابراین دیتابیس می‌تواند از ایندکس ستون استفاده کند.
 
 </div>
 
@@ -345,7 +360,7 @@ orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("created_at", mehr)).
 	Get(ctx)
 
-// A DATE column works the same way
+// ستون DATE هم به همین شکل است
 shipped, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("shipped_on", mehr)).
 	Get(ctx)
@@ -363,7 +378,7 @@ let orders = Order::query()
     .get()
     .await?;
 
-// A DATE column works the same way
+// ستون DATE هم به همین شکل است
 let shipped = Order::query()
     .filter(mehr.within(Order::shipped_on))
     .get()
@@ -379,13 +394,13 @@ $mehr = Period::month(1405, 7);
 
 $orders = Order::query()->tap($mehr->within('created_at'))->get();
 
-// A column with a date cast works the same way
+// ستونی که cast آن date است هم به همین شکل است
 $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```
 
 <div dir="rtl">
 
-شمارش رکوردهای یک سال در هر ماه، با یک کوئری:
+رکوردهای یک سال را بر اساس ماه شمسی، با یک کوئری بشمارید:
 
 </div>
 
@@ -394,8 +409,8 @@ $shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
 ```go
 sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
 
-sales[0]  // the orders of Farvardin
-sales[11] // the orders of Esfand
+sales[0]  // سفارش‌های فروردین
+sales[11] // سفارش‌های اسفند
 ```
 
 **Rust**
@@ -405,8 +420,8 @@ use laravel_jalali::count_by_month;
 
 let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
 
-sales[0];  // the orders of Farvardin
-sales[11]; // the orders of Esfand
+sales[0];  // سفارش‌های فروردین
+sales[11]; // سفارش‌های اسفند
 ```
 
 **PHP**
@@ -416,13 +431,15 @@ use Negahi\Jalali\Period;
 
 $sales = Period::countByMonth(Order::query(), 'created_at', 1405);
 
-$sales[1];  // the orders of Farvardin
-$sales[12]; // the orders of Esfand
+$sales[1];  // سفارش‌های فروردین
+$sales[12]; // سفارش‌های اسفند
 ```
 
 <div dir="rtl">
 
 ## تعطیلات رسمی و روزهای کاری
+
+بررسی کنید یک روز تعطیل رسمی است یا نه و روزهای کاری را بشمارید.
 
 </div>
 
@@ -453,39 +470,39 @@ JalaliDate::of(1405, 10, 16)->isWorkingDay(); // false
 **Go**
 
 ```go
-// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+// ۱۶ دی تعطیل رسمی است و ۱۷ و ۱۸ دی آخر هفته هستند.
 jalali.D(1405, 10, 15).AddWorkingDays(1)  // 1405-10-19
 jalali.D(1405, 10, 19).AddWorkingDays(-1) // 1405-10-15
 
 jalali.MonthPeriod(1405, 10).WorkingDays() // 20
-jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
+jalali.MonthPeriod(1405, 10).Holidays()    // تاریخ و نام هر تعطیلی
 ```
 
 **Rust**
 
 ```rust
-// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+// ۱۶ دی تعطیل رسمی است و ۱۷ و ۱۸ دی آخر هفته هستند.
 jalali!(1405/10/15).add_working_days(1);  // 1405-10-19
 jalali!(1405/10/19).add_working_days(-1); // 1405-10-15
 
 Period::month(1405, 10).working_days(); // 20
-Period::month(1405, 10).holidays();     // the date and the name of each
+Period::month(1405, 10).holidays();     // تاریخ و نام هر تعطیلی
 ```
 
 **PHP**
 
 ```php
-// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+// ۱۶ دی تعطیل رسمی است و ۱۷ و ۱۸ دی آخر هفته هستند.
 JalaliDate::of(1405, 10, 15)->addWorkingDays(1);  // 1405-10-19
 JalaliDate::of(1405, 10, 19)->addWorkingDays(-1); // 1405-10-15
 
 Period::month(1405, 10)->workingDays(); // 20
-Period::month(1405, 10)->holidays();    // the date and the name of each
+Period::month(1405, 10)->holidays();    // تاریخ و نام هر تعطیلی
 ```
 
 <div dir="rtl">
 
-تعطیلات هر سال ممکن است عوض شود. در یک فایل JSON که نامش در `JALALI_HOLIDAYS` است، یا در کد، روزی را اضافه یا حذف کنید. [بیشتر دربارهٔ تعطیلات](https://spirket.github.io/laravel-jalali/fa/holidays/)
+اگر تعطیلات یک سال تغییر کرد، در فایل JSON متغیر `JALALI_HOLIDAYS` یا در کد، روزی را اضافه یا حذف کنید. [اطلاعات بیشتر درباره‌ی تعطیلات](https://spirket.github.io/laravel-jalali/fa/holidays/)
 
 </div>
 
@@ -493,8 +510,8 @@ Period::month(1405, 10)->holidays();    // the date and the name of each
 
 ```go
 err := jalali.SetHolidays(map[jalali.Date]string{
-	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
-	jalali.D(1406, 1, 14): "",            // a holiday to remove
+	jalali.D(1406, 2, 5):  "سالگرد شرکت", // یک روز تعطیل جدید
+	jalali.D(1406, 1, 14): "",            // تعطیلی که حذف می‌شود
 })
 ```
 
@@ -504,8 +521,8 @@ err := jalali.SetHolidays(map[jalali.Date]string{
 use laravel_jalali::{jalali, set_holidays};
 
 set_holidays([
-    (jalali!(1406/2/5), "سالگرد شرکت"), // a day off to add
-    (jalali!(1406/1/14), ""),           // a holiday to remove
+    (jalali!(1406/2/5), "سالگرد شرکت"), // یک روز تعطیل جدید
+    (jalali!(1406/1/14), ""),           // تعطیلی که حذف می‌شود
 ]);
 ```
 
@@ -515,14 +532,16 @@ set_holidays([
 use Negahi\Jalali\Jalali;
 
 Jalali::setHolidays([
-    '1406-02-05' => 'سالگرد شرکت', // a day off to add
-    '1406-01-14' => null,          // a holiday to remove
+    '1406-02-05' => 'سالگرد شرکت', // یک روز تعطیل جدید
+    '1406-01-14' => null,          // تعطیلی که حذف می‌شود
 ]);
 ```
 
 <div dir="rtl">
 
-## نماها
+## نمایش در صفحه
+
+تاریخ را با تابع‌ها یا فیلترهای پکیج در قالب صفحه نمایش دهید.
 
 </div>
 
@@ -562,7 +581,7 @@ Jalali::setHolidays([
 
 </div>
 
-<a href="https://spirket.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ اول مستندات با تقویمی که یک روز را در هر دو تقویم، همراه با کد و متن آن نشان می‌دهد" width="100%"></a>
+<a href="https://spirket.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحه‌ی اول مستندات با تقویمی که یک روز را در هر دو تقویم، همراه با کد و متن آن نشان می‌دهد" width="100%"></a>
 
 <div dir="rtl">
 
@@ -570,23 +589,21 @@ Jalali::setHolidays([
 
 ## اطمینان‌پذیری
 
-آنچه یک سیستم عملیاتی می‌تواند به آن تکیه کند:
+- **بدون وضعیت مشترک:** مقدار تاریخ‌ها در جا تغییر نمی‌کند و منطقه‌ی زمانی و زبان هر درخواست آرگومان هستند. هیچ درخواستی تاریخ درخواست دیگر را تغییر نمی‌دهد.
+- **بدون اصلاح پنهانی:** ساختن یا خواندن روزی که در تقویم نیست خطاست و به روز کناری تبدیل نمی‌شود. تاریخ میلادی در فیلد شمسی رد می‌شود.
+- **داده‌ی استاندارد:** ستون‌ها `DATE` و `TIMESTAMP` میلادی هستند، بنابراین گزارش‌ها، replicaها و سرویس‌های دیگر بدون این پکیج آن‌ها را می‌خوانند.
+- **تست عمومی:** تست‌ها با هر push روی SQLite، PostgreSQL و MySQL، در Go، Rust و PHP، اجرا می‌شوند.
 
-- **بدون وضعیت پنهان.** تاریخ‌ها در جا عوض نمی‌شوند و منطقهٔ زمانی و زبان هر درخواست آرگومان هستند. هیچ درخواستی تاریخ درخواست دیگر را عوض نمی‌کند.
-- **بدون خطای خاموش.** ساختن یا خواندن روزی که در تقویم نیست خطاست و به روز کناری تبدیل نمی‌شود. تاریخ میلادی در فیلد شمسی رد می‌شود.
-- **دادهٔ استاندارد.** ستون‌ها `DATE` و `TIMESTAMP` میلادی هستند، پس گزارش‌ها، replicaها و سرویس‌های دیگر بدون این پکیج آن‌ها را می‌خوانند.
-- **تست در هر تغییر.** تست‌ها با هر push روی SQLite، PostgreSQL و MySQL، در Go، Rust و PHP، اجرا می‌شوند.
+هر حالت مرزی تقویم یک نتیجه دارد که در همه‌ی زبان‌ها یکسان است:
 
-لبه‌های تقویم یک پاسخ دارند که در همهٔ زبان‌ها یکی است:
-
-| | نتیجه |
+| حالت | نتیجه |
 | --- | --- |
 | یک سال بعد از 1403/12/30 | 1404/12/29 |
 | یک ماه بعد از 1405/06/31 | 1405/07/30 |
 | ماه‌های کامل از 30 مهر تا 1 آبان | 0 |
 | سال‌های کامل از 1403/12/30 تا 1404/12/29 | 1 |
 | `1404/12/30` | خطا: سال 1404 کبیسه نیست |
-| `2026-10-05` به‌جای تاریخ شمسی | خطا |
+| `2026-10-05` به جای تاریخ شمسی | خطا |
 | تولد 30 اسفند در سال عادی | 29 اسفند |
 
 ## تست
@@ -601,14 +618,14 @@ composer install && composer test
 
 <div dir="rtl">
 
-تست‌ها همهٔ سال‌های کبیسه از ۱۳۰۰ تا ۱۴۵۰، همهٔ ماه‌های سال ۱ تا ۹۳۷۶، و سال‌های ۱۲۰۰ تا ۱۵۰۱ را در برابر تقویم فارسی ICU بررسی می‌کنند.
+تست‌ها همه‌ی سال‌های کبیسه از ۱۳۰۰ تا ۱۴۵۰، همه‌ی ماه‌های سال ۱ تا ۹۳۷۶، و سال‌های ۱۲۰۰ تا ۱۵۰۱ را در برابر تقویم فارسی ICU بررسی می‌کنند.
 
 ## مشارکت
 
-گزارش باگ، ایده و pull request، به فارسی یا انگلیسی: [راهنمای مشارکت](CONTRIBUTING.fa.md). فایل [AGENTS.md](AGENTS.md) قواعد این مخزن را برای هوش مصنوعی دارد و یک [skill](.agents/skills/laravel-jalali/SKILL.md) استفاده از پکیج را در [برنامهٔ شما](https://spirket.github.io/laravel-jalali/fa/ai/) به آن یاد می‌دهد.
+گزارش باگ، ایده و pull request به فارسی یا انگلیسی پذیرفته می‌شود. [راهنمای مشارکت](CONTRIBUTING.fa.md) را ببینید. فایل [AGENTS.md](AGENTS.md) قواعد این مخزن را برای هوش مصنوعی دارد و یک [skill](.agents/skills/laravel-jalali/SKILL.md) استفاده از پکیج را در [برنامه‌ی شما](https://spirket.github.io/laravel-jalali/fa/ai/) به آن یاد می‌دهد.
 
 ## مجوز
 
-یکی از پکیج‌های [اسپرکت](https://spirket.github.io/fa/)، ساختهٔ [مرتضی نگهی](https://github.com/m-negahi). MIT. فایل [LICENSE](LICENSE) حق نشر داده‌های همراه پکیج را دارد. فونت‌های پوشهٔ `docs/fonts` مجوز SIL Open Font License دارند.
+یکی از پکیج‌های [اسپرکت](https://spirket.github.io/fa/)، ساخته‌ی [مرتضی نگهی](https://github.com/m-negahi). MIT. فایل [LICENSE](LICENSE) حق نشر داده‌های همراه پکیج را دارد. فونت‌های پوشه‌ی `docs/fonts` مجوز SIL Open Font License دارند.
 
 </div>

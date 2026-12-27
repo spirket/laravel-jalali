@@ -2,13 +2,13 @@
 
 Jalali (Shamsi, Persian) dates in a Rust application made with Laravel Rust: install the package, then use it in a model, a form, and a query.
 
-## Install it
+## Installation
 
 ```sh
 cargo add laravel-jalali
 ```
 
-It needs Rust 1.99 or newer and Laravel Rust 0.5 to 0.7. List it in `src/app.rs`, and it is ready:
+The package requires Rust 1.99 or newer and Laravel Rust 0.5 to 0.7. Register it in `src/app.rs`:
 
 ```rust
 // src/app.rs
@@ -23,7 +23,7 @@ pub fn configure() -> ApplicationBuilder {
 }
 ```
 
-## Give a model a Jalali date
+## Adding a Jalali date to a model
 
 `JalaliDate` and `JalaliDateTime` are types for a model's fields. The database keeps ordinary Gregorian columns. [More about models](../models/)
 
@@ -43,9 +43,9 @@ pub struct User {
 }
 ```
 
-## Check a date in a form
+## Validating a date
 
-[All the rules](../validation/#rules) read Persian and Latin digits.
+The validation rules read Persian and Latin digits. See [all the rules](../validation/#rules).
 
 ```rust
 use laravel_jalali::{JalaliDate, jrule};
@@ -76,9 +76,9 @@ pub struct StoreBooking {
 }
 ```
 
-## Query a Jalali month
+## Querying a Jalali month
 
-A month becomes a range of Gregorian dates, so the column's index is used. [More about queries](../queries/)
+A Jalali month becomes a range of Gregorian dates in the query, so the database can use the index of the column. [More about queries](../queries/)
 
 ```rust
 use laravel_jalali::Period;
@@ -97,7 +97,9 @@ let shipped = Order::query()
     .await?;
 ```
 
-## Convert and format
+## Converting and formatting
+
+Convert a value of Rust to a Jalali date:
 
 ```rust
 use laravel_jalali::{ToJalali, to_jalali};
@@ -107,6 +109,8 @@ let (year, month, day) = to_jalali(2026, 12, 26)?;       // 1405, 10, 5
 let moment = Timestamp::now().to_jalali();  // the Jalali date of any Timestamp
 moment.format("Y/m/d");                     // or its text
 ```
+
+Then format the date for your readers:
 
 ```rust
 use laravel_jalali::{Locale, number_to_words, to_persian_digits};

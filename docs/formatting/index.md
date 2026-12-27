@@ -2,7 +2,9 @@
 
 Show a date in the layout, the digits, and the language that your readers expect.
 
-## Show a date
+## Formatting a date
+
+Format a date with a layout, in words, or as the time that has passed:
 
 ```rust
 use laravel_jalali::{Locale, number_to_words, to_persian_digits};
@@ -40,7 +42,7 @@ Jalali::numberToWords(1250000);            // => یک میلیون و دویست
 
 ## Layout letters
 
-A layout has the letters of PHP's `date`:
+A layout uses the same letters as PHP's `date` function:
 
 | Letters | Show |
 | --- | --- |
@@ -56,11 +58,11 @@ A layout has the letters of PHP's `date`:
 | `e` `T` `P` `O` `Z` | Time zone and its offset |
 | `c` `r` `U` | ISO 8601, a full date with its offset, and Unix time |
 
-A backslash keeps a letter as it is, and strftime's `%Y` and `%B` work too.
+A backslash before a letter keeps the letter as it is. The letters of strftime, such as `%Y` and `%B`, also work.
 
 ## Languages
 
-Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are included. Dates use the package's language unless you name another, such as the request's:
+The package has Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto. A date uses the language in the [configuration](../install/#settings), unless you name another one, such as the language of the request:
 
 ```rust
 use laravel_jalali::Locale;
@@ -81,5 +83,5 @@ $user->paid_at->format('l j F Y', Jalali::currentLocale());
 $user->paid_at->forHumans(Jalali::currentLocale());
 ```
 
-`register_locale` (Rust), `RegisterLocale` (Go), `Jalali::registerLocale()` (PHP) adds a language of your own.
+To add another language, call `register_locale` (Rust), `RegisterLocale` (Go), `Jalali::registerLocale()` (PHP).
 

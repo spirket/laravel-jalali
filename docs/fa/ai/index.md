@@ -1,10 +1,10 @@
-# استفاده از پکیج با هوش مصنوعی
+# استفاده از Laravel Jalali با هوش مصنوعی
 
-به دستیار کدنویسی، مثل Claude Code، Cursor یا Codex، یاد بدهید که از پکیج بدون حدس زدن استفاده کند.
+قواعد و مثال‌های پکیج را در اختیار دستیار کدنویسی، مانند Claude Code، Cursor یا Codex، بگذارید.
 
-## اضافه کردن skill
+## افزودن skill
 
-این پکیج یک skill دارد که قواعد و کد آن را به دستیار یاد می‌دهد. با این دستور به برنامهٔ خود اضافه کنید:
+این پکیج یک skill دارد که قواعد و کد آن را به دستیار یاد می‌دهد. آن را به برنامه‌ی خود اضافه کنید:
 
 ```text
 npx skills add spirket/laravel-jalali
@@ -18,14 +18,14 @@ Download https://raw.githubusercontent.com/spirket/laravel-jalali/main/.agents/s
 
 این skill قواعد پکیج و کد آن را به هر سه زبان دارد، و تست‌ها آن کد را اجرا می‌کنند.
 
-## همهٔ راهنما در یک فایل
+## همه‌ی راهنما در یک فایل
 
-- [llms.txt](https://spirket.github.io/laravel-jalali/llms.txt) فهرست صفحه‌هاست و هر صفحه یک نسخهٔ Markdown دارد.
-- [llms-full.txt](https://spirket.github.io/laravel-jalali/llms-full.txt) همهٔ راهنما را به انگلیسی در یک فایل دارد، برای دستیاری که به پروژهٔ شما دسترسی ندارد.
+- [llms.txt](https://spirket.github.io/laravel-jalali/llms.txt) فهرست صفحه‌هاست و هر صفحه یک نسخه‌ی Markdown دارد.
+- [llms-full.txt](https://spirket.github.io/laravel-jalali/llms-full.txt) همه‌ی راهنما را به انگلیسی در یک فایل دارد، برای دستیاری که به پروژه‌ی شما دسترسی ندارد.
 
-در صفحهٔ عریض، هر صفحه دکمهٔ «کپی به‌صورت Markdown» هم دارد.
+در صفحه‌ی عریض، هر صفحه دکمه‌ی «کپی به صورت Markdown» هم دارد.
 
 ## تغییر پکیج با هوش مصنوعی
 
-فایل [AGENTS.md](https://github.com/spirket/laravel-jalali/blob/main/AGENTS.md) ساختار، بررسی‌ها و قواعد مخزن را توضیح می‌دهد. [راهنمای مشارکت](https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.fa.md) می‌گوید یک تغییر چطور پذیرفته می‌شود.
+فایل [AGENTS.md](https://github.com/spirket/laravel-jalali/blob/main/AGENTS.md) ساختار، بررسی‌ها و قواعد مخزن را توضیح می‌دهد. [راهنمای مشارکت](https://github.com/spirket/laravel-jalali/blob/main/CONTRIBUTING.fa.md) روش ارسال یک تغییر را توضیح می‌دهد.
 
