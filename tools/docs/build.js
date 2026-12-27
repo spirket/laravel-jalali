@@ -776,7 +776,7 @@ fs.writeFileSync(
   <main>
     <h1>This page isn’t in the calendar<span class="dot">.</span></h1>
     <p><a class="button" href="${site}">Go to the first page${icons.forward}</a></p>
-    <p lang="fa" dir="rtl"><a href="${languages.fa.url}">این صفحه وجود ندارد. رفتن به صفحهٔ اول</a></p>
+    <p lang="fa" dir="rtl"><a href="${languages.fa.url}">این صفحه وجود ندارد. رفتن به صفحه‌ی اول</a></p>
   </main>
 </body>
 </html>
