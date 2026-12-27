@@ -18,7 +18,7 @@ final class Holidays
     /** @var array<string, string|null>|(Closure(): array<string, string|null>)|null */
     private static array|Closure|null $source = null;
 
-    /** @var array<array-key, mixed>|null The list that is made of. */
+    /** @var array<array-key, mixed>|null The list that the changes are made of. */
     private static ?array $list = null;
 
     /** @var array<int, string>|null The changes by date, such as 14060205. An empty name removes a holiday. */
@@ -31,6 +31,7 @@ final class Holidays
         self::$changes = is_array($source) ? self::read($source) : null;
         self::$list = null;
         self::$source = $source;
+        Answers::forget();
     }
 
     /**
@@ -41,10 +42,18 @@ final class Holidays
     public static function changes(): array
     {
         if (self::$source instanceof Closure) {
+            $answers = Answers::current();
+            if ($answers?->changes !== null) {
+                return $answers->changes;
+            }
             $list = (self::$source)();
             if (self::$changes === null || self::$list !== $list) {
                 self::$changes = self::read($list);
                 self::$list = $list;
+            }
+
+            if ($answers !== null) {
+                $answers->changes = self::$changes;
             }
 
             return self::$changes;

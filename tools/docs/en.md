@@ -42,7 +42,10 @@ When an admin changes the settings in a panel, give the package a function that 
 
 {{settings-using}}
 
-The function runs for each operation, such as formatting a date, and the package never keeps its answer. A change applies at once, without a restart of the server, Octane, or a queue worker. So it must be fast: read from memory or a cache, not from the database. In Go and Rust, it can't use the package's dates itself.
+The package asks the function again and again, so a change applies without a restart of the server, Octane, or a queue worker:
+
+- **PHP:** once in each request and each queue job, when a date first needs the settings. The function can read the database, which costs one query. A change applies to the next request or job. A command of yours that never ends calls `app()->forgetScopedInstances()` in its loop.
+- **Go and Rust:** for each operation, such as formatting a date, so a change applies at once. The function reads what the application keeps in memory, as above, and can't use the package's dates itself.
 
 A setting that is missing, `null`, or an empty text comes from the fallback. An empty list is used as it is, such as a weekend without days. When a setting can't be used, such as an unknown time zone, the error goes to the log and the whole answer is replaced by the fallback. Holidays that you [set in code](../holidays/#change) win over the ones from this function.
 
@@ -335,7 +338,7 @@ Or keep the days in your database, and pass them when the application starts and
 
 {{set-holidays}}
 
-Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs for each operation that needs the holidays, so a change applies without a restart. Cache a list that is in the database. In Go and Rust, [a function for the settings](../install/#settings-using) can return the holidays in the same way.
+Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs once in each request and queue job, when a date first asks for a holiday. It can read the database, and a change applies without a restart. In Go and Rust, [a function for the settings](../install/#settings-using) can return the holidays in the same way.
 
 ## Formatting {#formatting}
 

@@ -2,6 +2,7 @@
 
 namespace Negahi\Jalali;
 
+use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Factory;
 use Illuminate\Validation\Validator;
@@ -17,10 +18,13 @@ final class JalaliServiceProvider extends ServiceProvider
         $app = $this->app;
         Settings::use(static fn (): array => (array) $app->make('config')->get('jalali'));
         Settings::resolveUsing(null);
+        $app->scoped(Answers::class);
     }
 
     public function boot(): void
     {
+        // Laravel forgets the answers between the requests of Octane and the jobs of a worker, but not between those of a test.
+        $this->app->make('events')->listen(RequestHandled::class, Answers::forget(...));
         $this->loadJsonTranslationsFrom(dirname(__DIR__, 2).'/lang');
         $this->callAfterResolving('validator', self::addRules(...));
         $this->callAfterResolving('blade.compiler', self::addDirectives(...));

@@ -49,7 +49,7 @@ final class HolidaysTest extends TestCase
         $this->assertTrue(self::d(1406, 1, 1)->isHoliday());
         $this->assertTrue(Jalali::holidaysKnown(1407));
 
-        // A worker that runs for days sees each change of a closure, which one operation calls once.
+        // One request or job calls a closure once, and the next one sees its changes.
         [$calls, $list] = [0, ['1406-02-05' => 'x']];
         Jalali::setHolidays(function () use (&$calls, &$list): array {
             $calls++;
@@ -58,13 +58,15 @@ final class HolidaysTest extends TestCase
         });
         $this->assertSame(0, $calls);
         $this->assertTrue($added->isHoliday() && $removed->isHoliday());
+        $this->assertSame(1, $calls);
         $list = [];
+        $this->assertTrue($added->isHoliday());
+        $this->app->forgetScopedInstances();
         $this->assertFalse($added->isHoliday());
-        $calls = 0;
         Period::month(1406, 2)->workingDays();
         Period::month(1406, 2)->holidays();
         $added->addWorkingDays(30);
-        $this->assertSame(3, $calls);
+        $this->assertSame(2, $calls);
 
         Jalali::setHolidays(null);
         $this->assertFalse($added->isHoliday());

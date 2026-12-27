@@ -67,7 +67,7 @@ func Options() laravel.Options {
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
-For settings that an admin changes in a panel, give a function that returns them. It runs for each operation, so read from memory or a cache, never from the database. The configuration is the fallback.
+For settings that an admin changes in a panel, give a function that returns them. In PHP it runs once in a request or a queue job, and can read the database. In Go and Rust it runs for each operation, and reads from memory. The configuration is the fallback.
 
 ```rust
 use std::sync::RwLock;
@@ -97,12 +97,12 @@ jalali.SettingsUsing(func(cfg *jalali.Config) {
 ```
 
 ```php
-// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
-// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
-use Illuminate\Support\Facades\Cache;
+// app/Providers/AppServiceProvider.php, in boot(). Setting is your own model, whose value is an array with the keys of config/jalali.php:
+// Setting::create(['name' => 'jalali', 'value' => ['locale' => 'en', 'weekend' => ['friday']]]);
+use App\Models\Setting;
 use Negahi\Jalali\Jalali;
 
-Jalali::settingsUsing(fn () => Cache::get('jalali'));
+Jalali::settingsUsing(fn () => Setting::firstWhere('name', 'jalali')?->value);
 ```
 
 ## Models

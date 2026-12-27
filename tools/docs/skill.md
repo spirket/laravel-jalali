@@ -26,7 +26,7 @@ The package has the same features in Go (`github.com/spirket/laravel-jalali`), R
 
 {{register}}
 
-For settings that an admin changes in a panel, give a function that returns them. It runs for each operation, so read from memory or a cache, never from the database. The configuration is the fallback.
+For settings that an admin changes in a panel, give a function that returns them. In PHP it runs once in a request or a queue job, and can read the database. In Go and Rust it runs for each operation, and reads from memory. The configuration is the fallback.
 
 {{settings-using}}
 

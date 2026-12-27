@@ -118,12 +118,12 @@ settings_using(|config| {
 ```
 
 ```php
-// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
-// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
-use Illuminate\Support\Facades\Cache;
+// app/Providers/AppServiceProvider.php, in boot(). Setting is your own model, whose value is an array with the keys of config/jalali.php:
+// Setting::create(['name' => 'jalali', 'value' => ['locale' => 'en', 'weekend' => ['friday']]]);
+use App\Models\Setting;
 use Negahi\Jalali\Jalali;
 
-Jalali::settingsUsing(fn () => Cache::get('jalali'));
+Jalali::settingsUsing(fn () => Setting::firstWhere('name', 'jalali')?->value);
 ```
 
 ## model
