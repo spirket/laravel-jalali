@@ -68,6 +68,8 @@ pub fn configure() -> ApplicationBuilder {
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
+For settings that an admin changes in a panel, use `jalali.SettingsUsing` in Go, `settings_using` in Rust, or `Jalali::settingsUsing` in PHP. A change applies without a restart. [How it works](https://spirket.github.io/laravel-jalali/install/#settings-using)
+
 ## Models
 
 The field's type is the accessor and the mutator. The database keeps an ordinary Gregorian column.

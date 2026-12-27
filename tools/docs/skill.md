@@ -26,6 +26,10 @@ The package has the same features in Go (`github.com/spirket/laravel-jalali`), R
 
 {{register}}
 
+For settings that an admin changes in a panel, give a function that returns them. It runs for each operation, so read from memory or a cache, never from the database. The configuration is the fallback.
+
+{{settings-using}}
+
 ## Models
 
 {{model}}

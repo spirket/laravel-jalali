@@ -67,6 +67,44 @@ func Options() laravel.Options {
 // For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
+For settings that an admin changes in a panel, give a function that returns them. It runs for each operation, so read from memory or a cache, never from the database. The configuration is the fallback.
+
+```rust
+use std::sync::RwLock;
+use laravel_jalali::{Weekday, settings_using};
+
+/// What the panel saved. The application fills it when it starts, and after each change.
+static SAVED: RwLock<Option<(String, Vec<Weekday>)>> = RwLock::new(None);
+
+settings_using(|config| {
+    if let Some((locale, weekend)) = &*SAVED.read().unwrap() {
+        config.locale = locale.clone();
+        config.weekend = weekend.clone();
+    }
+});
+```
+
+```go
+// What the panel saved. The application fills it when it starts, and after each change.
+var saved atomic.Pointer[jalali.Config]
+
+jalali.SettingsUsing(func(cfg *jalali.Config) {
+	if panel := saved.Load(); panel != nil {
+		cfg.Locale = panel.Locale
+		cfg.Weekend = panel.Weekend
+	}
+})
+```
+
+```php
+// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
+// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
+use Illuminate\Support\Facades\Cache;
+use Negahi\Jalali\Jalali;
+
+Jalali::settingsUsing(fn () => Cache::get('jalali'));
+```
+
 ## Models
 
 ```rust

@@ -4,7 +4,7 @@ use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 use laravel::config::Section;
 use laravel::time::tz::TimeZone;
 
-use crate::{Error, JalaliDate, Locale, Weekday, holidays, set_holidays};
+use crate::{Error, JalaliDate, Locale, Weekday, holidays};
 
 /// The formats that [`JalaliConfig`] has unless set, which the parsers read by themselves.
 pub const DATE_FORMAT: &str = "Y-m-d";
@@ -47,16 +47,118 @@ pub struct Settings {
     pub date_format: String,
     pub datetime_format: String,
     pub weekend: Vec<Weekday>,
+    /// The holidays of the file and of `holidays`, together.
+    pub changes: Arc<BTreeMap<JalaliDate, String>>,
 }
 
-static CURRENT: LazyLock<RwLock<Arc<Settings>>> = LazyLock::new(|| {
-    let settings = Settings::from_config(JalaliConfig::default()).expect("the default settings should be valid");
+/// The settings of [`configure`], and what they became.
+struct Configured {
+    config: JalaliConfig,
+    settings: Arc<Settings>,
+}
 
-    RwLock::new(Arc::new(settings))
+static CURRENT: LazyLock<RwLock<Arc<Configured>>> = LazyLock::new(|| {
+    let config = JalaliConfig::default();
+    let settings = Settings::from_config(config.clone()).expect("the default settings should be valid");
+
+    RwLock::new(Arc::new(Configured {
+        config,
+        settings: Arc::new(settings),
+    }))
 });
 
+type Resolver = Arc<dyn Fn(&mut JalaliConfig) + Send + Sync>;
+
+/// The function of [`settings_using`], if any.
+static RESOLVER: RwLock<Option<Resolver>> = RwLock::new(None);
+
+/// What the resolver's last answer became, or `None` when it couldn't be used. It is used again only
+/// for an equal answer, to save reading its time zone and holidays again.
+struct Resolved {
+    base: Arc<Configured>,
+    asked: JalaliConfig,
+    settings: Option<Arc<Settings>>,
+}
+
+static RESOLVED: RwLock<Option<Resolved>> = RwLock::new(None);
+
+/// Asks the application for the settings, such as those that an admin changes in a panel:
+///
+/// ```
+/// use std::sync::RwLock;
+///
+/// /// What the panel saved. The application fills it when it starts, and after each change.
+/// static LOCALE: RwLock<String> = RwLock::new(String::new());
+///
+/// laravel_jalali::settings_using(|config| {
+///     config.locale = LOCALE.read().unwrap().clone();
+/// });
+/// # assert_eq!(laravel_jalali::jalali!(1405/10/5).format("j F"), "5 دی");
+///
+/// *LOCALE.write().unwrap() = "en".to_owned();
+/// assert_eq!(laravel_jalali::jalali!(1405/10/5).format("j F"), "5 Dey");
+/// ```
+///
+/// The function gets the settings of the application's configuration. They stay where it leaves a
+/// field alone or a text empty. It is called for
+/// each operation, such as formatting a date, and its answer is never kept, so a change applies at
+/// once. It isn't async: read the settings from memory or a cache, not from the database. It can
+/// run on several threads at once, and it can't use the dates of this package itself.
+///
+/// Settings that can't be used, such as an unknown time zone, are written to the log, and those of the
+/// configuration are used. Holidays that
+/// [`set_holidays`](crate::set_holidays) set win over the ones here.
+pub fn settings_using(change: impl Fn(&mut JalaliConfig) + Send + Sync + 'static) {
+    *RESOLVER.write().unwrap_or_else(PoisonError::into_inner) = Some(Arc::new(change));
+}
+
+/// Returns the settings of now. An operation that needs them more than once asks once, so that they
+/// can't change in the middle of it.
 pub fn settings() -> Arc<Settings> {
-    Arc::clone(&CURRENT.read().unwrap_or_else(PoisonError::into_inner))
+    let base = Arc::clone(&CURRENT.read().unwrap_or_else(PoisonError::into_inner));
+    let Some(change) = RESOLVER.read().unwrap_or_else(PoisonError::into_inner).clone() else {
+        return Arc::clone(&base.settings);
+    };
+
+    let mut asked = base.config.clone();
+    change(&mut asked);
+    let mut seen = false;
+    if let Some(last) = &*RESOLVED.read().unwrap_or_else(PoisonError::into_inner)
+        && Arc::ptr_eq(&last.base, &base)
+        && last.asked == asked
+    {
+        if let Some(settings) = &last.settings {
+            return Arc::clone(settings);
+        }
+        seen = true;
+    }
+
+    let mut config = asked.clone();
+    if config.timezone.is_empty() {
+        config.timezone.clone_from(&base.config.timezone);
+    }
+    if config.locale.is_empty() {
+        config.locale.clone_from(&base.config.locale);
+    }
+    if config.date_format.is_empty() {
+        config.date_format.clone_from(&base.config.date_format);
+    }
+    if config.datetime_format.is_empty() {
+        config.datetime_format.clone_from(&base.config.datetime_format);
+    }
+    let settings = match Settings::from_config(config) {
+        Ok(settings) => Some(Arc::new(settings)),
+        Err(error) => {
+            if !seen {
+                tracing::error!(%error, "The settings of laravel_jalali::settings_using can't be used, so the ones of the configuration are.");
+            }
+            None
+        }
+    };
+    let used = Arc::clone(settings.as_ref().unwrap_or(&base.settings));
+    *RESOLVED.write().unwrap_or_else(PoisonError::into_inner) = Some(Resolved { base, asked, settings });
+
+    used
 }
 
 impl Settings {
@@ -76,33 +178,35 @@ impl Settings {
             )));
         }
 
+        let mut changes = match &config.holidays_file {
+            Some(path) => holidays::read(path)?,
+            None => BTreeMap::new(),
+        };
+        changes.extend(config.holidays);
+
         Ok(Self {
             timezone,
             locale,
             date_format: config.date_format,
             datetime_format: config.datetime_format,
             weekend: config.weekend,
+            changes: Arc::new(changes),
         })
     }
 }
 
 /// Changes the settings of a program that doesn't register
 /// [`JalaliServiceProvider`](crate::JalaliServiceProvider). Call it once, while the program starts.
+/// [`settings_using`] is for settings that change later.
 ///
 /// # Errors
 ///
 /// Returns an error when the time zone or the language is unknown, or when the file of holidays
 /// can't be read.
-pub fn configure(mut config: JalaliConfig) -> Result<(), Error> {
-    let mut changes = match &config.holidays_file {
-        Some(path) => holidays::read(path)?,
-        None => BTreeMap::new(),
-    };
-    changes.append(&mut config.holidays);
-
-    let settings = Settings::from_config(config)?;
-    set_holidays(changes);
-    *CURRENT.write().unwrap_or_else(PoisonError::into_inner) = Arc::new(settings);
+pub fn configure(config: JalaliConfig) -> Result<(), Error> {
+    let settings = Arc::new(Settings::from_config(config.clone())?);
+    holidays::forget_changes();
+    *CURRENT.write().unwrap_or_else(PoisonError::into_inner) = Arc::new(Configured { config, settings });
 
     Ok(())
 }

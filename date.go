@@ -6,6 +6,7 @@ import (
 	"database/sql/driver"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"go.laravel.com/date"
@@ -388,13 +389,7 @@ func (d Date) IsBirthday(other Date) bool {
 // IsWeekend reports whether d is a Thursday or a Friday, or one of the days
 // that [Config.Weekend] sets.
 func (d Date) IsWeekend() bool {
-	for _, day := range settings().Weekend {
-		if d.Weekday() == day {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(settings().Weekend, d.Weekday())
 }
 
 // IsWeekday reports whether d isn't in the weekend. [Date.IsWorkingDay] leaves
@@ -464,7 +459,9 @@ func (d Date) span(other Date) (int, unit) {
 
 // String returns the date in the default format, such as "1405-10-05".
 func (d Date) String() string {
-	return d.Format(settings().DateFormat)
+	cfg := settings()
+
+	return d.FormatIn(cfg.Locale, cfg.DateFormat)
 }
 
 // MarshalText encodes the date as [Date.String] does, so JSON shows the Jalali

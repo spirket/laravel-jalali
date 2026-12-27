@@ -4,7 +4,7 @@ use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 
 use serde::Deserialize;
 
-use crate::{Error, JalaliDate, Locale, Period, config};
+use crate::{Error, JalaliDate, Locale, Period, config, config::Settings};
 
 /// An official holiday of Iran, or a day off that the application added.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -75,11 +75,55 @@ impl Official {
 
 type Changes = BTreeMap<JalaliDate, String>;
 
-/// What the application changed in the official list.
-static CHANGES: LazyLock<RwLock<Arc<Changes>>> = LazyLock::new(RwLock::default);
+/// What [`set_holidays`] changed in the official list. It is `None` until a call, and the changes are
+/// then those of the settings.
+static CHANGES: RwLock<Option<Arc<Changes>>> = RwLock::new(None);
 
-fn changes() -> Arc<Changes> {
-    Arc::clone(&CHANGES.read().unwrap_or_else(PoisonError::into_inner))
+/// Leaves the changes to the settings again.
+pub fn forget_changes() {
+    *CHANGES.write().unwrap_or_else(PoisonError::into_inner) = None;
+}
+
+/// The days off for one operation.
+struct DaysOff {
+    settings: Arc<Settings>,
+    changes: Arc<Changes>,
+}
+
+impl DaysOff {
+    fn now() -> Self {
+        let settings = config::settings();
+        let set = CHANGES.read().unwrap_or_else(PoisonError::into_inner).clone();
+        let changes = set.unwrap_or_else(|| Arc::clone(&settings.changes));
+
+        Self { settings, changes }
+    }
+
+    fn holiday(&self, date: JalaliDate) -> Option<String> {
+        if let Some(name) = self.changes.get(&date) {
+            return (!name.is_empty()).then(|| name.clone());
+        }
+
+        let english = self.settings.locale == Locale::ENGLISH;
+        let names: Vec<_> = OFFICIAL
+            .on(date)
+            .map(|occasion| if english { &*occasion.en } else { &*occasion.fa })
+            .collect();
+
+        (!names.is_empty()).then(|| names.join(if english { ", " } else { "، " }))
+    }
+
+    fn is_holiday(&self, date: JalaliDate) -> bool {
+        if let Some(name) = self.changes.get(&date) {
+            return !name.is_empty();
+        }
+
+        OFFICIAL.on(date).next().is_some()
+    }
+
+    fn is_working_day(&self, date: JalaliDate) -> bool {
+        !self.settings.weekend.contains(&date.weekday()) && !self.is_holiday(date)
+    }
 }
 
 /// Changes the official holidays, for the whole process and at once, so an application can keep
@@ -103,7 +147,7 @@ fn changes() -> Arc<Changes> {
 pub fn set_holidays<N: Into<String>>(changes: impl IntoIterator<Item = (JalaliDate, N)>) {
     let changes = changes.into_iter().map(|(date, name)| (date, name.into())).collect();
 
-    *CHANGES.write().unwrap_or_else(PoisonError::into_inner) = Arc::new(changes);
+    *CHANGES.write().unwrap_or_else(PoisonError::into_inner) = Some(Arc::new(changes));
 }
 
 /// Reads the changes in a JSON file, such as
@@ -132,7 +176,8 @@ pub fn read(path: &str) -> Result<Changes, Error> {
 #[must_use]
 pub fn holidays_known(year: i16) -> bool {
     OFFICIAL.by_date.keys().any(|date| date.year() == year)
-        || changes()
+        || DaysOff::now()
+            .changes
             .iter()
             .any(|(date, name)| date.year() == year && !name.is_empty())
 }
@@ -142,34 +187,20 @@ impl JalaliDate {
     /// English when that is the default language, and in Persian otherwise.
     #[must_use]
     pub fn holiday(self) -> Option<String> {
-        if let Some(name) = changes().get(&self) {
-            return (!name.is_empty()).then(|| name.clone());
-        }
-
-        let english = config::settings().locale == Locale::ENGLISH;
-        let names: Vec<_> = OFFICIAL
-            .on(self)
-            .map(|occasion| if english { &*occasion.en } else { &*occasion.fa })
-            .collect();
-
-        (!names.is_empty()).then(|| names.join(if english { ", " } else { "، " }))
+        DaysOff::now().holiday(self)
     }
 
     /// Returns whether the date is an official holiday of Iran, or a day off that the application
     /// added. A weekend isn't a holiday by itself.
     #[must_use]
     pub fn is_holiday(self) -> bool {
-        if let Some(name) = changes().get(&self) {
-            return !name.is_empty();
-        }
-
-        OFFICIAL.on(self).next().is_some()
+        DaysOff::now().is_holiday(self)
     }
 
     /// Returns whether the date is neither in the weekend nor a holiday.
     #[must_use]
     pub fn is_working_day(self) -> bool {
-        !self.is_weekend() && !self.is_holiday()
+        DaysOff::now().is_working_day(self)
     }
 
     /// Returns the date `n` working days later, or earlier when `n` is negative, such as the day
@@ -181,6 +212,7 @@ impl JalaliDate {
         const DAYS_WITHOUT_WORK: u32 = 366;
 
         let (mut date, mut left, mut idle) = (self, n.unsigned_abs(), 0);
+        let off = DaysOff::now();
         while left > 0 && idle < DAYS_WITHOUT_WORK {
             let next = date.add_days(n.signum());
             if next == date {
@@ -188,7 +220,7 @@ impl JalaliDate {
                 break;
             }
             date = next;
-            if date.is_working_day() {
+            if off.is_working_day(date) {
                 left -= 1;
                 idle = 0;
             } else {
@@ -204,15 +236,19 @@ impl Period {
     /// Returns the holidays in the period, in order.
     #[must_use]
     pub fn holidays(self) -> Vec<Holiday> {
+        let off = DaysOff::now();
+
         self.dates()
-            .filter_map(|date| date.holiday().map(|name| Holiday { date, name }))
+            .filter_map(|date| off.holiday(date).map(|name| Holiday { date, name }))
             .collect()
     }
 
     /// Returns the number of days in the period that are neither in the weekend nor holidays.
     #[must_use]
     pub fn working_days(self) -> usize {
-        self.dates().filter(|date| date.is_working_day()).count()
+        let off = DaysOff::now();
+
+        self.dates().filter(|date| off.is_working_day(*date)).count()
     }
 
     fn dates(self) -> impl Iterator<Item = JalaliDate> {

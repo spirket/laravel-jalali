@@ -18,6 +18,9 @@ final class Holidays
     /** @var array<string, string|null>|(Closure(): array<string, string|null>)|null */
     private static array|Closure|null $source = null;
 
+    /** @var array<array-key, mixed>|null The list that is made of. */
+    private static ?array $list = null;
+
     /** @var array<int, string>|null The changes by date, such as 14060205. An empty name removes a holiday. */
     private static ?array $changes = null;
 
@@ -26,13 +29,35 @@ final class Holidays
     {
         // Text that isn't a date fails here, and not in a page that shows a date.
         self::$changes = is_array($source) ? self::read($source) : null;
+        self::$list = null;
         self::$source = $source;
     }
 
-    public static function name(JalaliDate $date, ?string $locale = null): ?string
+    /**
+     * The changes of now. An operation on many days asks once, and passes them to name() and has().
+     *
+     * @return array<int, string>
+     */
+    public static function changes(): array
+    {
+        if (self::$source instanceof Closure) {
+            $list = (self::$source)();
+            if (self::$changes === null || self::$list !== $list) {
+                self::$changes = self::read($list);
+                self::$list = $list;
+            }
+
+            return self::$changes;
+        }
+
+        return self::$changes ?? Settings::get()->changes();
+    }
+
+    /** @param array<int, string>|null $changes */
+    public static function name(JalaliDate $date, ?string $locale = null, ?array $changes = null): ?string
     {
         $key = $date->year * 10000 + $date->month * 100 + $date->day;
-        $change = (self::$changes ??= self::load())[$key] ?? null;
+        $change = ($changes ?? self::changes())[$key] ?? null;
         if ($change !== null) {
             return $change === '' ? null : $change;
         }
@@ -51,10 +76,11 @@ final class Holidays
         return implode($english ? ', ' : '، ', array_column($days, $english ? 1 : 0));
     }
 
-    public static function has(JalaliDate $date): bool
+    /** @param array<int, string>|null $changes */
+    public static function has(JalaliDate $date, ?array $changes = null): bool
     {
         $key = $date->year * 10000 + $date->month * 100 + $date->day;
-        $change = (self::$changes ??= self::load())[$key] ?? null;
+        $change = ($changes ?? self::changes())[$key] ?? null;
         if ($change !== null) {
             return $change !== '';
         }
@@ -69,7 +95,7 @@ final class Holidays
         if (isset(self::official()['years'][$year])) {
             return true;
         }
-        foreach (self::$changes ??= self::load() as $key => $name) {
+        foreach (self::changes() as $key => $name) {
             if ($name !== '' && intdiv($key, 10000) === $year) {
                 return true;
             }
@@ -85,13 +111,8 @@ final class Holidays
     }
 
     /** @return array<int, string> */
-    private static function load(): array
+    public static function fromSettings(Settings $settings): array
     {
-        if (self::$source instanceof Closure) {
-            return self::read((self::$source)());
-        }
-
-        $settings = Settings::get();
         // A day in the settings wins over the same day in the file.
         $changes = self::read($settings->holidays);
         if ($settings->holidaysFile !== null) {

@@ -110,3 +110,47 @@ return [
 ];
 ```
 
+## تنظیمات از پنل
+
+اگر مدیر تنظیمات را در پنل عوض می‌کند، تابعی به پکیج بدهید که آن‌ها را برگرداند. این کار اختیاری است و تنظیمات بالا جایگزین آن هستند:
+
+```rust
+use std::sync::RwLock;
+use laravel_jalali::{Weekday, settings_using};
+
+/// What the panel saved. The application fills it when it starts, and after each change.
+static SAVED: RwLock<Option<(String, Vec<Weekday>)>> = RwLock::new(None);
+
+settings_using(|config| {
+    if let Some((locale, weekend)) = &*SAVED.read().unwrap() {
+        config.locale = locale.clone();
+        config.weekend = weekend.clone();
+    }
+});
+```
+
+```go
+// What the panel saved. The application fills it when it starts, and after each change.
+var saved atomic.Pointer[jalali.Config]
+
+jalali.SettingsUsing(func(cfg *jalali.Config) {
+	if panel := saved.Load(); panel != nil {
+		cfg.Locale = panel.Locale
+		cfg.Weekend = panel.Weekend
+	}
+})
+```
+
+```php
+// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
+// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
+use Illuminate\Support\Facades\Cache;
+use Negahi\Jalali\Jalali;
+
+Jalali::settingsUsing(fn () => Cache::get('jalali'));
+```
+
+این تابع در هر عملیات، مثل قالب‌بندی یک تاریخ، اجرا می‌شود و پکیج جوابش را هیچ‌وقت نگه نمی‌دارد. تغییر بدون راه‌اندازی دوبارهٔ سرور، Octane یا queue worker همان لحظه اثر می‌کند. پس تابع باید سریع باشد: از حافظه یا cache بخوانید، نه از پایگاه داده. در Go و Rust، خود تابع نمی‌تواند از تاریخ‌های پکیج استفاده کند.
+
+تنظیمی که نباشد، `null` باشد یا متن خالی باشد از تنظیمات جایگزین می‌آید. فهرست خالی همان‌طور که هست استفاده می‌شود، مثل آخر هفتهٔ بدون روز. اگر تنظیمی قابل استفاده نباشد، مثل منطقهٔ زمانی ناشناخته، خطا در log نوشته می‌شود و تنظیمات جایگزین به جای کل جواب می‌آید. تعطیلاتی که [در کد می‌دهید](../holidays/#change) بر تعطیلات این تابع مقدم‌اند.
+

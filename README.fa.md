@@ -82,6 +82,8 @@ pub fn configure() -> ApplicationBuilder {
 
 <div dir="rtl">
 
+برای تنظیماتی که مدیر در پنل عوض می‌کند، از `jalali.SettingsUsing` در Go، `settings_using` در Rust یا `Jalali::settingsUsing` در PHP استفاده کنید. تغییر بدون راه‌اندازی دوباره اثر می‌کند. [بیشتر](https://spirket.github.io/laravel-jalali/fa/install/#settings-using)
+
 ## مدل‌ها
 
 نوع فیلد همان accessor و mutator است. در پایگاه داده یک ستون معمولی میلادی می‌ماند.

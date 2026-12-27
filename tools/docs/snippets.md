@@ -88,6 +88,44 @@ return [
 ];
 ```
 
+## settings-using
+
+```go
+// What the panel saved. The application fills it when it starts, and after each change.
+var saved atomic.Pointer[jalali.Config]
+
+jalali.SettingsUsing(func(cfg *jalali.Config) {
+	if panel := saved.Load(); panel != nil {
+		cfg.Locale = panel.Locale
+		cfg.Weekend = panel.Weekend
+	}
+})
+```
+
+```rust
+use std::sync::RwLock;
+use laravel_jalali::{Weekday, settings_using};
+
+/// What the panel saved. The application fills it when it starts, and after each change.
+static SAVED: RwLock<Option<(String, Vec<Weekday>)>> = RwLock::new(None);
+
+settings_using(|config| {
+    if let Some((locale, weekend)) = &*SAVED.read().unwrap() {
+        config.locale = locale.clone();
+        config.weekend = weekend.clone();
+    }
+});
+```
+
+```php
+// app/Providers/AppServiceProvider.php, in boot(). The panel saves an array with the keys of config/jalali.php:
+// Cache::forever('jalali', ['locale' => 'en', 'weekend' => ['friday']]);
+use Illuminate\Support\Facades\Cache;
+use Negahi\Jalali\Jalali;
+
+Jalali::settingsUsing(fn () => Cache::get('jalali'));
+```
+
 ## model
 
 ```go

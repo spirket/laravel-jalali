@@ -7,6 +7,7 @@ import (
 	"iter"
 	"maps"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -78,7 +79,8 @@ var official = sync.OnceValue(func() officialHolidays {
 	return list
 })
 
-// holidayChanges is what the application changed in the official list.
+// holidayChanges is what [SetHolidays] changed in the official list. It is nil
+// until a call, and the changes are then those of the settings.
 var holidayChanges atomic.Pointer[map[Date]string]
 
 // SetHolidays changes the official holidays, for the whole process and at once,
@@ -94,15 +96,38 @@ var holidayChanges atomic.Pointer[map[Date]string]
 // the changes of the one before and those of [Config], so SetHolidays(nil)
 // brings the official list back.
 func SetHolidays(changes map[Date]string) error {
-	for d := range changes {
-		if !d.IsValid() {
-			return fmt.Errorf("jalali: the holiday %04d-%02d-%02d isn't a Jalali date", d.Year, d.Month, d.Day)
-		}
+	if err := checkHolidays(changes); err != nil {
+		return err
 	}
 	changes = maps.Clone(changes)
 	holidayChanges.Store(&changes)
 
 	return nil
+}
+
+func checkHolidays(changes map[Date]string) error {
+	for d := range changes {
+		if !d.IsValid() {
+			return fmt.Errorf("jalali: the holiday %04d-%02d-%02d isn't a Jalali date", d.Year, d.Month, d.Day)
+		}
+	}
+
+	return nil
+}
+
+// calendar is the days off for one operation.
+type calendar struct {
+	cfg     *Config
+	changes map[Date]string
+}
+
+func daysOff() calendar {
+	cfg := settings()
+	if set := holidayChanges.Load(); set != nil {
+		return calendar{cfg, *set}
+	}
+
+	return calendar{cfg, cfg.changes}
 }
 
 // readHolidays reads the changes in a JSON file, such as
@@ -128,7 +153,7 @@ func HolidaysKnown(year int) bool {
 	if official().years[year] {
 		return true
 	}
-	for d, name := range *holidayChanges.Load() {
+	for d, name := range daysOff().changes {
 		if d.Year == year && name != "" {
 			return true
 		}
@@ -141,12 +166,16 @@ func HolidaysKnown(year int) bool {
 // name is in English when that is the default language, and in Persian
 // otherwise.
 func (d Date) Holiday() string {
-	if name, changed := (*holidayChanges.Load())[d]; changed {
+	return daysOff().holiday(d)
+}
+
+func (c calendar) holiday(d Date) string {
+	if name, changed := c.changes[d]; changed {
 		return name
 	}
 
 	var names []string
-	locale, separator := settings().Locale, "، "
+	locale, separator := c.cfg.Locale, "، "
 	if locale == English {
 		separator = ", "
 	}
@@ -163,7 +192,11 @@ func (d Date) Holiday() string {
 // IsHoliday reports whether d is an official holiday of Iran, or a day off that
 // the application added. A weekend isn't a holiday by itself.
 func (d Date) IsHoliday() bool {
-	if name, changed := (*holidayChanges.Load())[d]; changed {
+	return daysOff().isHoliday(d)
+}
+
+func (c calendar) isHoliday(d Date) bool {
+	if name, changed := c.changes[d]; changed {
 		return name != ""
 	}
 	list := official()
@@ -174,14 +207,18 @@ func (d Date) IsHoliday() bool {
 
 // IsWorkingDay reports whether d is neither in the weekend nor a holiday.
 func (d Date) IsWorkingDay() bool {
-	return !d.IsWeekend() && !d.IsHoliday()
+	return daysOff().isWorkingDay(d)
+}
+
+func (c calendar) isWorkingDay(d Date) bool {
+	return !slices.Contains(c.cfg.Weekend, d.Weekday()) && !c.isHoliday(d)
 }
 
 // AddWorkingDays returns the date n working days later, or earlier when n is
 // negative, such as the day that a payment clears. AddWorkingDays(1) is the
 // next working day, and AddWorkingDays(0) is d itself.
 func (d Date) AddWorkingDays(n int) Date {
-	step := 1
+	step, off := 1, daysOff()
 	if n < 0 {
 		step, n = -1, -n
 	}
@@ -192,7 +229,7 @@ func (d Date) AddWorkingDays(n int) Date {
 			break
 		}
 		d = next
-		if d.IsWorkingDay() {
+		if off.isWorkingDay(d) {
 			n--
 			idle = 0
 		}
@@ -208,8 +245,9 @@ const daysWithoutWork = 366
 // Holidays returns the holidays in the period, in order.
 func (p Period) Holidays() []Holiday {
 	var holidays []Holiday
+	off := daysOff()
 	for d := range p.dates() {
-		if name := d.Holiday(); name != "" {
+		if name := off.holiday(d); name != "" {
 			holidays = append(holidays, Holiday{d, name})
 		}
 	}
@@ -220,9 +258,9 @@ func (p Period) Holidays() []Holiday {
 // WorkingDays returns the number of days in the period that are neither in the
 // weekend nor holidays.
 func (p Period) WorkingDays() int {
-	days := 0
+	days, off := 0, daysOff()
 	for d := range p.dates() {
-		if d.IsWorkingDay() {
+		if off.isWorkingDay(d) {
 			days++
 		}
 	}

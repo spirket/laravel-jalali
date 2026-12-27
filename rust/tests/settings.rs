@@ -2,7 +2,9 @@
 
 use laravel::Application;
 use laravel::time::Timestamp;
-use laravel_jalali::{JalaliConfig, JalaliServiceProvider, ToJalali, Weekday, configure, jalali};
+use laravel_jalali::{
+    JalaliConfig, JalaliServiceProvider, Period, ToJalali, Weekday, configure, jalali, set_holidays, settings_using,
+};
 
 fn application(env: &[(&'static str, &'static str)]) -> Application {
     Application::configure()
@@ -82,4 +84,93 @@ async fn settings_come_from_the_environment() {
     assert_eq!(jalali!(1405 / 1 / 1).holiday().unwrap(), "Nowruz, Eid al-Fitr");
     // No day is a working day, and the search for one ends.
     assert!(jalali!(1405 / 1 / 1).add_working_days(1) > jalali!(1405 / 1 / 1));
+
+    settings_come_from_the_application();
+}
+
+/// The function of `settings_using` stays, so it has its place after the other test.
+fn settings_come_from_the_application() {
+    use std::sync::Mutex;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    static SAVED: Mutex<Option<JalaliConfig>> = Mutex::new(None);
+    static ASKED: AtomicUsize = AtomicUsize::new(0);
+    let save = |config: JalaliConfig| *SAVED.lock().unwrap() = Some(config);
+    let empty = || JalaliConfig {
+        timezone: String::new(),
+        locale: String::new(),
+        date_format: String::new(),
+        datetime_format: String::new(),
+        ..JalaliConfig::default()
+    };
+
+    configure(JalaliConfig {
+        timezone: "Asia/Kabul".to_owned(),
+        ..JalaliConfig::default()
+    })
+    .unwrap();
+    settings_using(|config| {
+        ASKED.fetch_add(1, Ordering::Relaxed);
+        if let Some(saved) = &*SAVED.lock().unwrap() {
+            config.clone_from(saved);
+        }
+    });
+    let (day, evening) = (
+        jalali!(1405 / 10 / 5),
+        "2026-12-25T20:00:00Z".parse::<Timestamp>().unwrap(),
+    );
+    assert_eq!(day.format("j F"), "5 دی");
+    assert_eq!(ASKED.load(Ordering::Relaxed), 1);
+
+    // Each change applies to the next operation, and what is empty comes from the configuration.
+    save(JalaliConfig {
+        locale: "en".to_owned(),
+        date_format: "Y/m/d".to_owned(),
+        weekend: vec![Weekday::Friday],
+        holidays: [(day, "a".to_owned())].into(),
+        ..empty()
+    });
+    assert_eq!(day.format("j F"), "5 Dey");
+    assert_eq!(day.to_string(), "1405/10/05");
+    assert_eq!(evening.to_jalali().to_string(), "1405-10-05 00:30:00");
+    assert!(!jalali!(1405 / 10 / 10).is_weekend());
+    assert_eq!(day.holiday().as_deref(), Some("a"));
+
+    // One operation asks once.
+    ASKED.store(0, Ordering::Relaxed);
+    let _ = (
+        Period::month(1405, 10).working_days(),
+        day.add_working_days(30),
+        day.to_string(),
+    );
+    assert_eq!(ASKED.load(Ordering::Relaxed), 3);
+
+    set_holidays::<String>([]);
+    assert!(!day.is_holiday());
+
+    // Settings that can't be used leave the configuration, and a later answer works again.
+    let day_only = || JalaliConfig {
+        date_format: "d".to_owned(),
+        ..empty()
+    };
+    for wrong in [
+        JalaliConfig {
+            timezone: "Tehran".to_owned(),
+            ..day_only()
+        },
+        JalaliConfig {
+            locale: "xx".to_owned(),
+            ..day_only()
+        },
+        JalaliConfig {
+            holidays_file: Some("/no/such/file".to_owned()),
+            ..day_only()
+        },
+    ] {
+        save(wrong);
+        assert_eq!(day.to_string(), "1405-10-05");
+        assert_eq!(day.to_string(), "1405-10-05");
+    }
+    save(day_only());
+    assert_eq!(day.to_string(), "05");
 }
