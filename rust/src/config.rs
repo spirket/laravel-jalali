@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::mem;
 use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 
 use laravel::config::Section;
@@ -73,9 +74,10 @@ type Resolver = Arc<dyn Fn(&mut JalaliConfig) + Send + Sync>;
 static RESOLVER: RwLock<Option<Resolver>> = RwLock::new(None);
 
 /// What the resolver's last answer became, or `None` when it couldn't be used. It is used again only
-/// for an equal answer, to save reading its time zone and holidays again.
+/// for an equal answer, to save reading its time zone and file again.
 struct Resolved {
     base: Arc<Configured>,
+    /// The answer without its holidays, because the list can be long.
     asked: JalaliConfig,
     settings: Option<Arc<Settings>>,
 }
@@ -103,7 +105,9 @@ static RESOLVED: RwLock<Option<Resolved>> = RwLock::new(None);
 /// field alone or a text empty. It is called for
 /// each operation, such as formatting a date, and its answer is never kept, so a change applies at
 /// once. It isn't async: read the settings from memory or a cache, not from the database. It can
-/// run on several threads at once, and it can't use the dates of this package itself.
+/// run on several threads at once, and it can't use the dates of this package itself. For a long list
+/// of holidays, call [`set_holidays`](crate::set_holidays) when the list changes, which costs nothing
+/// in each operation.
 ///
 /// Settings that can't be used, such as an unknown time zone, are written to the log, and those of the
 /// configuration are used. Holidays that
@@ -115,20 +119,27 @@ pub fn settings_using(change: impl Fn(&mut JalaliConfig) + Send + Sync + 'static
 /// Returns the settings of now. An operation that needs them more than once asks once, so that they
 /// can't change in the middle of it.
 pub fn settings() -> Arc<Settings> {
+    ask().0
+}
+
+/// Returns the settings of now, and the holidays that the application gave with them, if it did. They
+/// win over the changes of the settings, which are then only those of the file.
+pub fn ask() -> (Arc<Settings>, BTreeMap<JalaliDate, String>) {
     let base = Arc::clone(&CURRENT.read().unwrap_or_else(PoisonError::into_inner));
     let Some(change) = RESOLVER.read().unwrap_or_else(PoisonError::into_inner).clone() else {
-        return Arc::clone(&base.settings);
+        return (Arc::clone(&base.settings), BTreeMap::new());
     };
 
     let mut asked = base.config.clone();
     change(&mut asked);
+    let holidays = mem::take(&mut asked.holidays);
     let mut seen = false;
     if let Some(last) = &*RESOLVED.read().unwrap_or_else(PoisonError::into_inner)
         && Arc::ptr_eq(&last.base, &base)
         && last.asked == asked
     {
         if let Some(settings) = &last.settings {
-            return Arc::clone(settings);
+            return (Arc::clone(settings), holidays);
         }
         seen = true;
     }
@@ -155,7 +166,10 @@ pub fn settings() -> Arc<Settings> {
             None
         }
     };
-    let used = Arc::clone(settings.as_ref().unwrap_or(&base.settings));
+    let used = match &settings {
+        Some(settings) => (Arc::clone(settings), holidays),
+        None => (Arc::clone(&base.settings), BTreeMap::new()),
+    };
     *RESOLVED.write().unwrap_or_else(PoisonError::into_inner) = Some(Resolved { base, asked, settings });
 
     used
@@ -179,7 +193,7 @@ impl Settings {
         }
 
         let mut changes = match &config.holidays_file {
-            Some(path) => holidays::read(path)?,
+            Some(path) => holidays::read(path, &locale)?,
             None => BTreeMap::new(),
         };
         changes.extend(config.holidays);

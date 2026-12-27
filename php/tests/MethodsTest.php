@@ -522,4 +522,14 @@ class MethodsTest extends TestCase
         JalaliDate::today()->startOfDay()->format('l');
         $this->assertSame(1, $reads);
     }
+
+    public function test_the_time_zones_that_are_kept_have_a_limit(): void
+    {
+        for ($minute = 0; $minute < 1500; $minute++) {
+            $timezone = sprintf('+%02d:%02d:%02d', $minute % 12, $minute % 60, intdiv($minute, 60));
+            $this->assertSame($minute % 12, JalaliDateTime::from(0, $timezone)->hour);
+        }
+        $this->assertLessThanOrEqual(1000, count((new \ReflectionProperty(Settings::class, 'timezones'))->getValue()));
+        $this->assertSame('Asia/Tehran', JalaliDateTime::from(0, 'aSIA/tehran')->timezone()->getName());
+    }
 }

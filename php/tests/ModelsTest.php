@@ -310,4 +310,19 @@ final class ModelsTest extends TestCase
             Blade::render("{{ jdate(\$on) }}|{{ jdate(\$at, 'Y/m/d H:i') }}|{{ jago(\$at) }}|{{ jwords(\$on, 'jS F') }}|{{ jdate(\$none).jago(\$none).jwords(\$none) }}|{{ jdigits(jdate(\$on)) }}|{{ \$on }}|{{ jago(\$on) }}|{{ jdate(\$at, 'j F', 'en') }}", $data),
         );
     }
+
+    public function test_a_period_to_the_last_day(): void
+    {
+        $end = self::d(9378, 10, 10);
+        foreach (['9999-12-31 23:59:59', '9999-12-31 00:00:00', '2026-12-26 00:00:00'] as $time) {
+            DB::table('bookings')->insert(['starts_on' => substr($time, 0, 10), 'paid_at' => $time]);
+        }
+
+        $this->assertSame('9378-10-10 03:29:59', Booking::first()->paid_at->toJalali());
+        $this->assertStringContainsString('9378-10-10 03:29:59', Booking::all()->toJson());
+        foreach ([3 => new Period(self::d(1405, 1, 1), $end), 2 => Period::day($end), 1 => new Period(self::d(1405, 1, 1), $end->addDays(-1))] as $count => $period) {
+            $this->assertSame($count, Booking::query()->tap($period->within('starts_on'))->count());
+            $this->assertSame($count, Booking::query()->tap($period->within('paid_at'))->count());
+        }
+    }
 }

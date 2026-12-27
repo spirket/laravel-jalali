@@ -3,7 +3,8 @@
 use laravel::Application;
 use laravel::time::Timestamp;
 use laravel_jalali::{
-    JalaliConfig, JalaliServiceProvider, Period, ToJalali, Weekday, configure, jalali, set_holidays, settings_using,
+    JalaliConfig, JalaliServiceProvider, Period, ToJalali, Weekday, configure, holidays_known, jalali, set_holidays,
+    settings_using,
 };
 
 fn application(env: &[(&'static str, &'static str)]) -> Application {
@@ -135,6 +136,26 @@ fn settings_come_from_the_application() {
     assert_eq!(evening.to_jalali().to_string(), "1405-10-05 00:30:00");
     assert!(!jalali!(1405 / 10 / 10).is_weekend());
     assert_eq!(day.holiday().as_deref(), Some("a"));
+
+    // The list of the file and the application's own are together, and the own one wins.
+    let file = std::env::temp_dir().join("jalali-settings-using.json");
+    std::fs::write(&file, r#"{"1407-10-05": "file", "1405-10-06": "file"}"#).unwrap();
+    save(JalaliConfig {
+        holidays: [(day, "b".to_owned()), (jalali!(1405 / 10 / 6), String::new())].into(),
+        holidays_file: Some(file.to_str().unwrap().to_owned()),
+        ..empty()
+    });
+    assert_eq!(day.holiday().as_deref(), Some("b"));
+    assert_eq!(jalali!(1405 / 10 / 6).holiday(), None);
+    assert!(holidays_known(1407));
+    save(JalaliConfig {
+        holidays: [(jalali!(1407 / 10 / 5), String::new())].into(),
+        holidays_file: Some(file.to_str().unwrap().to_owned()),
+        ..empty()
+    });
+    assert_eq!(day.holiday(), None);
+    assert_eq!(jalali!(1405 / 10 / 6).holiday().as_deref(), Some("file"));
+    assert!(!holidays_known(1407));
 
     // One operation asks once.
     ASKED.store(0, Ordering::Relaxed);

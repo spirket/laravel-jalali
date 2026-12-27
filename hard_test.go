@@ -371,3 +371,17 @@ func TestMomentsAroundAClockChange(t *testing.T) {
 		}
 	}
 }
+
+// A Unix time after the last day is an error, such as one in milliseconds.
+func TestUnixTimesOutsideTheCalendar(t *testing.T) {
+	for _, text := range []string{"253402300799", "-42531955200", "0"} {
+		if _, err := jalali.ParseFormatIn("U", text, time.UTC); err != nil {
+			t.Error(err)
+		}
+	}
+	for _, text := range []string{"253402300800", "1798416000000", "-42531955201", "-9223372036854775808"} {
+		if got, err := jalali.ParseFormatIn("U", text, time.UTC); err == nil {
+			t.Errorf("%s was read as %s", text, got)
+		}
+	}
+}

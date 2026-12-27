@@ -138,6 +138,19 @@ func TestSettingsUsing(t *testing.T) {
 	equal(t, day.Holiday(), "a")
 	saved.Holidays[day] = "b"
 	equal(t, day.Holiday(), "b")
+	saved.Locale = "fa"
+	equal(t, day.Format("j F"), "5 دی")
+	equal(t, day.Holiday(), "b")
+	delete(saved.Holidays, day)
+	equal(t, day.Holiday(), "")
+	saved.Holidays[day] = "b"
+
+	// A day that isn't in the calendar leaves the holidays of the configuration, and nothing else.
+	saved.Holidays[jalali.Date{Year: 1404, Month: 12, Day: 30}] = "c"
+	equal(t, day.IsHoliday(), false)
+	equal(t, day.String(), "1405/10/05")
+	delete(saved.Holidays, jalali.Date{Year: 1404, Month: 12, Day: 30})
+	equal(t, day.Holiday(), "b")
 
 	// One operation asks once.
 	asked = 0
@@ -163,6 +176,30 @@ func TestSettingsUsing(t *testing.T) {
 
 	jalali.SettingsUsing(nil)
 	equal(t, day.String(), "1405-10-05")
+}
+
+func TestSettingsUsingWithHolidaysOfTheConfiguration(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "holidays.json")
+	if err := os.WriteFile(file, []byte(`{"1405-10-06": "file", "1405-10-07": "file"}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	fifth, sixth, seventh := jalali.D(1405, 10, 5), jalali.D(1405, 10, 6), jalali.D(1405, 10, 7)
+	configure(t, jalali.Config{HolidaysFile: file, Holidays: map[jalali.Date]string{fifth: "own", sixth: "own"}})
+	t.Cleanup(func() { jalali.SettingsUsing(nil) })
+	names := func() [3]string { return [3]string{fifth.Holiday(), sixth.Holiday(), seventh.Holiday()} }
+
+	jalali.SettingsUsing(func(cfg *jalali.Config) { cfg.Locale = jalali.English })
+	equal(t, names(), [3]string{"own", "own", "file"})
+	jalali.SettingsUsing(func(cfg *jalali.Config) { cfg.Holidays = nil })
+	equal(t, names(), [3]string{"own", "own", "file"})
+	jalali.SettingsUsing(func(cfg *jalali.Config) { cfg.Holidays[seventh] = "" })
+	equal(t, names(), [3]string{"own", "own", ""})
+	jalali.SettingsUsing(func(cfg *jalali.Config) { cfg.Holidays = map[jalali.Date]string{} })
+	equal(t, names(), [3]string{"", "file", "file"})
+	jalali.SettingsUsing(func(cfg *jalali.Config) { cfg.HolidaysFile = "" })
+	equal(t, names(), [3]string{"own", "own", ""})
+	jalali.SettingsUsing(nil)
+	equal(t, names(), [3]string{"own", "own", "file"})
 }
 
 func TestSettingsUsingInManyGoroutines(t *testing.T) {

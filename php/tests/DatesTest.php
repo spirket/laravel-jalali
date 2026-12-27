@@ -641,4 +641,35 @@ final class DatesTest extends TestCase
         $this->assertSame('2026-12-26 11:00:00.250000', (string) self::at('1405-10-05 14:30:00.25'));
         $this->assertSame('2026-12-26', (string) $time->date);
     }
+
+    public function test_a_day_without_an_end_from_each_day_of_a_year(): void
+    {
+        $end = JalaliDate::fromGregorian('9999-12-31');
+        $time = JalaliDateTime::fromGregorian('9999-12-31 00:00:00');
+        for ($today = self::d(1405, 1, 1); $today->year === 1405; $today = $today->addDays(1)) {
+            Carbon::setTestNow($today->at(12)->toCarbon());
+
+            $months = 12 * (9378 - 1405) + 10 - $today->month;
+            $years = intdiv($months, 12);
+            $this->assertSame($months, $today->diffInMonths($end));
+            $this->assertSame(-$months, $end->diffInMonths($today) - ($today->day > 10 ? 1 : 0));
+            $this->assertSame($years, $today->diffInYears($end));
+            $this->assertSame("$years سال بعد", $end->forHumans());
+            $this->assertStringEndsWith('سال بعد', $time->forHumans());
+            $this->assertStringEndsWith('سال بعد', Jalali::forHumans(Carbon::parse('9999-12-31 23:59:59', 'UTC')));
+            $this->assertSame($today->month === 10 && $today->day >= 10, $today->isBirthday($end));
+        }
+    }
+
+    public function test_the_last_moment_in_a_zone_ahead_of_utc(): void
+    {
+        $last = JalaliDateTime::fromGregorian('9999-12-31 23:59:59');
+        $this->assertSame('9378-10-10 03:29:59', $last->toJalali());
+        $this->assertSame('9999-12-31 23:59:59', $last->toDateTime()->format('Y-m-d H:i:s'));
+        $this->assertSame('9378-10-10 23:59:59', $last->inTimezone('UTC')->toJalali());
+        $this->assertSame('9378-10-10 18:59:59', $last->inTimezone('America/Panama')->toJalali());
+
+        $this->expectException(InvalidDateException::class);
+        $last->addSeconds(1);
+    }
 }

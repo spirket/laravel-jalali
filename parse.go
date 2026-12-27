@@ -22,7 +22,11 @@ const maxParsedYear = 1699
 // It returns an error for a day that isn't in the calendar, and for a year past
 // 1699, which is a Gregorian date in the wrong place.
 func ParseDate(text string) (Date, error) {
-	r := newReader(text)
+	return newReader(text).wholeDate(text)
+}
+
+// wholeDate reads a date and nothing after it. The error has text.
+func (r *reader) wholeDate(text string) (Date, error) {
 	d, ok := r.date()
 	if !ok || r.rest != "" {
 		return Date{}, fmt.Errorf("jalali: %q isn't a Jalali date written as 1405-10-05", text)
@@ -186,7 +190,12 @@ func readFormat(layout, text string, loc *time.Location) (DateTime, bool) {
 		return DateTime{}, false
 	}
 	if hasUnix {
-		return DateTime{time.Unix(unix, 0).In(loc)}, true
+		t := DateTime{time.Unix(unix, 0).In(loc)}
+		// Near the last day, a zone ahead of UTC is already past it, and shows the last day.
+		if unix >= (lastDay+1)*86400 || floorDiv64(t.local(), 86400) < firstDay {
+			return DateTime{}, false
+		}
+		return t, true
 	}
 	if twelve && !meridiem {
 		return DateTime{}, false
@@ -215,10 +224,13 @@ func readFormat(layout, text string, loc *time.Location) (DateTime, bool) {
 // A reader reads text from its start.
 type reader struct {
 	rest string
+	// locale decides between names that languages share. It is the default
+	// language unless set.
+	locale Locale
 }
 
 func newReader(text string) *reader {
-	return &reader{strings.TrimSpace(normalize(text))}
+	return &reader{rest: strings.TrimSpace(normalize(text))}
 }
 
 // normalize makes the ways to type the same text equal: digits, the letters that
@@ -430,7 +442,10 @@ func (r *reader) name(names []name) (int, bool) {
 			continue
 		}
 		r.rest = r.rest[len(found.text):]
-		position, ours, locale := found.position, 0, settings().Locale
+		position, ours, locale := found.position, 0, r.locale
+		if locale == "" {
+			locale = settings().Locale
+		}
 		for _, same := range names[i:] {
 			if same.text != found.text {
 				break

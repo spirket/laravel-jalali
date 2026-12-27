@@ -1,10 +1,11 @@
 use std::collections::BTreeMap;
+use std::fmt::Display;
 use std::fs;
 use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 
 use serde::Deserialize;
 
-use crate::{Error, JalaliDate, Locale, Period, config, config::Settings};
+use crate::{Error, JalaliDate, Locale, Period, config, config::Settings, parse};
 
 /// An official holiday of Iran, or a day off that the application added.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -87,20 +88,34 @@ pub fn forget_changes() {
 /// The days off for one operation.
 struct DaysOff {
     settings: Arc<Settings>,
+    /// The holidays of [`settings_using`](crate::settings_using), which win over `changes`.
+    asked: Changes,
     changes: Arc<Changes>,
 }
 
 impl DaysOff {
     fn now() -> Self {
-        let settings = config::settings();
+        let (settings, asked) = config::ask();
         let set = CHANGES.read().unwrap_or_else(PoisonError::into_inner).clone();
-        let changes = set.unwrap_or_else(|| Arc::clone(&settings.changes));
+        let (asked, changes) = match set {
+            Some(set) => (Changes::new(), set),
+            None => (asked, Arc::clone(&settings.changes)),
+        };
 
-        Self { settings, changes }
+        Self {
+            settings,
+            asked,
+            changes,
+        }
+    }
+
+    /// Returns what a change says about a date: a name, or an empty one for a removed holiday.
+    fn change(&self, date: JalaliDate) -> Option<&String> {
+        self.asked.get(&date).or_else(|| self.changes.get(&date))
     }
 
     fn holiday(&self, date: JalaliDate) -> Option<String> {
-        if let Some(name) = self.changes.get(&date) {
+        if let Some(name) = self.change(date) {
             return (!name.is_empty()).then(|| name.clone());
         }
 
@@ -114,7 +129,7 @@ impl DaysOff {
     }
 
     fn is_holiday(&self, date: JalaliDate) -> bool {
-        if let Some(name) = self.changes.get(&date) {
+        if let Some(name) = self.change(date) {
             return !name.is_empty();
         }
 
@@ -152,22 +167,30 @@ pub fn set_holidays<N: Into<String>>(changes: impl IntoIterator<Item = (JalaliDa
 
 /// Reads the changes in a JSON file, such as
 /// `{"1406-02-05": "Company anniversary", "1406-01-14": null}`.
-pub fn read(path: &str) -> Result<Changes, Error> {
+///
+/// It never asks for the settings, because they are still being read.
+pub fn read(path: &str, locale: &Locale) -> Result<Changes, Error> {
     let text = fs::read_to_string(path).map_err(|error| {
         Error::new(format!(
             "JALALI_HOLIDAYS names a file that can't be read, `{path}`: {error}"
         ))
     })?;
-    let changes: BTreeMap<JalaliDate, Option<String>> = serde_json::from_str(&text).map_err(|error| {
+    let fail = |error: &dyn Display| {
         Error::new(format!(
             "`{path}` must be a JSON object such as {{\"1406-02-05\": \"Company anniversary\"}}: {error}"
         ))
-    })?;
+    };
+    let changes: BTreeMap<String, Option<String>> = serde_json::from_str(&text).map_err(|error| fail(&error))?;
 
-    Ok(changes
+    changes
         .into_iter()
-        .map(|(date, name)| (date, name.unwrap_or_default()))
-        .collect())
+        .map(|(day, name)| {
+            let date = parse::date_in(&day, locale)
+                .ok_or_else(|| fail(&format_args!("`{day}` isn't a Jalali date written as 1405-10-05")))?;
+
+            Ok((date, name.unwrap_or_default()))
+        })
+        .collect()
 }
 
 /// Returns whether the package, or a change of the application, has the year's lunar holidays, such
@@ -175,11 +198,15 @@ pub fn read(path: &str) -> Result<Changes, Error> {
 /// years, only the holidays on a fixed Jalali day, such as Nowruz, are known.
 #[must_use]
 pub fn holidays_known(year: i16) -> bool {
-    OFFICIAL.by_date.keys().any(|date| date.year() == year)
-        || DaysOff::now()
-            .changes
-            .iter()
-            .any(|(date, name)| date.year() == year && !name.is_empty())
+    if OFFICIAL.by_date.keys().any(|date| date.year() == year) {
+        return true;
+    }
+    let off = DaysOff::now();
+
+    off.asked
+        .keys()
+        .chain(off.changes.keys())
+        .any(|date| date.year() == year && off.change(*date).is_some_and(|name| !name.is_empty()))
 }
 
 impl JalaliDate {

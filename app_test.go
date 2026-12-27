@@ -125,6 +125,32 @@ func eachDatabase(t *testing.T, test func(t *testing.T, client *laraveltest.Clie
 	}
 }
 
+// 9999-12-31 is what many applications store for "no end", and it is the last day of the calendar.
+func TestAPeriodToTheLastDay(t *testing.T) {
+	eachDatabase(t, func(t *testing.T, client *laraveltest.Client) {
+		end := jalali.D(9378, 10, 10)
+		for _, paid := range []time.Time{
+			time.Date(9999, 12, 31, 23, 59, 59, 0, time.UTC), time.Date(9999, 12, 31, 0, 0, 0, 0, time.UTC), time.Date(2026, 12, 26, 0, 0, 0, 0, time.UTC),
+		} {
+			b := Booking{StartsOn: jalali.From(paid).Date(), PaidAt: jalali.From(paid)}
+			if err := model.Create(client.Context(), &b); err != nil {
+				t.Fatal(err)
+			}
+		}
+		for want, period := range map[int]jalali.Period{
+			3: {From: jalali.D(1405, 1, 1), To: end}, 2: jalali.DayPeriod(end), 1: {From: jalali.D(1405, 1, 1), To: end.AddDays(-1)},
+		} {
+			for _, column := range []string{"starts_on", "paid_at"} {
+				rows, err := model.Query[Booking]().Scope(jalali.Within[Booking](column, period)).Get(client.Context())
+				if err != nil {
+					t.Fatal(err)
+				}
+				equal(t, len(rows), want)
+			}
+		}
+	})
+}
+
 func TestModelsKeepGregorianColumns(t *testing.T) {
 	eachDatabase(t, func(t *testing.T, client *laraveltest.Client) {
 		ctx := client.Context()

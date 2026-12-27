@@ -63,10 +63,12 @@ var (
 	// resolver is the function of [SettingsUsing], if any.
 	resolver atomic.Pointer[func(cfg *Config)]
 	// resolved is what the resolver's last answer became. It is used again only
-	// for an equal answer, to save reading its time zone and holidays again.
+	// for an equal answer, to save reading its time zone and file again.
 	resolved atomic.Pointer[resolution]
 )
 
+// The holidays of an answer aren't in its resolution, because the list can be
+// long. Only [daysOff] reads them.
 type resolution struct {
 	base, asked, built *Config
 }
@@ -92,7 +94,8 @@ func init() {
 // operation, such as formatting a date, and its answer is never kept, so a
 // change applies at once. Make it fast: read the settings from memory or a
 // cache, not from the database. It can run in several goroutines at once, and it
-// can't use the dates of this package itself.
+// can't use the dates of this package itself. For a long list of holidays, call
+// [SetHolidays] when the list changes, which costs nothing in each operation.
 //
 // Settings that can't be used, such as an unknown time zone, are written to the
 // log, and those of [New] or [Configure] are used. Holidays that [SetHolidays]
@@ -108,32 +111,46 @@ func SettingsUsing(change func(cfg *Config)) {
 // settings returns the settings of now. An operation that needs them more than
 // once asks once, so that they can't change in the middle of it.
 func settings() *Config {
+	cfg, _ := ask()
+
+	return cfg
+}
+
+// ask returns the settings of now, and the holidays that the application gave
+// with them. They are the application's own map, which nothing has checked, and
+// nil when the changes of the settings are all there is.
+func ask() (*Config, map[Date]string) {
 	base, change := current.Load(), resolver.Load()
 	if change == nil {
-		return base
+		return base, nil
 	}
 
 	asked := base.clone()
 	(*change)(asked)
+	holidays := asked.Holidays
+	if holidays == nil {
+		holidays = base.Holidays
+	}
+	asked.Holidays = nil
 	last := resolved.Load()
 	same := last != nil && last.base == base && last.asked.equal(asked)
 	if same && last.built != nil {
-		return last.built
+		return last.built, holidays
 	}
-	// The application can change its own map or slice after this.
+	// The application can change its own slice after this.
 	next := &resolution{base: base, asked: asked.clone()}
 	built, err := asked.build(base)
-	if err == nil {
-		next.built = built
-	} else {
-		built = base
+	if err != nil {
 		if !same {
 			slog.Error("The settings of jalali.SettingsUsing can't be used, so the ones of the configuration are.", "error", err)
 		}
+		resolved.Store(next)
+		return base, nil
 	}
+	next.built = built
 	resolved.Store(next)
 
-	return built
+	return built, holidays
 }
 
 func (c *Config) clone() *Config {
@@ -144,11 +161,12 @@ func (c *Config) clone() *Config {
 	return &copied
 }
 
+// equal compares everything but the holidays.
 func (c *Config) equal(other *Config) bool {
 	return c.Timezone == other.Timezone && c.Locale == other.Locale &&
 		c.DateFormat == other.DateFormat && c.DateTimeFormat == other.DateTimeFormat &&
 		c.HolidaysFile == other.HolidaysFile &&
-		slices.Equal(c.Weekend, other.Weekend) && maps.Equal(c.Holidays, other.Holidays)
+		slices.Equal(c.Weekend, other.Weekend)
 }
 
 // Configure changes the settings of a program that doesn't install the package
@@ -177,9 +195,6 @@ func (c *Config) build(base *Config) (*Config, error) {
 	if cfg.Weekend == nil {
 		cfg.Weekend = base.Weekend
 	}
-	if cfg.Holidays == nil {
-		cfg.Holidays = base.Holidays
-	}
 
 	location, err := time.LoadLocation(cfg.Timezone)
 	if err != nil {
@@ -192,7 +207,7 @@ func (c *Config) build(base *Config) (*Config, error) {
 
 	cfg.changes = map[Date]string{}
 	if cfg.HolidaysFile != "" {
-		changes, err := readHolidays(cfg.HolidaysFile)
+		changes, err := readHolidays(cfg.HolidaysFile, cfg.Locale)
 		if err != nil {
 			return nil, err
 		}

@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+Your code needs no change.
+
+### Fixed in Go and Rust
+
+- A program with both a holidays file, in `JALALI_HOLIDAYS`, and `jalali.SettingsUsing` or `settings_using` crashed with a stack overflow at its first date. If you left one of them out for this reason, you can use both now.
+- With `SettingsUsing` or `settings_using`, each operation compared the whole list of holidays that the function returned, even to format a date. Now only the operations on holidays and working days read the list. For a long list, `SetHolidays` or `set_holidays` is still the fastest.
+- `Within` and `within` left out the rows of 9999-12-31, which many applications store for "no end", when the period ended on that day.
+
+### Fixed in Go
+
+- The layout `U` read a Unix time after the year 9999, such as one in milliseconds, as 9378-10-10. Now it is an error, as in Rust and PHP.
+- A day that isn't in the calendar, in the holidays of `SettingsUsing`, leaves only the holidays to the configuration. Before, it left all the settings to it.
+
+### Fixed in PHP
+
+- `forHumans()`, `@jago`, `diffInMonths()`, and `diffInYears()` threw an exception for 9999-12-31 on most days of the month, from the 11th on. `isBirthday()` did too.
+- A model whose column holds `9999-12-31 23:59:59` in UTC couldn't be read with a time zone ahead of UTC, such as Asia/Tehran. It is now 9378-10-10 there, as in Go.
+- `Period::within()` threw an exception for a period that ends on the last day of the calendar.
+- Each spelling of a time zone, such as `asia/tehran`, no longer takes its own memory. Before, text from visitors that named one zone in many letter cases filled the memory of Octane and queue workers.
+
 ## 0.3.1
 
 ### Changed in Rust
