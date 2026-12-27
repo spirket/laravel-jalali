@@ -77,6 +77,11 @@ const languages = {
     nothing: "Nothing found. Try the name of a method or a rule.",
     theme: "Switch between light and dark",
     onPage: "On this page",
+    edit: "Edit this page",
+    problem: "Report a problem",
+    changes: "Changelog",
+    note: "Note",
+    warning: "Warning",
     markdown: "Copy as Markdown",
     previousPage: "Previous",
     nextPage: "Next",
@@ -167,6 +172,11 @@ const languages = {
     nothing: "چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.",
     theme: "تغییر حالت روشن و تیره",
     onPage: "در این صفحه",
+    edit: "ویرایش این صفحه",
+    problem: "گزارش مشکل",
+    changes: "تغییرات نسخه‌ها",
+    note: "نکته",
+    warning: "هشدار",
     markdown: "کپی به‌صورت Markdown",
     previousPage: "قبلی",
     nextPage: "بعدی",
@@ -230,13 +240,17 @@ function highlight(name, language) {
 
 const copyButton = (text) => `<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button>`;
 
+// head is the bar above a block of code, with a tab for each language that the block has.
+const head = (ids, text) =>
+  `<div class="head" role="group" aria-label="${text.language}">${ids.map((id) => `<button type="button" data-code="${id}">${codes[id]}</button>`).join("")}</div>`;
+
 // figure shows a snippet in the chosen language, or in the only one that the page is about.
 function figure(name, text, only) {
   const panels = (only ? [only] : Object.keys(codes)).map(
     (id) => `<pre class="${id}" tabindex="0"${fileOf(name, id)}><code>${highlight(name, id)}</code></pre>`,
   );
 
-  return `<figure class="code" dir="ltr">${panels.join("")}${copyButton(text)}</figure>`;
+  return `<figure class="code" dir="ltr">${only ? "" : head(Object.keys(codes), text)}${panels.join("")}${copyButton(text)}</figure>`;
 }
 
 // languageSwitch chooses the language of all the code. It is the only one on a page.
@@ -331,6 +345,11 @@ function article(page, text) {
   const contents = [];
   const body = marked
     .parse(page.body)
+    // "> [!NOTE]" and "> [!WARNING]", as GitHub writes them.
+    .replace(/<blockquote>\s*<p>\[!(NOTE|WARNING|CAUTION)\]\s*([^]*?)<\/blockquote>/g, (_, mark, rest) => {
+      const kind = mark === "NOTE" ? "note" : "warning";
+      return `<div class="callout ${kind}" role="note"><strong>${text[kind]}</strong><p>${rest}</div>`;
+    })
     .replace(/<h3>(.*?) \{#([a-z-]+)\}<\/h3>/g, (_, title, anchor) => {
       contents.push({ title, anchor });
       return `<h2 id="${anchor}"><a href="#${anchor}">${title}</a></h2>`;
@@ -529,7 +548,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
         <spirket-packages lang="${id}" current="laravel-jalali"><a href="${text.spirket}packages/">${text.menuOfPackages}</a></spirket-packages>
       </nav>
       <div class="tools">
-        <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span></button>
+        <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span><kbd aria-hidden="true">/</kbd></button>
         <div class="code-in"><span>${text.language}</span>${languageSwitch(text)}</div>
         <button type="button" class="theme" aria-label="${text.theme}">${icons.theme}</button>
         ${other}
@@ -644,6 +663,7 @@ function docsPage(id, pages, index) {
       <div class="text">
 ${body}
       </div>
+      <p class="help"><a href="${repository}/edit/main/${`tools/docs/${id}.md`}">${text.edit}</a><a href="${repository}/issues/new?title=${encodeURIComponent(`Docs: ${page.id}`)}">${text.problem}</a><a href="${repository}/blob/main/CHANGELOG.md">${text.changes}</a></p>
       <nav class="steps" aria-label="${text.previousPage} / ${text.nextPage}">${step(pages[index - 1], text.previousPage, "previous")}${step(pages[index + 1], text.nextPage, "next")}</nav>
       ${footer(id)}
     </main>
