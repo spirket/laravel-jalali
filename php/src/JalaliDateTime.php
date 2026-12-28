@@ -52,8 +52,14 @@ final class JalaliDateTime implements Castable, Expression, Htmlable, JsonSerial
             $second += 86400;
         }
 
+        $days = intdiv($local - $second, 86400);
+        if ($days > Calendar::LAST_DAY && $time->getTimestamp() < (Calendar::LAST_DAY + 1) * 86400) {
+            // A database holds 9999-12-31 23:59:59 in UTC, when a zone ahead of it is in the next year.
+            $days = Calendar::LAST_DAY;
+        }
+
         $this->time = $time;
-        $this->date = JalaliDate::fromDays(intdiv($local - $second, 86400));
+        $this->date = JalaliDate::fromDays($days);
         $this->year = $this->date->year;
         $this->month = $this->date->month;
         $this->day = $this->date->day;
@@ -623,7 +629,7 @@ final class JalaliDateTime implements Castable, Expression, Htmlable, JsonSerial
         $date = $this->dateOf($other);
         $months = ($date->year - $this->year) * 12 + $date->month - $this->month;
 
-        return $this->whole($other, $months, $months === 0 ? $this : $this->addMonths($months));
+        return $this->whole($other, $months, $months === 0 ? $this : $this->withDate($this->date->inMonthOf($date)));
     }
 
     public function diffInYears(self $other): int

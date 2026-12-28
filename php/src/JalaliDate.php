@@ -337,14 +337,21 @@ final class JalaliDate implements Castable, Expression, Htmlable, JsonSerializab
     public function diffInMonths(self $other): int
     {
         $months = ($other->year - $this->year) * 12 + $other->month - $this->month;
-        if ($months > 0 && $this->addMonths($months)->isAfter($other)) {
+        $reached = $this->inMonthOf($other);
+        if ($months > 0 && $reached->isAfter($other)) {
             return $months - 1;
         }
-        if ($months < 0 && $this->addMonths($months)->isBefore($other)) {
+        if ($months < 0 && $reached->isBefore($other)) {
             return $months + 1;
         }
 
         return $months;
+    }
+
+    /** @internal The same day in the month of another date, on its last day when it is shorter. The calendar's last month ends on its 10th. */
+    public function inMonthOf(self $other): self
+    {
+        return new self($other->year, $other->month, min($this->day, $other->endOfMonth()->day));
     }
 
     public function diffInYears(self $other): int
@@ -437,7 +444,7 @@ final class JalaliDate implements Castable, Expression, Htmlable, JsonSerializab
     /** Whether the other date is an anniversary of this one. 30 Esfand has its own on 29 Esfand in a common year. */
     public function isBirthday(self $other): bool
     {
-        return $this->withYear($other->year)->equals($other);
+        return $this->month === $other->month && $this->inMonthOf($other)->equals($other);
     }
 
     public function isWeekend(): bool

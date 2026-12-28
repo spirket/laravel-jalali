@@ -135,6 +135,39 @@ macro_rules! each_database {
     };
 }
 
+each_database!(a_period_to_the_last_day);
+
+/// 9999-12-31 is what many applications store for "no end", and it is the last day of the calendar.
+async fn a_period_to_the_last_day(_: &Application) -> laravel::Result<()> {
+    let (start, end) = (date(1405, 1, 1), date(9378, 10, 10));
+    for starts_on in [end, end, date(1405, 10, 5)] {
+        create!(Booking {
+            starts_on: starts_on,
+            paid_at: starts_on.add_days(-2).start_of_day(),
+        })
+        .await?;
+    }
+    for (period, on, at) in [
+        (Period::new(start, end), 3, 3),
+        (Period::day(end), 2, 0),
+        (Period::new(start, end.add_days(-1)), 1, 3),
+    ] {
+        assert_eq!(
+            Booking::query()
+                .filter(period.within(Booking::starts_on))
+                .count()
+                .await?,
+            on
+        );
+        assert_eq!(
+            Booking::query().filter(period.within(Booking::paid_at)).count().await?,
+            at
+        );
+    }
+
+    Ok(())
+}
+
 each_database!(models_keep_gregorian_columns);
 
 async fn models_keep_gregorian_columns(app: &Application) -> laravel::Result<()> {

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"iter"
+	"log/slog"
 	"maps"
 	"os"
 	"slices"
@@ -122,24 +123,65 @@ type calendar struct {
 }
 
 func daysOff() calendar {
-	cfg := settings()
+	cfg, asked := ask()
 	if set := holidayChanges.Load(); set != nil {
 		return calendar{cfg, *set}
 	}
+	if asked == nil {
+		return calendar{cfg, cfg.changes}
+	}
 
-	return calendar{cfg, cfg.changes}
+	last := askedHolidays.Load()
+	if last == nil || last.cfg != cfg || !maps.Equal(last.asked, asked) {
+		// The application can change its own map after this.
+		last = &holidayAnswer{cfg: cfg, asked: maps.Clone(asked)}
+		if err := checkHolidays(last.asked); err != nil {
+			slog.Error("The holidays of jalali.SettingsUsing can't be used, so the ones of the configuration are.", "error", err)
+			last.changes = current.Load().changes
+		} else {
+			last.changes = maps.Clone(cfg.changes)
+			maps.Copy(last.changes, last.asked)
+		}
+		askedHolidays.Store(last)
+	}
+
+	return calendar{cfg, last.changes}
+}
+
+// askedHolidays is what the holidays of [SettingsUsing] last became. It is used
+// again only for equal ones.
+var askedHolidays atomic.Pointer[holidayAnswer]
+
+type holidayAnswer struct {
+	cfg            *Config
+	asked, changes map[Date]string
 }
 
 // readHolidays reads the changes in a JSON file, such as
 // {"1406-02-05": "Company anniversary", "1406-01-14": null}.
-func readHolidays(path string) (map[Date]string, error) {
+//
+// It never asks for the settings, because they are still being read.
+func readHolidays(path string, locale Locale) (map[Date]string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("jalali: JALALI_HOLIDAYS names a file that can't be read: %w", err)
 	}
-	var changes map[Date]string
-	if err := json.Unmarshal(data, &changes); err != nil {
+	fail := func(err error) (map[Date]string, error) {
 		return nil, fmt.Errorf("jalali: %s must be a JSON object such as {\"1406-02-05\": \"Company anniversary\"}: %w", path, err)
+	}
+	var names map[string]string
+	if err := json.Unmarshal(data, &names); err != nil {
+		return fail(err)
+	}
+	changes := make(map[Date]string, len(names))
+	for text, name := range names {
+		r := newReader(text)
+		r.locale = locale
+		d, err := r.wholeDate(text)
+		if err != nil {
+			return fail(err)
+		}
+		changes[d] = name
 	}
 
 	return changes, nil

@@ -91,7 +91,13 @@ func Within[M any](column string, p Period) func(*model.Builder[M]) *model.Build
 	from, until := bounds[M](column, p)
 
 	return func(q *model.Builder[M]) *model.Builder[M] {
-		return q.Where(column, ">=", from).Where(column, "<", until)
+		q = q.Where(column, ">=", from)
+		if unixDays(p.To.Year, p.To.Month, p.To.Day) >= lastDay {
+			// There is no day after the last one to stop at.
+			return q
+		}
+
+		return q.Where(column, "<", until)
 	}
 }
 

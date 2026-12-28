@@ -3,6 +3,7 @@ use std::borrow::Cow;
 use laravel::time::civil::{self, Time};
 use laravel::time::tz::{Offset, TimeZone};
 
+use crate::Locale;
 use crate::format::{Token, tokens};
 use crate::locale::{Name, languages};
 use crate::{JalaliDate, JalaliDateTime, config};
@@ -13,7 +14,18 @@ use crate::{JalaliDate, JalaliDateTime, config};
 const MAX_YEAR: i64 = 1699;
 
 pub fn date(text: &str) -> Option<JalaliDate> {
+    whole_date(Reader::new(text))
+}
+
+/// Reads as [`date`] does, but with the language that decides between names that languages share.
+pub fn date_in(text: &str, locale: &Locale) -> Option<JalaliDate> {
     let mut reader = Reader::new(text);
+    reader.locale = Some(locale.clone());
+
+    whole_date(reader)
+}
+
+fn whole_date(mut reader: Reader) -> Option<JalaliDate> {
     let date = reader.date()?;
 
     reader.is_done().then_some(date)
@@ -166,6 +178,8 @@ fn at_offset(date: JalaliDate, time: Time, offset: Offset, timezone: &TimeZone) 
 struct Reader {
     text: String,
     at: usize,
+    /// The language that decides between names that languages share. It is the default one unless set.
+    locale: Option<Locale>,
 }
 
 /// Makes the ways to type the same text equal: digits, the letters that keyboards type for ی and ک,
@@ -217,6 +231,7 @@ impl Reader {
         Self {
             text: normalize(text).trim().to_owned(),
             at: 0,
+            locale: None,
         }
     }
 
@@ -359,9 +374,9 @@ impl Reader {
             return Some(found.position);
         }
 
-        let settings = config::settings();
+        let locale = self.locale.clone().unwrap_or_else(|| config::settings().locale.clone());
         let mut ours = same()
-            .filter(|name| name.locale == settings.locale.code())
+            .filter(|name| name.locale == locale.code())
             .map(|name| name.position);
 
         Some(match (ours.next(), ours.next()) {

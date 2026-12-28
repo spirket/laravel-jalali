@@ -96,6 +96,7 @@ jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-numb
 
 <span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>)-&gt;<span class="hljs-title function_ invoke__">workingDays</span>(); <span class="hljs-comment">// 20</span>
 <span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>)-&gt;<span class="hljs-title function_ invoke__">holidays</span>();    <span class="hljs-comment">// the date and the name of each</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>Before you count working days in 1407 or later, check that the package <a href="#years">knows the holidays of that year</a>. Without them, the lunar holidays, such as Eid al-Fitr, count as working days, so a due date that you calculate can be a few days too early.</p>
 <h2 id="years"><a href="#years">Supported years</a></h2>
 <p>The package has the complete list of these years:</p>
 <div class="table" tabindex="0"><table>
@@ -150,7 +151,7 @@ jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-numb
 <li>Each call replaces the earlier changes, and the changes of the file.</li>
 <li>The list belongs to the process. If you have several servers, make the call on each of them.</li>
 <li><strong>PHP:</strong> make the call in the <code dir="ltr">boot</code> method of a service provider. You may also pass a closure, which runs once in each request and each queue job, when a date first needs the holidays. The closure may read the database, and a change applies without a restart.</li>
-<li><strong>Go and Rust:</strong> <a href="../install/#settings-using">the function for the settings</a> may return the holidays too.</li>
+<li><strong>Go and Rust:</strong> <a href="../install/#settings-using">the function for the settings</a> may return the holidays too. It runs for each operation, so pass a list of more than a few days with <code dir="ltr">SetHolidays</code> or <code dir="ltr">set_holidays</code> as above.</li>
 </ul>
 
       </div>

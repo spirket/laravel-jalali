@@ -128,6 +128,10 @@ impl Period {
     pub fn within(self, column: impl PeriodColumn) -> Condition {
         let (from, until) = (column.first(self), column.end(self));
         let column = column.into_expr();
+        if self.to == JalaliDate::MAX {
+            // There is no day after the last one to stop at.
+            return column.ge(from);
+        }
 
         column.clone().ge(from) & column.lt(until)
     }

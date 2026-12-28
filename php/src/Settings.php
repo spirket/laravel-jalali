@@ -162,7 +162,18 @@ final class Settings
         }
 
         try {
-            return self::$timezones[$timezone] ??= new DateTimeZone($timezone);
+            if (isset(self::$timezones[$timezone])) {
+                return self::$timezones[$timezone];
+            }
+            // PHP takes a name in any letter case, and keeps the zone's rules again for each spelling of it.
+            $names = timezone_identifiers_list(DateTimeZone::ALL_WITH_BC);
+            $known = array_search(strtolower($timezone), array_map(strtolower(...), $names), true);
+            $zone = new DateTimeZone($known === false ? $timezone : $names[$known]);
+            if (count(self::$timezones) >= 1000) {
+                self::$timezones = [];
+            }
+
+            return self::$timezones[$timezone] = $zone;
         } catch (Exception) {
             throw new InvalidArgumentException("\"$timezone\" isn't a time zone such as Asia/Tehran.");
         }

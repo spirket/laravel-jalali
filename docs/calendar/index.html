@@ -101,6 +101,7 @@
 <p>Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. The dates are the same as ICU&#39;s Persian calendar from 1200 to 1501, which the tests check. After that, ICU makes 1503 a leap year and this package makes it 1502.</p>
 <h2 id="range"><a href="#range">Supported range</a></h2>
 <p>Dates run from 1-01-01 to 9378-10-10, which is 31 December 9999, the last day that a database can store. Arithmetic past either end stops there in Go and Rust, and throws an exception in PHP.</p>
+<p>You can store 31 December 9999 for a record without an end, such as a subscription that never expires. A period that ends on that day includes those records. If the column holds the last seconds of that day in UTC, the year in Tehran has already changed, and the package still shows 9378-10-10.</p>
 
       </div>
       <p class="help"><a href="https://github.com/spirket/laravel-jalali/edit/main/tools/docs/en.md">Edit this page</a><a href="https://github.com/spirket/laravel-jalali/issues/new?title=Docs%3A%20calendar">Report a problem</a><a href="https://github.com/spirket/laravel-jalali/blob/main/CHANGELOG.md">Changelog</a></p>

@@ -57,6 +57,8 @@ Period::month(1405, 10)->workingDays(); // => 20
 Period::month(1405, 10)->holidays();    // the date and the name of each
 ```
 
+Before you count working days in 1407 or later, check that the package [knows the holidays of that year](#years). Without them, the lunar holidays, such as Eid al-Fitr, count as working days, so a due date that you calculate can be a few days too early.
+
 ## Supported years
 
 The package has the complete list of these years:
@@ -113,5 +115,5 @@ Jalali::setHolidays([
 - Each call replaces the earlier changes, and the changes of the file.
 - The list belongs to the process. If you have several servers, make the call on each of them.
 - **PHP:** make the call in the `boot` method of a service provider. You may also pass a closure, which runs once in each request and each queue job, when a date first needs the holidays. The closure may read the database, and a change applies without a restart.
-- **Go and Rust:** [the function for the settings](../install/#settings-using) may return the holidays too.
+- **Go and Rust:** [the function for the settings](../install/#settings-using) may return the holidays too. It runs for each operation, so pass a list of more than a few days with `SetHolidays` or `set_holidays` as above.
 

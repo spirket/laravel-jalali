@@ -150,7 +150,15 @@ final class Period
     public function within(string $column, ?bool $date = null): Closure
     {
         return function (Builder|EloquentBuilder|Relation $query) use ($column, $date): void {
-            [$from, $until] = $this->bounds($date ?? self::isDate($query, $column));
+            $date ??= self::isDate($query, $column);
+            if ($this->to->toDays() === Calendar::LAST_DAY) {
+                // There is no day after the last one to stop at.
+                $query->where($column, '>=', $date ? $this->from : $this->start());
+
+                return;
+            }
+
+            [$from, $until] = $this->bounds($date);
             $query->where($column, '>=', $from)->where($column, '<', $until);
         };
     }
