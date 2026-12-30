@@ -2,6 +2,8 @@
   <a href="https://spirket.github.io/laravel-jalali/"><img src="docs/images/banner.jpg" alt="laravel-jalali: Jalali dates for Laravel in Go, Rust, and PHP. The picture shows the days of 1405, one row for each month." width="100%"></a>
 </p>
 
+[Packagist](https://packagist.org/packages/spirket/laravel-jalali) · [Documentation](https://spirket.github.io/laravel-jalali/) · [Releases](https://github.com/spirket/laravel-jalali/releases)
+
 <p align="center">
   <a href="https://spirket.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/php/"><b>Laravel PHP</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
