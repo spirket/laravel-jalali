@@ -23,9 +23,9 @@ const languages = {
     dir: "ltr",
     url: site,
     other: { lang: "fa", label: "فارسی" },
-    title: "Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust",
+    title: "Laravel Jalali — Persian dates in models and queries",
     description:
-      "Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.",
+      "Use Jalali dates in Laravel forms, validate Shamsi input and filter by Persian months while keeping Gregorian database columns. Examples for PHP, Go and Rust.",
     titles: {
       install: "Install Laravel Jalali in PHP, Go, or Rust",
       go: "Jalali dates in Golang with Laravel Go",
@@ -119,9 +119,9 @@ const languages = {
     dir: "rtl",
     url: `${site}fa/`,
     other: { lang: "en", label: "English" },
-    title: "پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali",
+    title: "تاریخ شمسی در فرم‌ها و کوئری‌های لاراول | Laravel Jalali",
     description:
-      "پکیج تاریخ شمسی (جلالی) برای لاراول PHP، لاراول گو (Golang) و لاراول راست (Rust): فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.",
+      "تاریخ شمسی را در فرم بگیرید، اعتبارسنجی کنید و رکوردهای یک ماه شمسی را روی ستون میلادی دیتابیس پیدا کنید. همراه با مثال‌های PHP، Go و Rust.",
     titles: {
       install: "نصب پکیج تاریخ شمسی در لاراول PHP، Go و Rust",
       go: "تاریخ شمسی در گولنگ (Golang) با لاراول گو",

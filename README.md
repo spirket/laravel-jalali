@@ -8,9 +8,9 @@
   <a href="https://spirket.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="https://spirket.github.io/laravel-jalali/php/"><b>Laravel PHP</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
 
-# Laravel Jalali Date: Shamsi (Persian) calendar for PHP, Golang, and Rust
+# Laravel Jalali — Persian dates in models and queries
 
-Laravel Jalali adds Jalali (Shamsi, Persian, Iranian) dates to the models, forms, queries, and views of your application, and keeps Gregorian dates in the database. It works with [Laravel Go](https://github.com/laravel/go-framework) (Golang), [Laravel Rust](https://github.com/laravel/rust-framework), and [Laravel for PHP](https://github.com/laravel/framework), versions 10 to 13, with the same features and names in every language.
+Laravel Jalali lets users enter dates in the Persian calendar and filter records by a Shamsi month while your database keeps Gregorian dates. It works with [Laravel Go](https://github.com/laravel/go-framework) (Golang), [Laravel Rust](https://github.com/laravel/rust-framework), and [Laravel for PHP](https://github.com/laravel/framework), versions 10 to 13, with the same features and names in every language.
 
 - **Models:** a Jalali field type replaces the accessor and the mutator.
 - **Validation:** 19 rules, with Persian and Arabic messages.

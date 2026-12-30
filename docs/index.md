@@ -1,6 +1,6 @@
-# Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust
+# Laravel Jalali — Persian dates in models and queries
 
-Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.
+Use Jalali dates in Laravel forms, validate Shamsi input and filter by Persian months while keeping Gregorian database columns. Examples for PHP, Go and Rust.
 
 Shamsi in your models, forms, and pages. Gregorian in your database.
 
@@ -20,7 +20,7 @@ Shamsi in your models, forms, and pages. Gregorian in your database.
 - [Every method of Laravel Jalali in PHP, Golang, and Rust](https://spirket.github.io/laravel-jalali/methods/index.md): The methods that the other pages don't show, with their names in Go, Rust, and PHP, and a real result.
 - [Test Jalali dates in Laravel](https://spirket.github.io/laravel-jalali/testing/index.md): Fix the time in a test, and check the dates that your application shows.
 - [Reliability and edge cases of Jalali dates](https://spirket.github.io/laravel-jalali/reliability/index.md): What the package guarantees, and its result at each edge of the calendar.
-- [Upgrade Laravel Jalali](https://spirket.github.io/laravel-jalali/upgrade/index.md): The changes that your application needs for each new version.
+- [Upgrade Laravel Jalali](https://spirket.github.io/laravel-jalali/upgrade/index.md): Check how Laravel Jalali releases affect holiday rules and date handling before upgrading your application.
 - [Migrate from morilog/jalali or Verta to Laravel Jalali](https://spirket.github.io/laravel-jalali/migrate/index.md): Replace morilog/jalali or hekmatinasser/verta in a Laravel application in PHP, one model at a time, with a table of each old call and its replacement.
 - [Use Laravel Jalali with AI agents](https://spirket.github.io/laravel-jalali/ai/index.md): Give a coding agent, such as Claude Code, Cursor, or Codex, the rules and the examples of the package.
 - [Common questions about Jalali dates in Laravel](https://spirket.github.io/laravel-jalali/questions/index.md): Short answers about the calendar, databases, time zones, and Laravel for PHP.

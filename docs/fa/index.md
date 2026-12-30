@@ -1,6 +1,6 @@
-# پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali
+# تاریخ شمسی در فرم‌ها و کوئری‌های لاراول | Laravel Jalali
 
-پکیج تاریخ شمسی (جلالی) برای لاراول PHP، لاراول گو (Golang) و لاراول راست (Rust): فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.
+تاریخ شمسی را در فرم بگیرید، اعتبارسنجی کنید و رکوردهای یک ماه شمسی را روی ستون میلادی دیتابیس پیدا کنید. همراه با مثال‌های PHP، Go و Rust.
 
 مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و دیتابیس میلادی می‌ماند.
 
@@ -20,7 +20,7 @@
 - [همه‌ی متدهای Laravel Jalali در PHP، Go و Rust](https://spirket.github.io/laravel-jalali/fa/methods/index.md): متدهایی که صفحه‌های دیگر نشان نمی‌دهند، با نامشان در Go، Rust و PHP و یک نتیجه‌ی واقعی.
 - [تست تاریخ شمسی در لاراول](https://spirket.github.io/laravel-jalali/fa/testing/index.md): زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نمایش می‌دهد بررسی کنید.
 - [اطمینان‌پذیری و حالت‌های مرزی تقویم شمسی](https://spirket.github.io/laravel-jalali/fa/reliability/index.md): تضمین‌های پکیج و نتیجه‌ی آن در حالت‌های مرزی تقویم.
-- [به‌روزرسانی Laravel Jalali](https://spirket.github.io/laravel-jalali/fa/upgrade/index.md): تغییرهایی که هر نسخه‌ی جدید در برنامه‌ی شما لازم دارد.
+- [به‌روزرسانی Laravel Jalali](https://spirket.github.io/laravel-jalali/fa/upgrade/index.md): پیش از ارتقای Laravel Jalali تغییرات هر نسخه را در تنظیم تعطیلات و پردازش تاریخ شمسی بررسی کنید.
 - [مهاجرت از morilog/jalali و Verta به Laravel Jalali](https://spirket.github.io/laravel-jalali/fa/migrate/index.md): پکیج morilog/jalali یا hekmatinasser/verta را در برنامه‌ی لاراول PHP مدل به مدل جایگزین کنید. جدول‌ها معادل هر فراخوانی قدیمی را نشان می‌دهند.
 - [استفاده از Laravel Jalali با هوش مصنوعی](https://spirket.github.io/laravel-jalali/fa/ai/index.md): قواعد و مثال‌های پکیج را در اختیار دستیار کدنویسی، مانند Claude Code، Cursor یا Codex، بگذارید.
 - [پرسش‌های رایج درباره‌ی تاریخ شمسی در لاراول](https://spirket.github.io/laravel-jalali/fa/questions/index.md): پاسخ کوتاه درباره‌ی نام‌ها، دیتابیس، منطقه‌ی زمانی و لاراول PHP.

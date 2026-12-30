@@ -1,6 +1,6 @@
 # Upgrade Laravel Jalali
 
-The changes that your application needs for each new version.
+Check how Laravel Jalali releases affect holiday rules and date handling before upgrading your application.
 
 The [changelog](https://github.com/spirket/laravel-jalali/blob/main/CHANGELOG.md) has every change. These versions need a change in your application:
 

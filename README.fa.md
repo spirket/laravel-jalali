@@ -8,9 +8,9 @@
 
 <div dir="rtl">
 
-# پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust
+# تاریخ شمسی در فرم‌ها و کوئری‌های لاراول | Laravel Jalali
 
-پکیج Laravel Jalali تاریخ شمسی (جلالی، هجری شمسی) را به مدل‌ها، فرم‌ها، کوئری‌ها و صفحه‌های برنامه‌ی شما اضافه می‌کند و در دیتابیس همان تاریخ میلادی را نگه می‌دارد. این پکیج با [لاراول گو](https://github.com/laravel/go-framework)، [لاراول راست](https://github.com/laravel/rust-framework) و [لاراول PHP](https://github.com/laravel/framework) نسخه‌های 10 تا 13 کار می‌کند و امکانات و نام‌های آن در هر سه زبان یکسان است.
+با پکیج Laravel Jalali کاربر تاریخ را به شمسی وارد می‌کند و شما می‌توانید رکوردهای یک ماه شمسی را از همان ستون میلادی دیتابیس بگیرید. این پکیج با [لاراول گو](https://github.com/laravel/go-framework)، [لاراول راست](https://github.com/laravel/rust-framework) و [لاراول PHP](https://github.com/laravel/framework) نسخه‌های 10 تا 13 کار می‌کند و امکانات و نام‌های آن در هر سه زبان یکسان است.
 
 - **مدل:** با نوع شمسی، فیلد به accessor و mutator نیازی ندارد.
 - **اعتبارسنجی:** ۱۹ قانون با پیام فارسی و عربی.
