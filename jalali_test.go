@@ -100,6 +100,7 @@ func TestFormat(t *testing.T) {
 	equal(t, moment.FormatIn(jalali.English, "l jS F Y g:i a"), "Saturday 5th Dey 1405 2:30 pm")
 	equal(t, moment.FormatIn(jalali.English, "D, M j"), "Sat, Dey 5")
 	equal(t, moment.FormatIn(jalali.Dari, "j F"), "5 جدی")
+	equal(t, moment.FormatIn("fa-AF", "j F"), "5 جدی")
 	equal(t, moment.FormatWord("l jS F Y"), "شنبه پنجم دی یک هزار و چهارصد و پنج")
 	equal(t, jalali.D(1405, 3, 3).FormatWord("jS F"), "سوم خرداد")
 	equal(t, jalali.D(1405, 3, 30).FormatWord("jS F"), "سی‌ام خرداد")

@@ -176,6 +176,9 @@ func (l Locale) messages() *Messages {
 	if messages, ok := all[l]; ok {
 		return messages
 	}
+	if messages, ok := all[Locale(strings.ReplaceAll(string(l), "-", "_"))]; ok {
+		return messages
+	}
 
 	return all[Persian]
 }

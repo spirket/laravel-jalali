@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+The first stable version. From now on, only a new major version can break your code. Your code needs no change.
+
+- **Go:** a language with a country, such as `Locale("fa-AF")`, wrote the month names of Iran. Now it writes those of Afghanistan, as in Rust and PHP.
+
 ## 0.3.2
 
 Your code needs no change.
