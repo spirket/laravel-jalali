@@ -48,7 +48,7 @@ const languages = {
       ai: "Use Laravel Jalali with AI agents",
       questions: "Common questions about Jalali dates in Laravel",
     },
-    headline: "Jalali dates for Laravel in Rust, Go, and PHP",
+    headline: "Jalali (Shamsi) dates for Laravel in PHP, Go, and Rust",
     startWith: "Start with",
     lead: "Shamsi in your models, forms, and pages. Gregorian in your database.",
     groups: {
@@ -144,7 +144,7 @@ const languages = {
       ai: "استفاده از Laravel Jalali با هوش مصنوعی",
       questions: "پرسش‌های رایج درباره‌ی تاریخ شمسی در لاراول",
     },
-    headline: "تاریخ شمسی برای لاراول راست، گو و PHP",
+    headline: "تاریخ شمسی برای لاراول در PHP، Go و Rust",
     startWith: "شروع با",
     lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و دیتابیس میلادی می‌ماند.",
     groups: {
