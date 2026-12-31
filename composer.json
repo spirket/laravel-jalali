@@ -1,7 +1,12 @@
 {
     "name": "spirket/laravel-jalali",
-    "description": "Jalali (Shamsi, Persian) dates for Laravel: conversion, Eloquent casts, validation rules, queries, holidays, and views.",
-    "keywords": ["laravel", "jalali", "shamsi", "persian", "date", "calendar", "validation", "eloquent", "cast", "iran", "holidays", "carbon"],
+    "description": "Jalali (Shamsi, Persian calendar) dates for Laravel: convert Jalali and Gregorian dates, Eloquent casts, validation rules, date queries, Iran's holidays, and Blade views.",
+    "keywords": [
+        "laravel", "jalali", "shamsi", "persian", "farsi", "date", "datetime", "calendar", "gregorian",
+        "jdate", "jdatetime", "persian-calendar", "jalali-calendar", "persian-date", "jalali-date",
+        "shamsi-date", "laravel-jalali", "solar-hijri", "date-converter", "validation", "eloquent", "cast",
+        "carbon", "holidays", "iran"
+    ],
     "homepage": "https://spirket.github.io/laravel-jalali/",
     "license": "MIT",
     "authors": [
